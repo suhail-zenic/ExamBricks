@@ -869,3 +869,42 @@ html:has(#mobile-drawer[open]){overflow:hidden}
 .question-steps{display:inline-flex;gap:4px;margin-left:14px;vertical-align:middle;transform:skew(-22deg)}
 .question-steps i{width:clamp(12px,2vw,24px);height:9px;border-radius:2px;background:#70300026}
 .question-steps .reached{background:linear-gradient(100deg,#ff8128,#ec4700)}
+
+/* Carry the paper plane's banking motion into section and quiz transitions. */
+@media (prefers-reduced-motion:no-preference){
+ .pair h2.arrived{
+  transform-origin:left bottom;
+  animation:heading-rise .54s var(--settle) backwards
+ }
+ @keyframes heading-rise{
+  from{opacity:.25;transform:translateY(.45em) rotate(-1.5deg)}
+  70%{transform:translateY(-.04em) rotate(.15deg)}
+ }
+ .question-steps .current{
+  transform-origin:left;animation:step-lock .38s var(--settle)
+ }
+ @keyframes step-lock{
+  from{transform:translateY(-6px) scaleX(.15)}
+  70%{transform:translateY(1px) scaleX(1.05)}
+ }
+ .practice :is(#question,form label,.review p){
+  animation:answer-in .32s var(--settle) backwards
+ }
+ .practice form :is(label,.review p):nth-of-type(2){animation-delay:35ms}
+ .practice form :is(label,.review p):nth-of-type(3){animation-delay:70ms}
+ .practice form label:nth-of-type(4){animation-delay:105ms}
+ @keyframes answer-in{from{opacity:.45;transform:translateX(-10px)}}
+ .practice label:has(input:checked){animation:select-answer .26s ease-out}
+ @keyframes select-answer{45%{transform:scale(.982)}}
+ dialog[open]:not(#mobile-drawer){animation:sheet-open .28s cubic-bezier(.2,.8,.2,1)}
+ @keyframes sheet-open{from{opacity:0;translate:0 14px;scale:.97}}
+ @media (hover:hover) and (pointer:fine){
+  #main :is(.module,.test):is(:hover,:focus-visible) img{
+   animation:icon-bank .52s ease-out
+  }
+  @keyframes icon-bank{
+   35%{translate:0 -5px;rotate:-7deg}
+   70%{translate:0 -1px;rotate:3deg}
+  }
+ }
+}

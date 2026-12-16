@@ -345,7 +345,7 @@ function practice(){
  }
  function draw(focus=true){
  const {question,options}=quiz[current]
- form.innerHTML=`<strong>Question <em>${current+1}</em> of ${quiz.length}</strong><span class="question-steps" aria-hidden="true">${quiz.map((_,i)=>`<i class="${i<=current?'reached':''}"></i>`).join('')}</span><h3> tabindex="-1" id="question">${question}</h3>
+ form.innerHTML=`<strong>Question <em>${current+1}</em> of ${quiz.length}</strong><span class="question-steps" aria-hidden="true">${quiz.map((_,i)=>`<i class="${i===current?'reached current':i<current?'reached':''}"></i>`).join('')}</span><h3 tabindex="-1" id="question">${question}</h3>
  ${options.map((opt,i)=>`<label><input required type="radio" name="answer" value="${i}" ${answers[current]===i?'checked':''}>${opt}</label>`).join('')}
  <button>${current===quiz.length-1?'Submit Test':'Next Question →'}</button><button type="button" ${current?'':'disabled'}>❮　Previous</button>`
  form.setAttribute('aria-labelledby','question')
@@ -543,7 +543,7 @@ function observeEntrances(){
   number.style.setProperty('--fill',0)
  }
  for(const item of document.querySelectorAll(
-  'main :is(.preview img,.pair > .illustration,.grid > *,.impact > div,.banner,.module,#home5 li,.skills a,#about2 article)'
+  'main :is(.pair h2,.preview img,.pair > .illustration,.grid > *,.impact > div,.banner,.module,#home5 li,.skills a,#about2 article)'
  )){
   if(item.matches('.preview img'))item.classList.add('preview-pending')
   entrances.observe(item)
