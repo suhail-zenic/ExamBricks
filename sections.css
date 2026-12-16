@@ -1164,3 +1164,132 @@ html:has(#mobile-drawer[open]){overflow:hidden}
   .banner.arrived .celebration{top:8%;right:6%;scale:.64}
  }
 }
+
+/* Popups: branded header with stacked-brick icon, body and pill actions. */
+dialog:has(.pop){
+ width:min(92vw,480px);max-height:min(88dvh,680px);padding:0;border-radius:26px;overflow:hidden auto;
+ background:white;box-shadow:0 34px 80px -24px #3a1600aa,0 0 0 1px #ffffff30;
+ scrollbar-width:thin;scrollbar-color:#dbb798 transparent
+}
+dialog:has(.pop) #close{
+ top:16px;right:16px;z-index:3;width:38px;height:38px;display:grid;place-items:center;
+ font-size:24px;line-height:1;color:#3b2a20;background:#ffffffd9;
+ box-shadow:0 4px 14px #8a3a0a24,inset 0 0 0 1px #ffffff
+}
+dialog:has(.pop) #close:hover{background:white;filter:none;color:#c2410c}
+.pop{font:15.5px/1.6 Inter,Arial,sans-serif;color:#4a3d35}
+.pop-head{
+ position:relative;isolation:isolate;overflow:hidden;padding:30px 64px 24px 30px;
+ background:radial-gradient(circle at 100% 0,#ffb36b66,transparent 48%),linear-gradient(160deg,#fff3e7,#ffe2c7)
+}
+.pop-head::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(#cd5c1830 1px,transparent 1.3px) 0 0/14px 14px;
+ mask-image:radial-gradient(ellipse 70% 120% at 0 0,#000,transparent 80%)
+}
+.pop-head::after{
+ content:"";position:absolute;z-index:-1;right:-70px;top:-90px;width:210px;aspect-ratio:1;border-radius:50%;
+ border:1.5px solid #ff9c5f66;box-shadow:inset 0 0 0 18px #ffffff2e
+}
+.pop-badge{position:relative;display:block;width:54px;height:54px;margin-bottom:16px}
+.pop-badge i{position:absolute;inset:0;border-radius:16px;background:#ffc58c;transform:translate(7px,6px) rotate(9deg)}
+.pop-badge i+i{background:#ffe3c6;transform:translate(13px,11px) rotate(17deg)}
+.pop-badge svg{
+ position:relative;display:block;width:54px;height:54px;padding:14px;border-radius:16px;
+ background:linear-gradient(135deg,#ff8a2b,#f04d00);fill:none;stroke:white;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;
+ box-shadow:0 12px 22px -8px #f04d00b3,inset 0 1px #ffffff66
+}
+.pop-kicker{font:600 12px/1.4 Poppins,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#c2410c;margin:0 0 4px}
+dialog .pop h2{font:600 26px/1.25 Poppins,Arial,sans-serif;letter-spacing:-.5px;color:#1d140f;margin:0}
+.pop-body{padding:22px 30px 6px}
+.pop-body:last-child{padding-bottom:28px}
+.pop-actions{display:flex;flex-wrap:wrap;gap:10px;padding:16px 30px 28px}
+dialog .pop .cta,dialog .pop .cta:hover{
+ display:inline-flex;flex:1 1 auto;margin:0;min-height:46px;padding:10px 22px;border-radius:99px;
+ font:500 15px/1.3 Poppins,Arial,sans-serif;color:white;background:linear-gradient(110deg,#ff7217,#fc4900);
+ box-shadow:0 10px 20px -10px #fc4900b3
+}
+dialog .pop .pop-ghost,dialog .pop .pop-ghost:hover{background:white;color:#c2410c;box-shadow:inset 0 0 0 1.5px #ff9a5a}
+
+/* Feature chips */
+.pop-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pop-chips small{
+ display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;
+ font:600 13px/1.3 Inter,Arial,sans-serif;color:#9a3412;background:#fff3e8;box-shadow:inset 0 0 0 1px #ffd2b0
+}
+.pop-chips svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Exam cards */
+.pop-exams{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+dialog .pop-exams a{
+ display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;color:#241a14;
+ background:#fff8f1;box-shadow:inset 0 0 0 1px #ffd9bd;
+ transition:translate .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background-color .2s
+}
+.pop-exams a:first-child{grid-column:1/-1}
+.pop-exams a::after{
+ content:"";flex:none;width:7px;height:7px;margin:0 6px 0 auto;border:solid #e55a17;border-width:1.5px 1.5px 0 0;
+ transform:rotate(45deg);transition:translate .25s
+}
+dialog .pop-exams a:is(:hover,:focus-visible){
+ background:white;color:#241a14;box-shadow:inset 0 0 0 1.5px #ff8a3d,0 12px 22px -14px #c2410c88
+}
+.pop-exams b{
+ flex:none;display:grid;place-items:center;min-width:52px;height:42px;padding:0 9px;border-radius:12px;
+ font:700 13px/1 Inter,Arial,sans-serif;letter-spacing:.03em;color:white;
+ background:linear-gradient(135deg,#ff8a2b,#f04d00);box-shadow:0 6px 12px -6px #f04d00b3
+}
+.pop-exams a:nth-child(even) b{background:linear-gradient(135deg,#3a2318,#140c08)}
+.pop-exams small{font:500 13px/1.35 Inter,Arial,sans-serif;color:#5b4a40}
+
+/* Transcript */
+.pop blockquote{
+ position:relative;margin:0;padding:18px 20px 18px 24px;border-radius:16px;max-height:40dvh;overflow:auto;
+ background:#fff7ef;box-shadow:inset 4px 0 #ff7a2a;color:#3b2f28;font-style:italic
+}
+
+@media(max-width:420px){
+ .pop-head{padding:24px 58px 20px 22px}
+ dialog .pop h2{font-size:22px}
+ .pop-body{padding:18px 22px 4px}
+ .pop-actions{padding:14px 22px 22px}
+ .pop-exams{grid-template-columns:1fr}
+ dialog:has(.pop) #close{top:12px;right:12px}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ #close{transition:rotate .3s cubic-bezier(.2,.8,.2,1),background-color .2s,color .2s}
+ #close:hover{rotate:90deg}
+ dialog[open]:not(#mobile-drawer):has(.pop){animation:pop-in .5s cubic-bezier(.2,.8,.2,1)}
+ dialog[open]:has(.pop)::backdrop{animation:pop-shade .35s ease-out}
+ .pop-badge svg{animation:badge-in .6s .08s cubic-bezier(.2,.8,.2,1) backwards}
+ .pop-badge i{animation:brick-stack .7s .2s cubic-bezier(.2,.8,.2,1) backwards}
+ .pop-badge i+i{animation-delay:.26s}
+ .pop-head::after{animation:ring-in .9s .1s cubic-bezier(.2,.8,.2,1) backwards}
+ .pop-kicker,.pop h2,.pop-body>*,.pop-actions>*{animation:pop-rise .5s cubic-bezier(.2,.8,.2,1) backwards}
+ .pop-kicker{animation-delay:.12s}
+ .pop h2{animation-delay:.17s}
+ .pop-body>*{animation-delay:.23s}
+ .pop-body>*+*{animation-delay:.29s}
+ .pop-actions>*{animation-delay:.33s}
+ .pop-actions>*+*{animation-delay:.39s}
+ .pop-chips small{animation:pop-rise .45s calc(.33s + var(--n,0) * 60ms) cubic-bezier(.2,.8,.2,1) backwards}
+ .pop-chips small:nth-child(2){--n:1}
+ .pop-chips small:nth-child(3){--n:2}
+ .pop-chips,.pop-exams{animation:none}
+ .pop-exams a{animation:pop-rise .45s calc(.3s + var(--i) * 55ms) cubic-bezier(.2,.8,.2,1) backwards}
+ dialog .pop-exams a:is(:hover,:focus-visible){translate:0 -2px}
+ .pop-exams a:is(:hover,:focus-visible)::after{translate:3px -3px}
+ @keyframes pop-in{
+  from{opacity:0;transform:perspective(900px) translateY(28px) rotateX(9deg) scale(.95)}
+  60%{opacity:1}
+ }
+ @keyframes pop-shade{from{opacity:0}}
+ @keyframes badge-in{
+  from{opacity:0;transform:scale(.4) rotate(-24deg)}
+  70%{transform:scale(1.08) rotate(4deg)}
+ }
+ @keyframes brick-stack{from{opacity:0;transform:none}}
+ @keyframes ring-in{from{opacity:0;transform:scale(.6)}}
+ @keyframes pop-rise{from{opacity:0;translate:0 12px}}
+}

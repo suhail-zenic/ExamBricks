@@ -58,17 +58,63 @@ drawer.onclick=e=>{
 }
 const modal=$('dialog')
 function show(content){
+ // A new popup replaces one that is still animating away.
+ modal.getAnimations?.({subtree:true}).forEach(a=>a.cancel())
+ modal.classList.remove('closing')
  $('dialog div').innerHTML=content
- $('dialog h2').id='dialog-title'
+ const title=$('dialog h2')
+ title.id='dialog-title'
+ title.tabIndex=-1
  modal.showModal()
- $('dialog input')?.focus()
+ // Start on the search box, or else on the heading rather than the close
+ // button, whose auto-focus ring would otherwise appear on every open.
+ ;($('dialog input')||title).focus()
 }
-$('#close').onclick=()=>modal.close()
-$('#login').onclick=()=>show('<h2>Log In</h2>Account access is unavailable in this frontend preview.')
+// Shared popup layout: a branded header (stacked-brick icon, label, title),
+// a body and optional pill buttons.
+const popIcons={
+ lock:'M6 11h12v10H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 15v2',
+ grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+ play:'M10 8.5v7l6-3.5zM12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19',
+ layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+ headphones:'M3 15v-3a9 9 0 0 1 18 0v3M3 13h4v8H3zM17 13h4v8h-4z',
+ clock:'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18',
+ check:'M5 12.5l4.5 4.5L19 7.5'
+}
+const popIcon=name=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${popIcons[name]}"/></svg>`
+function pop({kind,icon,kicker,title,body,actions=''}){
+ return `<section class="pop" data-pop="${kind}">
+  <div class="pop-head">
+   <span class="pop-badge" aria-hidden="true"><i></i><i></i>${popIcon(icon)}</span>
+   <p class="pop-kicker">${kicker}</p><h2>${title}</h2>
+  </div>
+  <div class="pop-body">${body}</div>
+  ${actions?`<div class="pop-actions">${actions}</div>`:''}
+ </section>`
+}
+const ghost=(url,label)=>cta(url,label).replace('class="cta"','class="cta pop-ghost"')
+// Animate the popup away for the close button, backdrop clicks and Escape.
+function dismissModal(){
+ if(!modal.open || modal.classList.contains('closing'))return
+ if(reduceMotion.matches || !modal.animate)return modal.close()
+ modal.classList.add('closing')
+ const opts={duration:200,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}
+ const sheet=modal.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(14px) scale(.96)'}],opts)
+ const shade=modal.animate([{opacity:1},{opacity:0}],{...opts,pseudoElement:'::backdrop'})
+ sheet.onfinish=()=>{modal.close();sheet.cancel();shade.cancel()}
+}
+modal.addEventListener('close',()=>modal.classList.remove('closing'))
+$('#close').onclick=dismissModal
+modal.oncancel=e=>{e.preventDefault();dismissModal()}
+$('#login').onclick=()=>show(pop({
+ kind:'login',icon:'lock',kicker:'Students &amp; academies',title:'Log In',
+ body:'<p>Account access is unavailable in this frontend preview. You can still try a free practice test, or ask us for a walkthrough of the platform.</p>',
+ actions:cta('listening','Take a free test')+ghost('contact','Request a demo')
+}))
 modal.addEventListener('click',e=>{
  if(e.target!==modal)return
  const r=modal.getBoundingClientRect()
- if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)modal.close()
+ if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)dismissModal()
 })
 const topics=[
  ...Object.entries({...links,...products,'IELTS Listening Practice Test':'listening'}),
@@ -338,7 +384,7 @@ function practice(){
   }
   catch(error){
    syncPlayback()
-   if(error.name!=='AbortError' && play.isConnected)show('<h2>Demo transcript</h2>'+transcript)
+   if(error.name!=='AbortError' && play.isConnected)show(pop({kind:'transcript',icon:'headphones',kicker:'Listening practice',title:'Demo transcript',body:`<blockquote>${transcript}</blockquote>`}))
   }
  }
  function finish(){
@@ -433,10 +479,26 @@ function render(route=location.hash.slice(1)){
  modal.close()
  if(!$('main').children.length && !Object.hasOwn(sections,id) && id!=='listening') $('main').innerHTML=sections.home.map((s,i)=>section('home',i,s)).join('')
  if(id==='contact'){ $('#contact').scrollIntoView({behavior:reduceMotion.matches?'instant':'smooth'});$('#contact a').focus({preventScroll:true});return }
- if(id==='preview'){show('<h2>ExamBricks Experience</h2><p>Explore a timed practice test with sample audio and three questions.</p><a href="#listening">Try listening practice →</a>');return}
- if(id==='more'){show('<h2>Examinations</h2>'+anchors({IELTS:'ielts',PTE:'pte',DTE:'dte',OET:'oet',TOEFL:'toefl'}));return}
+ if(id==='preview'){show(pop({
+  kind:'preview',icon:'play',kicker:'Product tour',title:'ExamBricks Experience',
+  body:`<p>Explore a timed practice test with sample audio and three questions.</p>
+   <div class="pop-chips">${[['clock','Timed test'],['headphones','Sample audio'],['check','3 questions']].map(([icon,label])=>`<small>${popIcon(icon)}${label}</small>`).join('')}</div>`,
+  actions:cta('listening','Try listening practice')
+ }));return}
+ if(id==='more'){show(pop({
+  kind:'exams',icon:'grid',kicker:'Mock tests',title:'Examinations',
+  body:`<p>Choose an exam to explore its practice modules.</p><div class="pop-exams">${[
+   ['IELTS','International English Language Testing System','ielts'],['PTE','Pearson Test of English','pte'],
+   ['DTE','Duolingo English Test','dte'],['OET','Occupational English Test','oet'],['TOEFL','Test of English as a Foreign Language','toefl']
+  ].map(([code,name,url],i)=>`<a href="#${url}" style="--i:${i}"><b>${code}</b><small>${name}</small></a>`).join('')}</div>`
+ }));return}
  if(!Object.hasOwn(sections,id)&&id!=='listening'){
- show('<h2>Practice modules</h2><p>This module is unavailable in the preview.</p><a href="#listening">Try IELTS Listening →</a>');return
+ const label={pte:'PTE',dte:'DTE',det:'DET',oet:'OET',toefl:'TOEFL',writing:'Writing',reading:'Reading',speaking:'Speaking'}[id]||'Practice'
+ show(pop({
+  kind:'module',icon:'layers',kicker:label,title:'Practice modules',
+  body:'<p>This module is unavailable in the preview. The IELTS listening practice test is ready to try now.</p>',
+  actions:cta('listening','Try IELTS Listening')
+ }));return
  }
  for(const link of nav.children){
   if(link.hash==='#'+(route||'home'))link.setAttribute('aria-current',index?'location':'page')

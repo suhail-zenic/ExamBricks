@@ -43,7 +43,7 @@
  }
 
  /* ---------- Animated accent line under the header ---------- */
- header::after{
+ body>header::after{
   content:"";position:absolute;inset:auto 0 0;height:2px;pointer-events:none;
   background:linear-gradient(90deg,transparent,#fc5a14 20%,#ffb15c 40%,#fc5a14 60%,transparent 80%) 0 0/200% 100%;
   opacity:.85;animation:header-flow 7s linear infinite
