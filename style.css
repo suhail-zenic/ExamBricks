@@ -6,6 +6,11 @@
 *{box-sizing:border-box}
 html{font-size:min(var(--page-unit,.069444444vw),.916666667px);--orange:#fc5a14;--cream:#fdf1e6;scrollbar-gutter:stable}
 body{margin:0;font:18rem/1.4 Poppins,Arial,sans-serif;color:#000}
+/* The page never scrolls sideways, whatever an animation or rounding does.
+   "clip" (unlike "hidden") adds no inner scroll container; "hidden" is the
+   fallback for older browsers. Both html and body are needed for iOS Safari. */
+html,body{overflow-x:hidden}
+@supports(overflow:clip){html,body{overflow-x:clip}}
 a,button{cursor:pointer;color:inherit;text-decoration:none}
 button,input{font:inherit}
 button{border:0;background:none;padding:0}
