@@ -34,7 +34,9 @@
     `<fx-brick style="--x:${[8,22,37,49,61,83,93][i]}%;--s:${[14,9,18,11,8,15,10][i]}px;--d:${[13,17,11,19,15,12,18][i]}s;--w:${-[2,7,4,11,1,9,6][i]}s"></fx-brick>`).join('')
    hero.prepend(layer)
   }
-  scrollFrame()
+  lastHs=-1
+  watchScrollTargets()
+  requestScroll()
  }
  new MutationObserver(enhance).observe(document.getElementById('main'),{childList:true})
 
@@ -120,27 +122,43 @@
  },{passive:true})
 
  /* ---------- Scroll-linked motion ---------- */
- let scrollQueued=false
+ // Parallax is desktop-only in CSS, so phones skip this work. Only on-screen
+ // artwork is measured, and all reads happen before any writes so the
+ // browser never re-lays out the page mid-frame.
+ const wide=matchMedia('(min-width:801px)')
+ const onScreen=new Set()
+ const artWatch=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries)isIntersecting?onScreen.add(target):onScreen.delete(target)
+  requestScroll()
+ },{rootMargin:'100px 0px'})
+ // Looping hero animations rest while the hero is out of view.
+ const heroWatch=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries)target.classList.toggle('fx-offscreen',!isIntersecting)
+ })
+ function watchScrollTargets(){
+  artWatch.disconnect();heroWatch.disconnect();onScreen.clear()
+  document.querySelectorAll('#main .pair>.illustration').forEach(el=>artWatch.observe(el))
+  document.querySelectorAll('#main .hero').forEach(el=>heroWatch.observe(el))
+ }
+ let scrollQueued=false, lastHs=-1
  function scrollFrame(){
   scrollQueued=false
-  if(!active())return
+  if(!active() || !wide.matches)return
   const y=scrollY, vh=innerHeight
   const hero=document.querySelector('#main .hero')
+  const heroHeight=hero?.offsetHeight||1
+  const art=[...onScreen].map(el=>[el,el.getBoundingClientRect()])
   if(hero){
-   const h=hero.offsetHeight||1
-   hero.style.setProperty('--hs',clamp(y/h,0,1).toFixed(3))
+   const hs=Math.round(clamp(y/heroHeight,0,1)*1000)/1000
+   if(hs!==lastHs){hero.style.setProperty('--hs',hs);lastHs=hs}
   }
-  for(const art of document.querySelectorAll('#main .pair>.illustration')){
-   const r=art.getBoundingClientRect()
-   if(r.bottom<-100 || r.top>vh+100)continue
-   const progress=clamp((r.top+r.height/2-vh/2)/vh,-1,1)
-   art.style.setProperty('--sy',progress.toFixed(3))
-  }
+  // Whole device pixels keep the layer crisp.
+  const dpr=devicePixelRatio||1
+  for(const [el,r] of art)el.style.setProperty('--art-y',Math.round(clamp((r.top+r.height/2-vh/2)/vh,-1,1)*-28*dpr)/dpr+'px')
  }
- addEventListener('scroll',()=>{
-  if(!scrollQueued){scrollQueued=true;requestAnimationFrame(scrollFrame)}
- },{passive:true})
- addEventListener('resize',()=>requestAnimationFrame(scrollFrame),{passive:true})
+ function requestScroll(){if(!scrollQueued){scrollQueued=true;requestAnimationFrame(scrollFrame)}}
+ addEventListener('scroll',requestScroll,{passive:true})
+ addEventListener('resize',()=>{lastHs=-1;requestScroll()},{passive:true})
 
  reduce.addEventListener('change',()=>{
   if(reduce.matches){

@@ -13,13 +13,18 @@
   transform:translate(calc(var(--px,0) * 22px),calc(var(--py,0) * 16px));
   transition:transform 1s var(--fx-ease)
  }
+ /* Soft glows are radial gradients rather than blur() filters: they look the
+    same but cost almost nothing to animate. */
  .fx-orbs fx-orb{
-  display:block;position:absolute;border-radius:50%;filter:blur(48px);opacity:.42;
+  display:block;position:absolute;border-radius:50%;opacity:.5;
+  background:radial-gradient(closest-side,var(--glow),transparent);
   animation:orb-drift 18s ease-in-out infinite alternate
  }
- .fx-orbs fx-orb:nth-child(1){width:34%;aspect-ratio:1;left:24%;top:-22%;background:#ffc58c}
- .fx-orbs fx-orb:nth-child(2){width:28%;aspect-ratio:1;left:-8%;bottom:-24%;background:#ff9a4d;animation-duration:22s;animation-delay:-6s;opacity:.3}
- .fx-orbs fx-orb:nth-child(3){width:24%;aspect-ratio:1;right:4%;top:8%;background:#ffe0bd;animation-duration:15s;animation-delay:-3s}
+ .fx-orbs fx-orb:nth-child(1){width:48%;aspect-ratio:1;left:17%;top:-36%;--glow:#ffc58c}
+ .fx-orbs fx-orb:nth-child(2){width:40%;aspect-ratio:1;left:-14%;bottom:-36%;--glow:#ff9a4d;animation-duration:22s;animation-delay:-6s;opacity:.36}
+ .fx-orbs fx-orb:nth-child(3){width:36%;aspect-ratio:1;right:-2%;top:-4%;--glow:#ffe0bd;animation-duration:15s;animation-delay:-3s}
+ /* Looping hero animations rest while the hero is scrolled out of view. */
+ .fx-offscreen :is(fx-orb,fx-brick),.fx-offscreen .actions a::before{animation-play-state:paused}
  @keyframes orb-drift{
   0%{transform:translate(0,0) scale(1)}
   50%{transform:translate(6%,8%) scale(1.12)}
@@ -83,9 +88,11 @@
 
  /* ---------- Scroll parallax (desktop) ---------- */
  @media (min-width:801px){
+  /* Follows the scroll directly (a transition here re-starts every frame)
+     on its own GPU layer, so moving it, and its mask, needs no repaint. */
   #main .screen .pair>.illustration.illustration{
-   transform:translateY(calc(var(--sy,0) * -28px));
-   transition:transform .5s var(--fx-ease)
+   transform:translateY(var(--art-y,0px));
+   will-change:transform
   }
   #main .hero>.hero-art{
    transform:translate(calc(var(--px,0) * -12px),calc(var(--py,0) * -8px + var(--hs,0) * 80px));
