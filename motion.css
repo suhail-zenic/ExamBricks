@@ -42,10 +42,6 @@
   100%{transform:translateY(-640px) rotate(220deg);opacity:0}
  }
 
- /* ---------- Images fade in from a soft blur as they finish loading ---------- */
- #main img.fx-img-in{transition:opacity .6s ease,filter .8s ease,transform .23s,scale .5s ease}
- #main img.fx-img-wait{opacity:0;filter:blur(12px)}
-
  /* ---------- Animated accent line under the header ---------- */
  body>header::after{
   content:"";position:absolute;inset:auto 0 0;height:2px;pointer-events:none;

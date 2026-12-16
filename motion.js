@@ -34,17 +34,6 @@
     `<fx-brick style="--x:${[8,22,37,49,61,83,93][i]}%;--s:${[14,9,18,11,8,15,10][i]}px;--d:${[13,17,11,19,15,12,18][i]}s;--w:${-[2,7,4,11,1,9,6][i]}s"></fx-brick>`).join('')
    hero.prepend(layer)
   }
-  // Images still downloading fade in from a soft blur instead of popping in.
-  for(const img of document.querySelectorAll('#main img:not(.fx-img-in)')){
-   if(img.complete && img.naturalWidth)continue
-   img.classList.add('fx-img-in','fx-img-wait')
-   const reveal=()=>{
-    requestAnimationFrame(()=>img.classList.remove('fx-img-wait'))
-    setTimeout(()=>img.classList.remove('fx-img-in'),900)
-   }
-   img.addEventListener('load',reveal,{once:true})
-   img.addEventListener('error',reveal,{once:true})
-  }
   scrollFrame()
  }
  new MutationObserver(enhance).observe(document.getElementById('main'),{childList:true})
@@ -157,7 +146,6 @@
   if(reduce.matches){
    document.querySelectorAll('.fx-spot,.fx-orbs,.fx-ripple').forEach(el=>el.remove())
    document.querySelectorAll('.fx-card').forEach(el=>el.classList.remove('fx-card','fx-live'))
-   document.querySelectorAll('.fx-img-in').forEach(el=>el.classList.remove('fx-img-in','fx-img-wait'))
   }else enhance()
  })
  enhance()
