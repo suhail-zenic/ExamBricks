@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 600" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="sun" x2=".8" y2="1">
+   <stop stop-color="#ffac46"/><stop offset=".55" stop-color="#ff6316"/><stop offset="1" stop-color="#f04107"/>
+  </linearGradient>
+  <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+   <circle cx="3" cy="3" r="2" fill="#ec702b" opacity=".42"/>
+  </pattern>
+  <path id="spark" d="M0-18Q2-2 15 0Q2 2 0 18Q-2 2-15 0Q-2-2 0-18"/>
+ </defs>
+ <circle cx="1040" cy="412" r="325" fill="#ffe3cb"/>
+ <circle cx="1040" cy="412" r="291" fill="url(#sun)"/>
+ <circle cx="1040" cy="412" r="342" fill="none" stroke="#ff9c5f" stroke-width="1.4"/>
+ <path fill="url(#dots)" d="M677 408h116v130H677zM1282 126h112v114h-112z"/>
+ <path d="M608 146C684 159 774 55 714 55C664 55 718 180 836 76" fill="none" stroke="#ae491d" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 8"/>
+ <g transform="translate(837 34) rotate(6)">
+  <path fill="#ff6517" d="M0 27 78 0 52 62 29 41Z"/>
+  <path fill="#983415" d="M29 41 78 0 36 47 30 60Z"/>
+  <path fill="#ffbd78" d="M0 27 78 0 29 41Z"/>
+ </g>
+ <use href="#spark" x="1212" y="66" fill="#ff6719"/>
+ <use href="#spark" transform="translate(1240 43) scale(.54)" fill="#ffad46"/>
+ <use href="#spark" x="790" y="326" fill="white"/>
+</svg>

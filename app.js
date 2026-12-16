@@ -1,0 +1,555 @@
+const $ = selector => document.querySelector(selector)
+const links = {
+ Home:'home','About Us':'about','Products and Features':'home/7',Solutions:'home/5',
+ 'How It Works':'home/9','Contact Us':'contact',FAQs:'ielts/5'
+}
+const products={'IELTS Preparation':'ielts','PTE Preparation':'pte','Practice Materials':'home/6','Mock Tests':'tests'}
+const anchors = obj => Object.entries(obj).map(([label,url])=>`<a href="#${url}">${label}</a>`).join('')
+$('nav').innerHTML=anchors(links)
+$('footer').innerHTML=`<div><a href="#home"><img src="assets/logo.webp" alt="ExamBricks"></a>Empowering institutions.<br>Transforming learning.</div>
+<div><b>Quick Links</b>${anchors(links).replace('Products and Features','Products &amp; Features')}</div>
+<div><b>Products</b>${anchors(products)}</div><div><b>Contact Us</b>Email :<br>Phone :<br>Address :</div>
+<canvas id="footer-curve" aria-hidden="true"></canvas>`
+const nav=$('nav'), menu=$('#menu')
+const drawer=$('#mobile-drawer')
+const navSlot=document.createComment('Main navigation')
+nav.before(navSlot)
+const menuIcons=[
+ 'M3 10 12 3l9 7v11h-6v-7H9v7H3Z',
+ 'M12 8v.1M12 12v5M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
+ 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ 'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+ 'M9 7l8 5-8 5zM22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
+ 'M2 5h20v14H2zM2 6l10 8L22 6',
+ 'M9 9a3 3 0 1 1 5 2.2c-1.5 1-2 1.3-2 2.8M12 17v.1M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0'
+]
+nav.querySelectorAll('a').forEach((link,i)=>{
+ link.insertAdjacentHTML('afterbegin',`<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="${menuIcons[i]}"/></svg>`)
+})
+function toggleMenu(open){
+ menu.setAttribute('aria-expanded',String(open))
+ if(open){
+  drawer.querySelector('.drawer-content').prepend(nav)
+  drawer.showModal()
+  drawer.scrollTop=0
+ }else if(drawer.open){
+  drawer.close()
+  navSlot.after(nav)
+ }
+}
+menu.onclick=()=>toggleMenu(true)
+function dismissDrawer(){
+ const close=()=>{
+  if(!drawer.open)return
+  toggleMenu(false)
+  menu.focus({preventScroll:true})
+ }
+ if(reduceMotion.matches)return close()
+ drawer.animate([{translate:'0 0'},{translate:'100% 0'}],{duration:190,easing:'ease-in'}).onfinish=close
+}
+drawer.querySelector('button').onclick=dismissDrawer
+drawer.oncancel=e=>{e.preventDefault();dismissDrawer()}
+drawer.onclick=e=>{
+ if(e.target===drawer && e.clientX<drawer.getBoundingClientRect().left)dismissDrawer()
+}
+const modal=$('dialog')
+function show(content){
+ $('dialog div').innerHTML=content
+ $('dialog h2').id='dialog-title'
+ modal.showModal()
+ $('dialog input')?.focus()
+}
+$('#close').onclick=()=>modal.close()
+$('#login').onclick=()=>show('<h2>Log In</h2>Account access is unavailable in this frontend preview.')
+modal.addEventListener('click',e=>{
+ if(e.target!==modal)return
+ const r=modal.getBoundingClientRect()
+ if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)modal.close()
+})
+const topics=[
+ ...Object.entries({...links,...products,'IELTS Listening Practice Test':'listening'}),
+ ['Our Story','about/1'],['Our Vision and Mission','about/2'],['Our Impact','about/3'],
+ ['Founding Partner Programme','about/7'],['Test Instructions','tests/3'],
+ ['IELTS Listening and Reading Modules','ielts/2'],['IELTS Writing and Speaking Modules','ielts/3'],['Study Planner and Test Generator','home/3'],
+ ['Supported Examinations','home/4']
+]
+$('#search').onclick=()=>{
+ show(`<section class="site-search">
+  <h2>Search <span>ExamBricks</span></h2>
+  <label>
+   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+   <input type="search" aria-label="Search pages and topics" placeholder="Search pages and topics" autocomplete="off">
+  </label>
+  <p role="status"></p>
+  <article aria-label="Search results"></article>
+ </section>`)
+ const input=$('dialog input'), results=$('dialog article')
+ const status=$('.site-search [role="status"]')
+ input.oninput=()=>{
+  const terms=input.value.trim().toLowerCase().split(/\s+/)
+  const matches=topics.filter(([key,url])=>{
+   const page=sections[url.split('/')[0]]
+   const lines=page?.[url.split('/')[1]]?.[1]||[]
+   const content=[key,url.split('/')[0],...lines.map(l=>l[2])].join(' ').toLowerCase()
+   return terms.every(term=>content.includes(term))
+  })
+  matches.sort(([a],[b])=>Number(b.toLowerCase().includes(terms[0]))-Number(a.toLowerCase().includes(terms[0])))
+  status.textContent=input.value.trim() ? `${matches.length} result${matches.length===1?'':'s'}` : 'Browse pages and topics'
+  results.innerHTML=anchors(Object.fromEntries(matches))||'<p>No matches. Try “IELTS” or “mock tests”.</p>'
+  results.scrollTop=0
+ }
+ input.onkeydown=e=>{
+  if(e.key==='Enter')results.querySelector('a')?.click()
+  if(e.key==='ArrowDown'){e.preventDefault();results.querySelector('a')?.focus()}
+ }
+ results.onkeydown=e=>{
+  if(!['ArrowDown','ArrowUp'].includes(e.key))return
+  e.preventDefault()
+  if(e.key==='ArrowUp')(e.target.previousElementSibling||input).focus()
+  else e.target.nextElementSibling?.focus()
+ }
+ input.oninput()
+}
+const actions={
+ home:[['tests','Get Started'],['tests','Take a free test']],
+ ielts:[['ielts/2','Get Started'],['listening','Take a free IELTS test']]
+}
+const vectorArt=new Set(['instructions','cap','idea'])
+const pdfPhotos=new Set(['product','dashboard','practice','bricks','map','partners','strengths'])
+function illustration(name,w,h){
+ const ext=vectorArt.has(name)?'svg':pdfPhotos.has(name)?'jpg':'webp'
+ const src=name==='office'?'office-hd.webp':name==='free-test'?'report.png':name+'.'+ext
+ return `<div class="illustration" data-art="${name}" style="aspect-ratio:${w}/${h}"><img alt="" decoding="async" width="${w}" height="${h}" src="assets/${src}"></div>`
+}
+const cta=(url,label)=>`<a class="cta" href="#${url}">${label} <span aria-hidden="true">→</span></a>`
+function hero(page,copy){
+ const lines=copy[0].split('\n').map(line=>line.trim())
+ let badge=''
+ if(page==='home')badge='<div class="exam-label">AI-powered exam prep</div>'
+ if(page==='about')badge='<span class="badge">&#9728; '+lines.shift()+'</span>'
+ if(page==='ielts')badge='<a class="badge" href="#tests">'+lines.shift()+'</a>'
+ const buttons=(actions[page]||[]).map(([url,label])=>
+  `<a href="#${url}">${label} &rarr;</a>`).join('')
+ return `<section id="${page}0" class="hero">
+  <figure class="hero-art" aria-hidden="true">
+   <img fetchpriority="high" src="assets/${page==='home'?'student.png':page+'-hd.webp'}" alt="">
+  </figure>
+  <div>${badge}<h1>${lines[0]}<br><span>${lines[1]}</span></h1>
+  <p>${page==='home'?'Give your academy one place for IELTS, PTE, OET and Duolingo practice. Students can take mock tests, get instant feedback and track their progress.':copy[1]}</p><div class="actions">${buttons}</div></div>
+  ${page==='home'?`<button type="button" class="explore">Scroll to explore</button>
+  <a class="listen-demo" href="#listening">
+   <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ff5814"/><path d="M16 12v16l12-8z" fill="white"/></svg>
+   <div>Try listening practice<div class="sound-bars" aria-hidden="true">${[4,8,6,12,16,9,5,12,20,14,7,4,8,13,7,5,9,16,12,6,9,5,12,8,4,6].map(h=>'<i style="height:'+h*5+'%"></i>').join('')}</div></div>
+  </a>`:''}</section>`
+}
+function section(page,i,[h,lines]){
+ const key=page+i,t=lines.map(l=>l[2]),each=(n,fn)=>Array.from({length:n},(_,j)=>fn(j)).join('')
+ if(i===0)return hero(page,t)
+ let body
+ switch(key){
+ case 'tests1':
+ body=`<h2>Available Mock Tests</h2>${t[1]}<a class="more" href="#more">View More →</a><div class="grid">${['IELTS','PTE','DTE'].map((name,j)=>`<a class="test" href="#${name.toLowerCase()}"><img src="assets/test${j}.svg" alt=""><div><strong>${name}</strong><b>Mock Test</b>☷ ${j?3:4} Modules　◷ 2hr 30 min</div><span>View Details →</span></a>`).join('')}</div>`
+ break
+ case 'ielts2':case 'ielts3':
+ body=each(2,j=>`<a class="module" href="#${t[2*j].toLowerCase()}"><img src="assets/module${(i-2)*2+j}.${i===3&&j===1?'webp':'svg'}" alt=""><div><h2>${t[2*j]}</h2>${t[2*j+1]}</div></a>`)
+ break
+ case 'ielts5':
+ body='<h2>'+t[0]+'</h2>'+each(4,j=>`<details><summary>${t[1+2*j]}</summary>${t[2+2*j]}</details>`)
+ break
+ case 'home3':
+ body=`<h2>${t[0]}</h2>${t[1]}<div class="grid">${[5,7,12].map((k,j)=>`<article><img src="assets/tool${j}.webp" alt=""><h3>${t[k]}</h3>${t[k+1]}<ul>${t.slice(j?k+2:2,j?k+5:5).map(s=>'<li>'+s.replace('mintues','minutes')+'</li>').join('')}</ul></article>`).join('')}</div>`
+ break
+ case 'home4':
+ body=`<h2>${t[0]}</h2>${t[1]}<div class="grid">${each(5,j=>`<a href="#${t[2+j*2].toLowerCase()}"><h3>${t[2+j*2]}</h3>${t[3+j*2]}</a>`)}</div>`
+ break
+ case 'home7':
+ body=`<h2>${t[0]}</h2>${t[1]}<div class="grid">${each(6,j=>`<div><img src="assets/feature${j}.webp" alt=""><div><b>${t[2+j].replace('\n','</b><br>')}</div></div>`)}</div>`
+ break
+ case 'home9':
+ body=`<h2>${t[1]}</h2>${t[0]}<div class="grid">${each(5,j=>`<div><img src="assets/step${j}.webp" alt="">${t[j+2]}</div>`)}</div>`
+ break
+ case 'about5':
+ body=`<h3>${t[0]}</h3><div class="grid">${each(5,j=>`<article><img src="assets/value${j}.webp" alt=""><b>${t[1+2*j]}</b><p>${t[2+2*j]}</p></article>`)}</div>`
+ break
+ case 'home1':
+ body=`<a class="preview" href="#preview" aria-label="Discover the ExamBricks experience"><h2>${t[0]}</h2><img width="2720" height="1530" src="assets/preview.jpg" alt=""></a>`
+ break
+ case 'home2':
+ body=`<div class="pair">${illustration('product',1666,944)}<div><h2>Our Product</h2><h3>A complete exam preparation solution</h3><p>${t[2]}</p>${cta('home/7','Learn More')}</div></div>`
+ break
+ case 'home5':
+ body=`<div class="pair"><div><h2>Everything Your Institution<br>Needs in One Place</h2><p>${t.slice(1,4).join(' ')}</p><ul>${each(3,j=>`<li>${illustration('service'+j,52,51)}${t[j+4]}</li>`)}</ul></div>${illustration('dashboard',4096,3072)}</div>`
+ break
+ case 'home6':
+ body=`<div class="pair">${illustration('practice',705,507)}<div><h2>Experience Real<br>Exam-Style Practice</h2><p>${t[1]}</p><div class="skills">${['Listening','Writing','Reading','Speaking'].map((name,j)=>`<a href="#${j?'ielts/'+(j===2?2:3):'listening'}">${illustration('skill'+j,31,30)}${name}</a>`).join('')}</div></div></div>`
+ break
+ case 'home8':
+ body=`<div class="pair"><div><h2>Experience<br><span>ExamBricks</span> for free.</h2><p>${t[1]}</p>${cta('tests','Get your free test')}</div>${illustration('free-test',559,420)}</div>`
+ break
+ case 'home10':
+ body=`<div class="banner"><div><h2>${t[0]}</h2><p>${t[1]}</p></div><div class="partner-actions">${cta('contact','Partner with Us')}${cta('contact','Request a Demo')}</div>${illustration('cap',223,160)}</div>`
+ break
+ case 'about1':
+ body=`<div class="pair">${illustration('office',690,437)}<div><b class="tag">Our Story</b><h2>${t[1]}<br>${t[2]}</h2><p>${t[3]}</p><p>${t[4]}.</p>${cta('about/3','Our Journey')}</div></div>`
+ break
+ case 'about2':
+ body=`<div class="pair">${each(2,j=>`<article>${illustration('goal'+j,98,100)}<div><h2>${t[j*2]}</h2><p>${t[j*2+1]}</p></div></article>`)}</div>`
+ break
+ case 'about3':
+ body=`<div class="impact"><div><h2>Our Impact<br>in Numbers</h2><p>Trusted · Proven · Growing</p></div>${['Institutions','Learners','Satisfaction Rate'].map((label,j)=>`<div>${illustration('impact'+j,64,50)}<strong>${t[j+2].split('\n')[0].trim()}</strong>${label}</div>`).join('')}</div>`
+ break
+ case 'about4':
+ body=`<div class="pair"><div><h2>${t[0]}</h2><p>${t[1]}</p></div>${illustration('bricks',560,320)}</div>`
+ break
+ case 'about6':
+ body=`<div class="pair">${illustration('map',595,317)}<div><h2>${t[0]}</h2><p>${t[1].replace(/-\s+/g,'-')}</p></div></div>`
+ break
+ case 'about7':
+ body=`<div class="pair"><div><h2>${t[0]}</h2><p>${t[1]}</p>${cta('contact','Become a Founding Partner')}${cta('contact','Request a Demo')}</div>${illustration('partners',610,300)}</div>`
+ break
+ case 'tests2':
+ body=`<div class="pair"><div class="chart">${illustration('strengths',340,273)}<h2>${t[0]}</h2><p>With Detailed<br>Performance Insights</p></div><div><h2>Why Choose<br><span>ExamBricks</span> Mock Test</h2><p>${t[3]}</p></div></div>`
+ break
+ case 'tests3':
+ body=`<div class="instructions">${illustration('instructions',337,263)}<div><h2>Test Instructions</h2><ol>${[1,2,3,10,11,12].map(j=>`<li>${t[j]}</li>`).join('')}</ol></div>${cta('ielts','Start Test')}</div>`
+ break
+ case 'ielts1':
+ body=`<div class="status">${illustration('academic',60,60)}<b>IELTS Academic</b><b>4 Modules</b><b>✓ Available</b></div>`
+ break
+ case 'ielts4':
+ body=`<div class="pair"><div><h2>How ExamBricks Helps<br>Your IELTS Students</h2><ul>${t.slice(1).map(line=>`<li>${line}</li>`).join('')}</ul></div>
+ <svg class="practice-quote" viewBox="0 0 454 285" role="img" aria-label="Practice today, perform better tomorrow.">
+  <defs>
+   <linearGradient id="peach" x2="1" y2=".35">
+    <stop stop-color="#ffdab3"/><stop offset="1" stop-color="#fff1e4"/>
+   </linearGradient>
+   <linearGradient id="accent" x2="0" y2="1">
+    <stop stop-color="#ffdb9f"/><stop offset="1" stop-color="#ff9d53"/>
+   </linearGradient>
+  </defs>
+  <path fill="url(#peach)" d="M0 285V248C0 104 108 0 242 0H454V285Z"/>
+  <path fill="url(#accent)" d="M388 285C420 246 422 200 454 155V285Z"/>
+  <g fill="#fa9239">
+   <path id="quote-mark" d="M116 55Q104 64 106 84C107 96 120 94 119 82Q119 73 112 74Q112 67 118 58Z"/>
+   <use href="#quote-mark" x="18"/>
+   <path d="M180 239Q275 196 360 209Q368 210 368 215Q282 206 180 239Z"/>
+  </g>
+  <g text-anchor="middle" transform="translate(250 143) rotate(-3) skewX(-8)">
+   <text y="-14" textLength="162" lengthAdjust="spacingAndGlyphs">Practice today,</text>
+   <text y="34" textLength="278" lengthAdjust="spacingAndGlyphs">perform better tomorrow.</text>
+  </g>
+ </svg></div>`
+ break
+ case 'ielts6':
+ body=`<div class="banner">${illustration('idea',175,140)}<div><h2>${t[0]}</h2><p>${t[1]}</p></div>${cta('listening','Take a free IELTS test')}</div>`
+ break
+ }
+ return `<div class="screen"><section id="${key}">${body}</section></div>`
+}
+const quiz=[
+ {question:'What is the main topic of conversation?',options:['A new restaurant in town','A travel plan','A weekend event','A food festival'],correct:0},
+ {question:'When will the speakers meet?',options:['Friday morning','Saturday evening','Sunday afternoon','Monday evening'],correct:1},
+ {question:'Where will they meet?',options:['At the station','In the park','Outside the restaurant','At the library'],correct:2}
+]
+const transcript='Have you heard about the new restaurant in town? It just opened on King Street. Oh, I walked past it yesterday. The menu looked really good. Shall we try it on Saturday evening? That sounds great. Let\'s meet outside the restaurant at seven.'
+let stop=()=>{}
+function practice(){
+ const main=$('main')
+ main.innerHTML=`<div class="practice"><h1>IELTS Listening Practice Test</h1>
+ <div class="audio"><div><b><svg viewBox="0 0 24 24"><path d="M2 15V12a10 10 0 0 1 20 0v3M3 12h3v8H3zM18 12h3v8h-3z"/></svg> Listening</b><button id="play" aria-label="Play demo recording"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-icon" d="M6 4.6Q6 3 7.5 3.8L21 11.2Q22.4 12 21 12.8L7.5 20.2Q6 21 6 19.4Z"/><path class="pause-icon" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button><audio src="assets/listening.wav" preload="auto"></audio><label class="recording-track"><input id="seek" type="range" aria-label="Recording position" value="0" min="0" max="100" step="0.1"></label><label class="volume-control">
+  <svg aria-hidden="true" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M2 9H6L12 4V20L6 15H2Z" style="fill:currentColor"/>
+   <path class="near-wave" d="M15.5 8.5a5 5 0 0 1 0 7"/>
+   <path class="far-wave" d="M18.5 5.5a9 9 0 0 1 0 13"/>
+   <path class="silent" d="m16 10 5 5m0-5-5 5"/>
+  </svg>
+  <input id="volume" aria-label="Volume" type="range" min="0" max="100" value="60">
+  <output aria-hidden="true">60%</output>
+ </label></div><time><bdi><svg aria-hidden="true" viewBox="0 0 32 32" style="width:1.32em;height:1.32em;vertical-align:-.29em;margin-right:.32em" stroke-linecap="round" stroke-linejoin="round"> <circle cx="16" cy="17.5" r="12" style="fill:#fffaf3;stroke:#ffa259;stroke-width:2.5"/> <path d="M13 2h6M16 2v3M25 8l2-2" style="stroke:#a33805;stroke-width:2.5"/> <path d="M16 5.5a12 12 0 1 1-11.59 8.9" style="stroke:#f65a0b;stroke-width:3"/> <path d="M16 10v7.5l5 3" style="stroke:#682d13;stroke-width:2.6"/> <circle cx="16" cy="17.5" r="2" style="fill:#ff6816;stroke:none"/> </svg><bdi id="remaining">00:45:00</bdi></bdi></time></div>
+ <form></form></div>`
+ let current=0,answers=[],timer,remaining=2700
+ const play=$('#play'),form=$('form'),audio=$('audio'),seek=$('#seek'),volume=$('#volume')
+ volume.oninput=()=>{
+  const level=volume.valueAsNumber
+  audio.volume=level/100
+  volume.style.setProperty('--level',level+'%')
+  volume.setAttribute('aria-valuetext',level+'%')
+  volume.nextElementSibling.value=level+'%'
+  volume.parentElement.dataset.sound=level===0?'off':level<50?'low':'high'
+ }
+ volume.oninput()
+ let frame, lastSecond=-1
+ function updateProgress(){
+  if(!Number.isFinite(audio.duration))return
+  const pct=100*audio.currentTime/audio.duration
+  seek.value=pct
+  seek.parentElement.style.setProperty('--played',pct+'%')
+  const second=Math.floor(audio.currentTime)
+  if(second!==lastSecond){
+   seek.setAttribute('aria-valuetext',second+' of '+Math.round(audio.duration)+' seconds')
+   lastSecond=second
+  }
+ }
+ function tick(){
+  updateProgress()
+  if(!audio.paused && !audio.ended)frame=requestAnimationFrame(tick)
+ }
+ function syncPlayback(){
+  cancelAnimationFrame(frame)
+  play.classList.toggle('playing',!audio.paused)
+  play.setAttribute('aria-label',audio.paused?'Play demo recording':'Pause recording')
+  tick()
+ }
+ audio.onplay=audio.onpause=audio.onended=syncPlayback
+ audio.onloadedmetadata=audio.onseeked=updateProgress
+ seek.oninput=()=>{
+  if(!audio.duration)return
+  audio.currentTime=Number(seek.value)*audio.duration/100
+  updateProgress()
+ }
+ stop=()=>{clearInterval(timer);cancelAnimationFrame(frame);audio.pause()}
+ function start(){
+ if(timer)return
+ const end=Date.now()+remaining*1000
+ timer=setInterval(()=>{
+ remaining=Math.max(0,Math.ceil((end-Date.now())/1000))
+ $('#remaining').textContent=new Date(remaining*1000).toISOString().slice(11,19)
+ if(!remaining)finish()
+ },250)
+ }
+ play.onclick=async()=>{
+  if(!audio.paused){audio.pause();syncPlayback();return}
+  try{
+   const playback=audio.play()
+   syncPlayback()
+   await playback
+   if(play.isConnected && !audio.paused && !play.disabled)start()
+  }
+  catch(error){
+   syncPlayback()
+   if(error.name!=='AbortError' && play.isConnected)show('<h2>Demo transcript</h2>'+transcript)
+  }
+ }
+ function finish(){
+ stop();play.disabled=seek.disabled=volume.disabled=true
+ const score=quiz.filter((q,j)=>answers[j]===q.correct).length
+ form.removeAttribute('aria-labelledby')
+ form.innerHTML=`<h2 tabindex="-1">Practice complete</h2><p>Demo score　${score} / ${quiz.length}</p>
+  <div class="review">${quiz.map(({question,options,correct},j)=>`<p><b>${j+1}. ${question}</b><br>${answers[j]===correct?'✓ Correct':('Your answer — '+(options[answers[j]]||'Unanswered')+'<br>Correct answer')} · ${options[j]}</p>`).join('')}</div>
+  <button type="button">Try again</button>`
+ $('form h2').focus()
+ $('form button').onclick=practice
+ }
+ function draw(focus=true){
+ const {question,options}=quiz[current]
+ form.innerHTML=`<strong>Question <em>${current+1}</em> of ${quiz.length}</strong><h3 tabindex="-1" id="question">${question}</h3>
+ ${options.map((opt,i)=>`<label><input required type="radio" name="answer" value="${i}" ${answers[current]===i?'checked':''}>${opt}</label>`).join('')}
+ <button>${current===quiz.length-1?'Submit Test':'Next Question →'}</button><button type="button" ${current?'':'disabled'}>❮　Previous</button>`
+ form.setAttribute('aria-labelledby','question')
+ if(focus)$('#question').focus({preventScroll:true})
+ $('form button[type=button]').onclick=()=>{current--;draw()}
+ }
+ form.onchange=e=>{start();answers[current]=Number(e.target.value)}
+ form.onsubmit=e=>{e.preventDefault();if(++current===quiz.length)finish();else draw()}
+ draw(false)
+}
+function focusSection(id){
+ const target=document.getElementById(id)
+ if(!target)return
+ target.tabIndex=-1
+ target.focus({preventScroll:true})
+ const container=target.closest('.screen') || target
+ container.scrollIntoView()
+}
+// Keep the original upper SVG edge. Sample only the lower contour in physical pixels
+// so the long shallow arcs don't get flattened into short straight segments.
+function drawFooterCurve(canvas,width,height){
+ if(!width || !height)return
+ const ctx=canvas.getContext('2d')
+ if(!ctx)return
+ canvas.width=width
+ canvas.height=height
+ const pixels=ctx.createImageData(width,height)
+ // [x, y, tangent] in the design's 1440 x 115 coordinate system.
+ const knots=[
+  [0,106,-.41],[180,57,-.171631],[405,36,-.015994],[610,46.5,.116054],
+  [840,78.5,.115209],[1100,93,.017058],[1260,91.5,-.051176],[1440,81.5,0]
+ ]
+ const smoothing=narrow.matches?1.55:1.8
+ let segment=0
+ for(let x=0;x<width;x++){
+  const u=(x+.5)*1440/width
+  while(u>knots[segment+1][0])segment++
+  const [left,a,m]=knots[segment], [right,b,n]=knots[segment+1]
+  const span=right-left, t=(u-left)/span
+  const y=a+(b-a)*t*t*(3-2*t)+span*t*(1-t)*(m*(1-t)-n*t)
+  const edge=y*height/115
+  // Smooth subpixel coverage, confined to a single pixel on either side.
+  for(let row=Math.max(0,Math.floor(edge-4*height/115-2));row<height;row++){
+   const f=Math.min(1,Math.max(0,(row+.5-edge)/smoothing+.5))
+   const shade=255*f*f*(3-2*f)
+   const i=(row*width+x)*4
+   pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=shade
+   pixels.data[i+3]=255
+  }
+ }
+ ctx.putImageData(pixels,0,0)
+}
+const curveObserver=new ResizeObserver(([entry])=>{
+ drawFooterCurve(entry.target,Math.round(entry.contentRect.width*devicePixelRatio),
+                             Math.round(entry.contentRect.height*devicePixelRatio))
+})
+curveObserver.observe($('#footer-curve'),{box:'devicePixelContentBoxSize' in ResizeObserverEntry.prototype?'device-pixel-content-box':'content-box'})
+function render(route=location.hash.slice(1)){
+ const [page,index]=route.split('/')
+ const id=page||'home'
+ toggleMenu(false)
+ modal.close()
+ if(!$('main').children.length && !Object.hasOwn(sections,id) && id!=='listening') $('main').innerHTML=sections.home.map((s,i)=>section('home',i,s)).join('')
+ if(id==='contact'){ $('#contact').scrollIntoView();$('#contact a').focus({preventScroll:true});return }
+ if(id==='preview'){show('<h2>ExamBricks Experience</h2><p>Explore a timed practice test with sample audio and three questions.</p><a href="#listening">Try listening practice →</a>');return}
+ if(id==='more'){show('<h2>Examinations</h2>'+anchors({IELTS:'ielts',PTE:'pte',DTE:'dte',OET:'oet',TOEFL:'toefl'}));return}
+ if(!Object.hasOwn(sections,id)&&id!=='listening'){
+ show('<h2>Practice modules</h2><p>This module is unavailable in the preview.</p><a href="#listening">Try IELTS Listening →</a>');return
+ }
+ for(const link of nav.children){
+  if(link.hash==='#'+(route||'home'))link.setAttribute('aria-current',index?'location':'page')
+  else link.removeAttribute('aria-current')
+ }
+ stop();stop=()=>{}
+ document.title=({home:'Home',about:'About Us',tests:'Mock Tests',ielts:'IELTS Academic',listening:'Listening Practice'})[id]+' | ExamBricks'
+ if(id==='listening')practice()
+ else $('main').innerHTML=sections[id].map((s,i)=>section(id,i,s)).join('')
+ $('.explore')?.addEventListener('click',()=>{
+  $('#home1').parentElement.scrollIntoView({behavior:reduceMotion.matches?'instant':'smooth'})
+ })
+ window.scrollTo(0,0)
+ if(index)focusSection(id+index)
+ observeEntrances()
+}
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a')
+ if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+ toggleMenu(false)
+ if(link.hash==='#main'){
+  e.preventDefault()
+  $('main').focus()
+  $('main').scrollIntoView()
+  return
+ }
+ const route=link.hash.slice(1)
+ if(['contact','more','preview','pte','dte','det','toefl','oet','writing','reading','speaking'].includes(route)){
+ e.preventDefault()
+ render(route)
+ }else if(link.hash===location.hash){
+  modal.close()
+  window.scrollTo(0,0)
+  const [page,index]=route.split('/')
+  if(index)focusSection(page+index)
+ }
+})
+window.onhashchange=()=>render()
+// Keep the artwork and live type on the same 1440-unit grid.
+const root=document.documentElement
+function fitPage(){
+ const width=root.clientWidth
+ const pageWidth=Math.min(width,width*.8+200,1320)
+ root.style.setProperty('--outer-gap',(width-pageWidth)/2+'px')
+ root.style.setProperty('--page-unit',pageWidth/1440+'px')
+}
+fitPage()
+new ResizeObserver(fitPage).observe(root)
+const narrow=matchMedia('(max-width:800px)')
+narrow.onchange=()=>toggleMenu(false)
+
+const backToTop=$('#back-to-top')
+new IntersectionObserver(([header])=>{
+ backToTop.hidden=header.isIntersecting
+}).observe($('header'))
+
+backToTop.onclick=()=>{
+ // Clear the section selection without re-rendering the current page.
+ const [page,sectionId]=location.hash.slice(1).split('/')
+ if(sectionId && Object.hasOwn(sections,page)){
+  history.replaceState(history.state,'','#'+page)
+  nav.querySelector('[aria-current]')?.removeAttribute('aria-current')
+  nav.querySelector(`a[href="#${page}"]`)?.setAttribute('aria-current','page')
+ }
+ const target=narrow.matches?menu:nav.firstElementChild
+ target.focus({preventScroll:true})
+ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches
+ window.scrollTo({top:0,behavior:reducedMotion?'instant':'smooth'})
+}
+
+// Animate each item once per page. Content stays visible without animation support.
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
+function countImpact(number,delay){
+ const final=number.dataset.total
+ const goal=parseInt(final,10)
+ const unit=final.slice(String(goal).length)
+ const start=performance.now()+delay
+ function tick(now){
+  if(!number.isConnected)return
+  const progress=reduceMotion.matches?1:Math.min(1,Math.max(0,(now-start)/1650))
+  const fraction=1-(1-progress)**2
+  const value=goal*fraction
+  number.textContent=progress===1?final:
+   (unit==='L+'?(Math.floor(value*10)/10).toFixed(1):Math.floor(value))+unit
+  number.style.setProperty('--fill',fraction)
+  if(progress<1)requestAnimationFrame(tick)
+  else number.classList.add('counted')
+ }
+ requestAnimationFrame(tick)
+}
+const entrances=new IntersectionObserver(entries=>{
+ const groups=new Map()
+ for(const {target,isIntersecting} of entries){
+  if(!isIntersecting)continue
+  entrances.unobserve(target)
+  if(target.matches('.preview img')){
+   const reveal=()=>target.classList.remove('preview-pending')
+   target.decode().then(reveal,reveal)
+   continue
+  }
+  if(reduceMotion.matches || !target.isConnected || target.matches(':focus-within'))continue
+  const group=target.parentElement
+  const order=groups.get(group)||0
+  groups.set(group,order+1)
+  target.style.setProperty('--beat',Math.min(order,4)*75+'ms')
+  target.classList.add('arrived')
+  const number=target.querySelector('strong[data-total]:not(.counted)')
+  if(number)countImpact(number,order*130)
+ }
+},{rootMargin:'0px 0px -24px 0px'})
+function observeEntrances(){
+ entrances.disconnect()
+ if(reduceMotion.matches)return
+ for(const number of document.querySelectorAll('.impact strong:not([data-total])')){
+  number.dataset.total=number.textContent
+  const accessible=document.createElement('span')
+  accessible.className='impact-total'
+  accessible.textContent=number.textContent+' '
+  number.before(accessible)
+  number.setAttribute('aria-hidden','true')
+  number.textContent='0'+number.dataset.total.replace(/^\d+/,'')
+  number.style.setProperty('--fill',0)
+ }
+ for(const item of document.querySelectorAll(
+  'main :is(.preview img,.pair > .illustration,.grid > *,.impact > div,.banner,.module,#home5 li,.skills a,#about2 article)'
+ )){
+  if(item.matches('.preview img'))item.classList.add('preview-pending')
+  entrances.observe(item)
+ }
+}
+reduceMotion.addEventListener('change',()=>{
+ if(!reduceMotion.matches){observeEntrances();return}
+ entrances.disconnect()
+ for(const number of document.querySelectorAll('.impact strong[data-total]')){
+  number.textContent=number.dataset.total
+  number.style.setProperty('--fill',1)
+  number.classList.add('counted')
+ }
+ document.querySelector('.preview img')?.classList.remove('preview-pending')
+ document.querySelectorAll('main .arrived').forEach(el=>el.classList.remove('arrived'))
+})
+render()
