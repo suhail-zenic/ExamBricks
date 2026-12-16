@@ -321,8 +321,6 @@ audio:not([controls]){display:none}
 
 /* Compensate for softness in the source photography after viewport scaling. */
 @media(min-width:801px){
- #home0 .hero-art img,.pair>.illustration img,.chart img{filter:url(#photo-detail)}
- #home6 [data-art="practice"] img{filter:url(#photo-detail) url(#photo-detail)}
  #home8 [data-art="free-test"] img{filter:contrast(1.06)}
 }
 /* Keep interface screenshots at a steady scale while scrolling. */
@@ -490,17 +488,17 @@ details[open]{background:#fff8f1}
 /* Motion follows the reading order. Use individual transforms to preserve hover states. */
 @media (prefers-reduced-motion:no-preference){
  main{--settle:cubic-bezier(.2,.8,.2,1)}
- .hero h1,.exam-label{animation:headline-in .64s var(--settle) backwards}
- .hero-art img{transform-origin:bottom center;animation:portrait-in .9s var(--settle) backwards}
+ .hero h1,.exam-label{animation:headline-in .4s var(--settle) backwards}
+ .hero-art img{transform-origin:bottom center;animation:portrait-in .52s var(--settle) backwards}
  #home0 h1 span:after{animation:draw-line .56s .36s var(--settle) backwards}
- .hero .actions a{animation:brick-in .56s .2s var(--settle) backwards}
- .hero .actions a+a{animation-delay:.29s}
- .listen-demo{animation:land .68s .42s var(--settle) backwards}
+ .hero .actions a{animation:brick-in .36s .06s var(--settle) backwards}
+ .hero .actions a+a{animation-delay:.12s}
+ .listen-demo{animation:land .45s .18s var(--settle) backwards}
  .listen-demo:not(:hover) i{animation:wave-intro .48s .92s ease-in-out 2}
  .listen-demo:not(:hover) i:nth-child(3n){animation-delay:1.04s}
  .listen-demo:not(:hover) i:nth-child(3n+1){animation-delay:1.16s}
  .arrived{
-  animation:var(--entry,brick-in) .62s var(--beat) var(--settle) backwards;
+  animation:var(--entry,brick-in) .4s var(--beat) var(--settle) backwards;
  }
  .preview img,.preview::before,.preview::after{
   transition:opacity .52s ease-out,translate .64s var(--settle),transform .23s,scale .5s ease
@@ -510,7 +508,7 @@ details[open]{background:#fff8f1}
  .preview:has(.preview-pending):not(:focus-within)::after{
   opacity:0;translate:0 10px
  }
- .pair>.illustration.arrived{--entry:picture-in;animation-duration:.8s;transform-origin:50% 75%}
+ .pair>.illustration.arrived{--entry:picture-in;animation-duration:.48s;transform-origin:50% 75%}
  #home3 article,#about5 article,.module{--entry:land}
  #home5 li,.skills a{--entry:slide-in}
  .impact strong.counted{animation:impact-finish .48s ease-out}
@@ -817,3 +815,57 @@ html:has(#mobile-drawer[open]){overflow:hidden}
  #mobile-drawer[open]{animation:drawer-in .32s cubic-bezier(.2,.8,.2,1)}
  @keyframes drawer-in{from{translate:100% 0}to{translate:0 0}}
 }
+
+/* Orange ink and dot paper across the exam pages */
+::selection{background:#ffcf9d;color:#321708}
+#main .hero::before{
+ content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+ background:radial-gradient(#cd5c182d 1px,transparent 1.3px) 0 0/15px 15px;
+ mask-image:radial-gradient(ellipse 46% 95% at 0 0,#000,transparent 90%)
+}
+#main .hero h1 span{
+ color:#de4709;background:linear-gradient(105deg,#e33d00,#fa6912 60%,#cb3500);
+ background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent
+}
+#main .hero p{color:#47372e;text-wrap:pretty}
+#home0 h1 span:after{width:48%;border-color:#ff9046;bottom:-.15em}
+#main .listen-demo{
+ color:white;background:linear-gradient(115deg,#35241cee,#15110ffa);
+ border-color:#ffffff65;box-shadow:0 10px 30px #34100040,inset 0 1px #ffffff26;
+ backdrop-filter:none
+}
+.listen-demo .sound-bars i{background:#ff8c45}
+.listen-demo .sound-bars i:nth-child(n+16){background:#ffdfc461}
+.listen-demo svg{border-radius:50%;box-shadow:0 0 0 4px #ff793127}
+#main :is(.module,.test,#home3 article,#about5 article){
+ box-shadow:inset 0 0 0 1px #bc510e20,0 5px 8px -6px #72361422,0 16px 36px -20px #813f2033
+}
+#main .practice .audio{box-shadow:0 12px 30px -14px #8c491b40}
+#main .practice form label:has(:checked){background:#fff4e6;box-shadow:0 5px 14px #a1480014}
+@media(hover:hover){
+ #main :is(.test,.module,#home3 article,#about5 article):hover{
+  box-shadow:inset 0 0 0 1px #fb792eaa,0 16px 34px -15px #a847134a
+ }
+ #main .listen-demo:hover{box-shadow:0 14px 34px #33180055,inset 0 0 0 1px #ff954d}
+}
+@media(prefers-reduced-motion:no-preference){
+ :is(.actions a,.cta,#login,.listen-demo,.test,.module,.drawer-test,#play,form button){
+  transition:transform .2s ease,scale .16s ease,box-shadow .22s ease,background-color .2s,color .2s
+ }
+ :is(.actions a,.cta,#login,.listen-demo,.test,.module,.drawer-test,#play,form button):active{scale:.97}
+ .practice form label{transition:background-color .16s,box-shadow .16s}
+ @supports(animation-timeline:scroll()){
+  body::before{
+   content:"";position:fixed;inset:0 0 auto;height:3px;z-index:10;pointer-events:none;
+   background:linear-gradient(90deg,#ff4600,#ff9d39);transform-origin:left;
+   animation:reading-progress linear both;animation-timeline:scroll(root)
+  }
+  @keyframes reading-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ }
+}
+@media(forced-colors:active){
+ #main .hero h1 span{-webkit-text-fill-color:currentColor}
+}
+.question-steps{display:inline-flex;gap:4px;margin-left:14px;vertical-align:middle;transform:skew(-22deg)}
+.question-steps i{width:clamp(12px,2vw,24px);height:9px;border-radius:2px;background:#70300026}
+.question-steps .reached{background:linear-gradient(100deg,#ff8128,#ec4700)}

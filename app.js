@@ -6,7 +6,7 @@ const links = {
 const products={'IELTS Preparation':'ielts','PTE Preparation':'pte','Practice Materials':'home/6','Mock Tests':'tests'}
 const anchors = obj => Object.entries(obj).map(([label,url])=>`<a href="#${url}">${label}</a>`).join('')
 $('nav').innerHTML=anchors(links)
-$('footer').innerHTML=`<div><a href="#home"><img src="assets/logo.webp" alt="ExamBricks"></a>Empowering institutions.<br>Transforming learning.</div>
+$('footer').innerHTML=`<div><a href="#home"><img loading="lazy" decoding="async" src="assets/logo.webp" alt="ExamBricks"></a>Empowering institutions.<br>Transforming learning.</div>
 <div><b>Quick Links</b>${anchors(links).replace('Products and Features','Products &amp; Features')}</div>
 <div><b>Products</b>${anchors(products)}</div><div><b>Contact Us</b>Email :<br>Phone :<br>Address :</div>
 <canvas id="footer-curve" aria-hidden="true"></canvas>`
@@ -119,11 +119,10 @@ const actions={
  ielts:[['ielts/2','Get Started'],['listening','Take a free IELTS test']]
 }
 const vectorArt=new Set(['instructions','cap','idea'])
-const pdfPhotos=new Set(['product','dashboard','practice','bricks','map','partners','strengths'])
 function illustration(name,w,h){
- const ext=vectorArt.has(name)?'svg':pdfPhotos.has(name)?'jpg':'webp'
- const src=name==='office'?'office-hd.webp':name==='free-test'?'report.png':name+'.'+ext
- return `<div class="illustration" data-art="${name}" style="aspect-ratio:${w}/${h}"><img alt="" decoding="async" width="${w}" height="${h}" src="assets/${src}"></div>`
+ const ext=vectorArt.has(name)?'svg':name==='strengths'?'jpg':'webp'
+ const src=name==='office'?'office-hd.webp':name==='free-test'?'report.webp':name+'.'+ext
+ return `<div class="illustration" data-art="${name}" style="aspect-ratio:${w}/${h}"><img loading="lazy" alt="" decoding="async" width="${w}" height="${h}" src="assets/${src}"></div>`
 }
 const cta=(url,label)=>`<a class="cta" href="#${url}">${label} <span aria-hidden="true">→</span></a>`
 function hero(page,copy){
@@ -136,7 +135,7 @@ function hero(page,copy){
   `<a href="#${url}">${label} &rarr;</a>`).join('')
  return `<section id="${page}0" class="hero">
   <figure class="hero-art" aria-hidden="true">
-   <img fetchpriority="high" src="assets/${page==='home'?'student.png':page+'-hd.webp'}" alt="">
+   <img fetchpriority="high" src="assets/${page==='home'?'student.webp':page+'-hd.webp'}" alt="">
   </figure>
   <div>${badge}<h1>${lines[0]}<br><span>${lines[1]}</span></h1>
   <p>${page==='home'?'Give your academy one place for IELTS, PTE, OET and Duolingo practice. Students can take mock tests, get instant feedback and track their progress.':copy[1]}</p><div class="actions">${buttons}</div></div>
@@ -152,31 +151,31 @@ function section(page,i,[h,lines]){
  let body
  switch(key){
  case 'tests1':
- body=`<h2>Available Mock Tests</h2>${t[1]}<a class="more" href="#more">View More →</a><div class="grid">${['IELTS','PTE','DTE'].map((name,j)=>`<a class="test" href="#${name.toLowerCase()}"><img src="assets/test${j}.svg" alt=""><div><strong>${name}</strong><b>Mock Test</b>☷ ${j?3:4} Modules　◷ 2hr 30 min</div><span>View Details →</span></a>`).join('')}</div>`
+ body=`<h2>Available Mock Tests</h2>${t[1]}<a class="more" href="#more">View More →</a><div class="grid">${['IELTS','PTE','DTE'].map((name,j)=>`<a class="test" href="#${name.toLowerCase()}"><img loading="lazy" decoding="async" src="assets/test${j}.svg" alt=""><div><strong>${name}</strong><b>Mock Test</b>☷ ${j?3:4} Modules　◷ 2hr 30 min</div><span>View Details →</span></a>`).join('')}</div>`
  break
  case 'ielts2':case 'ielts3':
- body=each(2,j=>`<a class="module" href="#${t[2*j].toLowerCase()}"><img src="assets/module${(i-2)*2+j}.${i===3&&j===1?'webp':'svg'}" alt=""><div><h2>${t[2*j]}</h2>${t[2*j+1]}</div></a>`)
+ body=each(2,j=>`<a class="module" href="#${t[2*j].toLowerCase()}"><img loading="lazy" decoding="async" src="assets/module${(i-2)*2+j}.${i===3&&j===1?'webp':'svg'}" alt=""><div><h2>${t[2*j]}</h2>${t[2*j+1]}</div></a>`)
  break
  case 'ielts5':
  body='<h2>'+t[0]+'</h2>'+each(4,j=>`<details><summary>${t[1+2*j]}</summary>${t[2+2*j]}</details>`)
  break
  case 'home3':
- body=`<h2>${t[0]}</h2>${t[1]}<div class="grid">${[5,7,12].map((k,j)=>`<article><img src="assets/tool${j}.webp" alt=""><h3>${t[k]}</h3>${t[k+1]}<ul>${t.slice(j?k+2:2,j?k+5:5).map(s=>'<li>'+s.replace('mintues','minutes')+'</li>').join('')}</ul></article>`).join('')}</div>`
+ body=`<h2>${t[0]}</h2>${t[1]}<div class="grid">${[5,7,12].map((k,j)=>`<article><img loading="lazy" decoding="async" src="assets/tool${j}.webp" alt=""><h3>${t[k]}</h3>${t[k+1]}<ul>${t.slice(j?k+2:2,j?k+5:5).map(s=>'<li>'+s.replace('mintues','minutes')+'</li>').join('')}</ul></article>`).join('')}</div>`
  break
  case 'home4':
  body=`<h2>${t[0]}</h2>${t[1]}<div class="grid">${each(5,j=>`<a href="#${t[2+j*2].toLowerCase()}"><h3>${t[2+j*2]}</h3>${t[3+j*2]}</a>`)}</div>`
  break
  case 'home7':
- body=`<h2>${t[0]}</h2>${t[1]}<div class="grid">${each(6,j=>`<div><img src="assets/feature${j}.webp" alt=""><div><b>${t[2+j].replace('\n','</b><br>')}</div></div>`)}</div>`
+ body=`<h2>${t[0]}</h2>${t[1]}<div class="grid">${each(6,j=>`<div><img loading="lazy" decoding="async" src="assets/feature${j}.webp" alt=""><div><b>${t[2+j].replace('\n','</b><br>')}</div></div>`)}</div>`
  break
  case 'home9':
- body=`<h2>${t[1]}</h2>${t[0]}<div class="grid">${each(5,j=>`<div><img src="assets/step${j}.webp" alt="">${t[j+2]}</div>`)}</div>`
+ body=`<h2>${t[1]}</h2>${t[0]}<div class="grid">${each(5,j=>`<div><img loading="lazy" decoding="async" src="assets/step${j}.webp" alt="">${t[j+2]}</div>`)}</div>`
  break
  case 'about5':
- body=`<h3>${t[0]}</h3><div class="grid">${each(5,j=>`<article><img src="assets/value${j}.webp" alt=""><b>${t[1+2*j]}</b><p>${t[2+2*j]}</p></article>`)}</div>`
+ body=`<h3>${t[0]}</h3><div class="grid">${each(5,j=>`<article><img loading="lazy" decoding="async" src="assets/value${j}.webp" alt=""><b>${t[1+2*j]}</b><p>${t[2+2*j]}</p></article>`)}</div>`
  break
  case 'home1':
- body=`<a class="preview" href="#preview" aria-label="Discover the ExamBricks experience"><h2>${t[0]}</h2><img width="2720" height="1530" src="assets/preview.jpg" alt=""></a>`
+ body=`<a class="preview" href="#preview" aria-label="Discover the ExamBricks experience"><h2>${t[0]}</h2><img decoding="async" loading="lazy" width="2720" height="1530" src="assets/preview.webp" alt=""></a>`
  break
  case 'home2':
  body=`<div class="pair">${illustration('product',1666,944)}<div><h2>Our Product</h2><h3>A complete exam preparation solution</h3><p>${t[2]}</p>${cta('home/7','Learn More')}</div></div>`
@@ -346,7 +345,7 @@ function practice(){
  }
  function draw(focus=true){
  const {question,options}=quiz[current]
- form.innerHTML=`<strong>Question <em>${current+1}</em> of ${quiz.length}</strong><h3 tabindex="-1" id="question">${question}</h3>
+ form.innerHTML=`<strong>Question <em>${current+1}</em> of ${quiz.length}</strong><span class="question-steps" aria-hidden="true">${quiz.map((_,i)=>`<i class="${i<=current?'reached':''}"></i>`).join('')}</span><h3> tabindex="-1" id="question">${question}</h3>
  ${options.map((opt,i)=>`<label><input required type="radio" name="answer" value="${i}" ${answers[current]===i?'checked':''}>${opt}</label>`).join('')}
  <button>${current===quiz.length-1?'Submit Test':'Next Question →'}</button><button type="button" ${current?'':'disabled'}>❮　Previous</button>`
  form.setAttribute('aria-labelledby','question')
@@ -357,13 +356,13 @@ function practice(){
  form.onsubmit=e=>{e.preventDefault();if(++current===quiz.length)finish();else draw()}
  draw(false)
 }
-function focusSection(id){
+function focusSection(id,smooth=false){
  const target=document.getElementById(id)
  if(!target)return
  target.tabIndex=-1
  target.focus({preventScroll:true})
  const container=target.closest('.screen') || target
- container.scrollIntoView()
+ container.scrollIntoView({behavior:smooth&&!reduceMotion.matches?'smooth':'instant'})
 }
 // Keep the original upper SVG edge. Sample only the lower contour in physical pixels
 // so the long shallow arcs don't get flattened into short straight segments.
@@ -410,7 +409,7 @@ function render(route=location.hash.slice(1)){
  toggleMenu(false)
  modal.close()
  if(!$('main').children.length && !Object.hasOwn(sections,id) && id!=='listening') $('main').innerHTML=sections.home.map((s,i)=>section('home',i,s)).join('')
- if(id==='contact'){ $('#contact').scrollIntoView();$('#contact a').focus({preventScroll:true});return }
+ if(id==='contact'){ $('#contact').scrollIntoView({behavior:reduceMotion.matches?'instant':'smooth'});$('#contact a').focus({preventScroll:true});return }
  if(id==='preview'){show('<h2>ExamBricks Experience</h2><p>Explore a timed practice test with sample audio and three questions.</p><a href="#listening">Try listening practice →</a>');return}
  if(id==='more'){show('<h2>Examinations</h2>'+anchors({IELTS:'ielts',PTE:'pte',DTE:'dte',OET:'oet',TOEFL:'toefl'}));return}
  if(!Object.hasOwn(sections,id)&&id!=='listening'){
@@ -419,6 +418,11 @@ function render(route=location.hash.slice(1)){
  for(const link of nav.children){
   if(link.hash==='#'+(route||'home'))link.setAttribute('aria-current',index?'location':'page')
   else link.removeAttribute('aria-current')
+ }
+ if(Object.hasOwn(sections,id) && $('main').firstElementChild?.id===id+'0'){
+  if(index)focusSection(id+index,true)
+  else window.scrollTo({top:0,behavior:reduceMotion.matches?'instant':'smooth'})
+  return
  }
  stop();stop=()=>{}
  document.title=({home:'Home',about:'About Us',tests:'Mock Tests',ielts:'IELTS Academic',listening:'Listening Practice'})[id]+' | ExamBricks'
@@ -447,9 +451,9 @@ document.addEventListener('click',e=>{
  render(route)
  }else if(link.hash===location.hash){
   modal.close()
-  window.scrollTo(0,0)
   const [page,index]=route.split('/')
-  if(index)focusSection(page+index)
+  if(index)focusSection(page+index,true)
+  else window.scrollTo({top:0,behavior:reduceMotion.matches?'instant':'smooth'})
  }
 })
 window.onhashchange=()=>render()
@@ -494,7 +498,7 @@ function countImpact(number,delay){
  const start=performance.now()+delay
  function tick(now){
   if(!number.isConnected)return
-  const progress=reduceMotion.matches?1:Math.min(1,Math.max(0,(now-start)/1650))
+  const progress=reduceMotion.matches?1:Math.min(1,Math.max(0,(now-start)/1100))
   const fraction=1-(1-progress)**2
   const value=goal*fraction
   number.textContent=progress===1?final:
@@ -519,12 +523,12 @@ const entrances=new IntersectionObserver(entries=>{
   const group=target.parentElement
   const order=groups.get(group)||0
   groups.set(group,order+1)
-  target.style.setProperty('--beat',Math.min(order,4)*75+'ms')
+  target.style.setProperty('--beat',Math.min(order,3)*42+'ms')
   target.classList.add('arrived')
   const number=target.querySelector('strong[data-total]:not(.counted)')
   if(number)countImpact(number,order*130)
  }
-},{rootMargin:'0px 0px -24px 0px'})
+},{rootMargin:'0px 0px 90px 0px'})
 function observeEntrances(){
  entrances.disconnect()
  if(reduceMotion.matches)return
