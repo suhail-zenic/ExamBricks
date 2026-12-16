@@ -198,7 +198,10 @@ button:disabled{cursor:default}
 #ielts0 p{font:400 20rem/26rem Inter,Arial,sans-serif}
 #ielts0 .actions{top:330rem;left:133rem;gap:12rem}
 #ielts0 .actions a+a{width:238rem}
-:focus-visible{outline:3px solid #1866bc;outline-offset:3px}
+/* Orange ring for keyboard (Tab) users only; nothing on mouse clicks or
+   on sections and headings the page focuses by itself. */
+:focus-visible{outline:2px solid #ff6a1a;outline-offset:3px}
+:focus:not(:focus-visible),[tabindex="-1"]:focus{outline:none}
 @media(max-width:800px){
  .hero,#about0,#tests0,#ielts0{display:flex;flex-direction:column-reverse;height:auto;padding:0;background:#fceee2}
  .hero-art{position:relative;inset:auto;flex:none;width:190%;height:auto;align-self:flex-end;clip-path:inset(0 0 0 47.36%)}
