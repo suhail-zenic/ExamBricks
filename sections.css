@@ -787,9 +787,12 @@ html:has(#mobile-drawer[open]){overflow:hidden}
  background:radial-gradient(circle at 94% 130%,#ff772429 27%,transparent 27.5% 36%,#ff772451 36.5% 37%,transparent 37.5%),#000
 }
 .drawer-brand button{
+ -webkit-tap-highlight-color:transparent;
  width:42px;height:42px;border-radius:50%;background:#ffffff17;border:1px solid #ffffff40;
  font:400 28px/1 Inter,Arial;color:white
 }
+.drawer-brand button:focus{outline:2px solid white;outline-offset:3px}
+#mobile-drawer.pointer-open .drawer-brand button:focus{outline:none}
 .drawer-content{
  flex:1;display:flex;flex-direction:column;gap:26px;padding:20px 14px calc(20px + env(safe-area-inset-bottom))
 }

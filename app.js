@@ -37,7 +37,11 @@ function toggleMenu(open){
   navSlot.after(nav)
  }
 }
-menu.onclick=()=>toggleMenu(true)
+menu.onclick=e=>{
+ drawer.classList.toggle('pointer-open',e.detail>0 || !!e.pointerType)
+ toggleMenu(true)
+}
+drawer.addEventListener('keydown',()=>drawer.classList.remove('pointer-open'))
 function dismissDrawer(){
  const close=()=>{
   if(!drawer.open)return
