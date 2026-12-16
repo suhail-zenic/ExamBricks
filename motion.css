@@ -10,7 +10,7 @@
  /* ---------- Hero: drifting glow orbs and floating bricks ---------- */
  #main .hero>.fx-orbs{
   display:block;position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden;
-  transform:translate3d(calc(var(--px,0) * 22px),calc(var(--py,0) * 16px),0);
+  transform:translate(calc(var(--px,0) * 22px),calc(var(--py,0) * 16px));
   transition:transform 1s var(--fx-ease)
  }
  .fx-orbs fx-orb{
@@ -88,15 +88,15 @@
  /* ---------- Scroll parallax (desktop) ---------- */
  @media (min-width:801px){
   #main .screen .pair>.illustration.illustration{
-   transform:translate3d(0,calc(var(--sy,0) * -28px),0);
+   transform:translateY(calc(var(--sy,0) * -28px));
    transition:transform .5s var(--fx-ease)
   }
   #main .hero>.hero-art{
-   transform:translate3d(calc(var(--px,0) * -12px),calc(var(--py,0) * -8px + var(--hs,0) * 80px),0);
+   transform:translate(calc(var(--px,0) * -12px),calc(var(--py,0) * -8px + var(--hs,0) * 80px));
    transition:transform .6s var(--fx-ease)
   }
   #main .hero :is(h1,p){
-   transform:translate3d(calc(var(--px,0) * 6px),calc(var(--hs,0) * -46px),0);
+   transform:translate(calc(var(--px,0) * 6px),calc(var(--hs,0) * -46px));
    opacity:calc(1 - var(--hs,0) * .75);
    transition:transform .6s var(--fx-ease),opacity .3s
   }
@@ -105,10 +105,14 @@
  /* ---------- Pointer-driven effects ---------- */
  @media (hover:hover) and (pointer:fine){
   /* 3D tilt with spotlight, glare and a glowing edge that follows the cursor. */
-  #main .fx-card{
-   transform:perspective(900px) translateY(var(--lift,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
-   transition:transform .7s var(--fx-ease),box-shadow .3s,background-color .2s,color .2s
+  /* The 3D transform exists only while hovered or settling back. A resting
+     3D transform makes browsers draw the card as a texture, which softens
+     its text and icons. */
+  #main .fx-card{transition:box-shadow .3s,background-color .2s,color .2s}
+  #main .fx-card:is(.fx-live,.fx-settling){
+   transform:perspective(900px) translateY(var(--lift,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))
   }
+  #main .fx-card.fx-settling{transition:transform .7s var(--fx-ease),box-shadow .3s,background-color .2s,color .2s}
   #main .fx-card.fx-live{
    --lift:-6px;transition:transform .14s ease-out,box-shadow .3s,background-color .2s,color .2s
   }
@@ -132,8 +136,10 @@
   .fx-live img{filter:drop-shadow(0 8px 10px #a8471330)}
 
   /* Magnetic buttons drift toward the cursor. */
-  :is(.actions a,.cta,#login,#search,.listen-demo,#back-to-top){
-   transform:translate3d(var(--tx,0px),var(--ty,0px),0);
+  :is(.actions a,.cta,#login,#search,.listen-demo,#back-to-top):is(.fx-pulling,.fx-settling){
+   transform:translate(var(--tx,0px),var(--ty,0px))
+  }
+  :is(.actions a,.cta,#login,#search,.listen-demo,#back-to-top).fx-settling{
    transition:transform .55s var(--fx-ease),scale .16s ease,box-shadow .22s,background-color .2s,color .2s,filter .2s
   }
   :is(.actions a,.cta,#login,#search,.listen-demo,#back-to-top).fx-pulling{

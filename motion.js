@@ -51,15 +51,24 @@
 
  /* ---------- Pointer effects (fine pointers only) ---------- */
  let tiltCard=null, magnet=null
+ // Glide back to rest, then drop the transform entirely so the element is
+ // drawn crisply again (a resting transform can leave text and icons soft).
+ const settleTimers=new WeakMap()
+ function settle(el,activeClass,ms){
+  el.classList.add('fx-settling')
+  el.classList.remove(activeClass)
+  clearTimeout(settleTimers.get(el))
+  settleTimers.set(el,setTimeout(()=>el.classList.remove('fx-settling'),ms))
+ }
  function resetCard(card){
-  card.classList.remove('fx-live')
   card.style.setProperty('--rx','0deg')
   card.style.setProperty('--ry','0deg')
+  settle(card,'fx-live',750)
  }
  function resetMagnet(el){
-  el.classList.remove('fx-pulling')
   el.style.setProperty('--tx','0px')
   el.style.setProperty('--ty','0px')
+  settle(el,'fx-pulling',600)
  }
  document.addEventListener('pointermove',e=>{
   if(!active() || !finePointer.matches || e.pointerType!=='mouse')return

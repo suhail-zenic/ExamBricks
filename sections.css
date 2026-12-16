@@ -201,8 +201,10 @@ dialog a:hover,dialog a:focus-visible{background:var(--cream);color:#a43700}
  font-size:.88em;font-weight:600;letter-spacing:.02em;
  padding:5rem 19rem;border-bottom-left-radius:17rem;
 }
+/* Centre the pill with layout, not translateX(-50%): a half-pixel
+   transform offset leaves its text slightly fuzzy. */
 .test span{
- left:50%;transform:translateX(-50%);white-space:nowrap;
+ left:0;right:0;width:fit-content;margin-inline:auto;transform:none;white-space:nowrap;
  background:#fffaf6;color:#b23900;border-color:#f59c68;font-weight:600;
 }
 
