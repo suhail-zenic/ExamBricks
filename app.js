@@ -131,19 +131,27 @@ function hero(page,copy){
  if(page==='home')badge='<div class="exam-label">AI-powered exam prep</div>'
  if(page==='about')badge='<span class="badge">&#9728; '+lines.shift()+'</span>'
  if(page==='ielts')badge='<a class="badge" href="#tests">'+lines.shift()+'</a>'
+ const opening=lines[0].split(' ').map((word,i)=>
+  `<b style="--word:${i}">${word}</b>`).join(' ')
  const buttons=(actions[page]||[]).map(([url,label])=>
-  `<a href="#${url}">${label} &rarr;</a>`).join('')
+  `<a href="#${url}">${label} <span aria-hidden="true">&rarr;</span></a>`).join('')
  return `<section id="${page}0" class="hero">
   <figure class="hero-art" aria-hidden="true">
    <img fetchpriority="high" src="assets/${page==='home'?'student.webp':page+'-hd.webp'}" alt="">
   </figure>
-  <div>${badge}<h1>${lines[0]}<br><span>${lines[1]}</span></h1>
+  <div>${badge}<h1>${opening}<br><span>${lines[1]}</span></h1>
   <p>${page==='home'?'Give your academy one place for IELTS, PTE, OET and Duolingo practice. Students can take mock tests, get instant feedback and track their progress.':copy[1]}</p><div class="actions">${buttons}</div></div>
   ${page==='home'?`<button type="button" class="explore">Scroll to explore</button>
   <a class="listen-demo" href="#listening">
    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ff5814"/><path d="M16 12v16l12-8z" fill="white"/></svg>
    <div>Try listening practice<div class="sound-bars" aria-hidden="true">${[4,8,6,12,16,9,5,12,20,14,7,4,8,13,7,5,9,16,12,6,9,5,12,8,4,6].map(h=>'<i style="height:'+h*5+'%"></i>').join('')}</div></div>
   </a>`:''}</section>`
+}
+// Decorative ink follows the width of the highlighted phrase.
+function inkAccent(label){
+ return `<span class="ink-accent">${label}<svg aria-hidden="true" viewBox="0 0 200 18" preserveAspectRatio="none">
+  <path pathLength="1" d="M3 12 Q78 -2 196 6 Q123 6 91 14" fill="none" stroke="#ff913c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+ </svg></span>`
 }
 function section(page,i,[h,lines]){
  const key=page+i,t=lines.map(l=>l[2]),each=(n,fn)=>Array.from({length:n},(_,j)=>fn(j)).join('')
@@ -163,22 +171,22 @@ function section(page,i,[h,lines]){
  body=`<h2>${t[0]}</h2>${t[1]}<div class="grid">${[5,7,12].map((k,j)=>`<article><img loading="lazy" decoding="async" src="assets/tool${j}.webp" alt=""><h3>${t[k]}</h3>${t[k+1]}<ul>${t.slice(j?k+2:2,j?k+5:5).map(s=>'<li>'+s.replace('mintues','minutes')+'</li>').join('')}</ul></article>`).join('')}</div>`
  break
  case 'home4':
- body=`<h2>${t[0]}</h2>${t[1]}<div class="grid">${each(5,j=>`<a href="#${t[2+j*2].toLowerCase()}"><h3>${t[2+j*2]}</h3>${t[3+j*2]}</a>`)}</div>`
+ body=`<h2>${t[0]}</h2>${t[1]}<div class="grid">${each(5,j=>`<a href="#${t[2+j*2].toLowerCase()}"><svg class="tile-edge" aria-hidden="true" width="100%" height="100%"><rect x="0" y="0" width="100%" height="100%" rx="10" pathLength="1"/></svg><h3>${t[2+j*2]}</h3>${t[3+j*2]}</a>`)}</div>`
  break
  case 'home7':
  body=`<h2>${t[0]}</h2>${t[1]}<div class="grid">${each(6,j=>`<div><img loading="lazy" decoding="async" src="assets/feature${j}.webp" alt=""><div><b>${t[2+j].replace('\n','</b><br>')}</div></div>`)}</div>`
  break
  case 'home9':
- body=`<h2>${t[1]}</h2>${t[0]}<div class="grid">${each(5,j=>`<div><img loading="lazy" decoding="async" src="assets/step${j}.webp" alt="">${t[j+2]}</div>`)}</div>`
+ body=`<h2>${t[1]}</h2>${t[0]}<div class="step-flight" aria-hidden="true"><i><svg viewBox="0 0 40 32"><path fill="#ff6114" d="M0 5 40 0 22 32 14 18Z"/><path fill="#a83509" d="M14 18 40 0 18 23 11 28Z"/><path fill="#ffb55e" d="M0 5 40 0 14 18Z"/></svg></i></div><div class="grid">${each(5,j=>`<div><img loading="lazy" decoding="async" src="assets/step${j}.webp" alt="">${t[j+2]}</div>`)}</div>`
  break
  case 'about5':
  body=`<h3>${t[0]}</h3><div class="grid">${each(5,j=>`<article><img loading="lazy" decoding="async" src="assets/value${j}.webp" alt=""><b>${t[1+2*j]}</b><p>${t[2+2*j]}</p></article>`)}</div>`
  break
  case 'home1':
- body=`<a class="preview" href="#preview" aria-label="Discover the ExamBricks experience"><h2>${t[0]}</h2><img decoding="async" loading="lazy" width="2720" height="1530" src="assets/preview.webp" alt=""></a>`
+ body=`<a class="preview" href="#preview" aria-label="Discover the ExamBricks experience"><h2>${t[0]}</h2><img decoding="async" loading="lazy" width="2720" height="1530" src="assets/preview.webp" alt=""><i class="shutters" aria-hidden="true"></i></a>`
  break
  case 'home2':
- body=`<div class="pair">${illustration('product',1666,944)}<div><h2>Our Product</h2><h3>A complete exam preparation solution</h3><p>${t[2]}</p>${cta('home/7','Learn More')}</div></div>`
+ body=`<div class="pair">${illustration('product',1666,944)}<div><h2>${inkAccent('Our Product')}</h2><h3>A complete exam preparation solution</h3><p>${t[2]}</p>${cta('home/7','Learn More')}</div></div>`
  break
  case 'home5':
  body=`<div class="pair"><div><h2>Everything Your Institution<br>Needs in One Place</h2><p>${t.slice(1,4).join(' ')}</p><ul>${each(3,j=>`<li>${illustration('service'+j,52,51)}${t[j+4]}</li>`)}</ul></div>${illustration('dashboard',4096,3072)}</div>`
@@ -187,10 +195,10 @@ function section(page,i,[h,lines]){
  body=`<div class="pair">${illustration('practice',705,507)}<div><h2>Experience Real<br>Exam-Style Practice</h2><p>${t[1]}</p><div class="skills">${['Listening','Writing','Reading','Speaking'].map((name,j)=>`<a href="#${j?'ielts/'+(j===2?2:3):'listening'}">${illustration('skill'+j,31,30)}${name}</a>`).join('')}</div></div></div>`
  break
  case 'home8':
- body=`<div class="pair"><div><h2>Experience<br><span>ExamBricks</span> for free.</h2><p>${t[1]}</p>${cta('tests','Get your free test')}</div>${illustration('free-test',559,420)}</div>`
+ body=`<div class="pair"><div><h2>Experience<br>${inkAccent('ExamBricks')} for free.</h2><p>${t[1]}</p>${cta('tests','Get your free test')}</div>${illustration('free-test',559,420)}</div>`
  break
  case 'home10':
- body=`<div class="banner"><div><h2>${t[0]}</h2><p>${t[1]}</p></div><div class="partner-actions">${cta('contact','Partner with Us')}${cta('contact','Request a Demo')}</div>${illustration('cap',223,160)}</div>`
+ body=`<div class="banner"><div><h2>${t[0]}</h2><p>${t[1]}</p></div><div class="partner-actions">${cta('contact','Partner with Us')}${cta('contact','Request a Demo')}</div>${illustration('cap',223,160)}<div class="celebration" aria-hidden="true">${each(12,j=>`<i style="--angle:${j*30}deg;--distance:${[54,74,62,85][j%4]}px;--wait:${(j%3)*55}ms"></i>`)}</div></div>`
  break
  case 'about1':
  body=`<div class="pair">${illustration('office',690,437)}<div><b class="tag">Our Story</b><h2>${t[1]}<br>${t[2]}</h2><p>${t[3]}</p><p>${t[4]}.</p>${cta('about/3','Our Journey')}</div></div>`
@@ -403,6 +411,21 @@ const curveObserver=new ResizeObserver(([entry])=>{
                              Math.round(entry.contentRect.height*devicePixelRatio))
 })
 curveObserver.observe($('#footer-curve'),{box:'devicePixelContentBoxSize' in ResizeObserverEntry.prototype?'device-pixel-content-box':'content-box'})
+function revealPage(){
+ document.querySelector('.page-sweep')?.remove()
+ if(reduceMotion.matches || !Element.prototype.animate)return
+ const sweep=document.createElement('div')
+ sweep.className='page-sweep'
+ sweep.setAttribute('aria-hidden','true')
+ document.body.append(sweep)
+ const bands=[0,1,2].map(i=>{
+  const band=document.createElement('i')
+  sweep.append(band)
+  return band.animate([{transform:'translateX(0)'},{transform:'translateX(100%)'}],
+   {duration:410,delay:i*48,easing:'cubic-bezier(.62,0,.18,1)',fill:'both'})
+ })
+ Promise.allSettled(bands.map(b=>b.finished)).then(()=>sweep.remove())
+}
 function render(route=location.hash.slice(1)){
  const [page,index]=route.split('/')
  const id=page||'home'
@@ -424,6 +447,7 @@ function render(route=location.hash.slice(1)){
   else window.scrollTo({top:0,behavior:reduceMotion.matches?'instant':'smooth'})
   return
  }
+ if($('main').firstElementChild)revealPage()
  stop();stop=()=>{}
  document.title=({home:'Home',about:'About Us',tests:'Mock Tests',ielts:'IELTS Academic',listening:'Listening Practice'})[id]+' | ExamBricks'
  if(id==='listening')practice()
@@ -489,7 +513,6 @@ backToTop.onclick=()=>{
  window.scrollTo({top:0,behavior:reducedMotion?'instant':'smooth'})
 }
 
-// Animate each item once per page. Content stays visible without animation support.
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
 function countImpact(number,delay){
  const final=number.dataset.total
@@ -509,28 +532,38 @@ function countImpact(number,delay){
  }
  requestAnimationFrame(tick)
 }
+// Prepare large artwork ahead of the viewport, without delaying its reveal.
+const artwork=new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries){
+  if(!isIntersecting)continue
+  artwork.unobserve(target)
+  target.loading='eager'
+  target.decode?.().catch(()=>{})
+ }
+},{rootMargin:'1200px 0px'})
+// Start each entrance once. CSS controls playback independently of scrolling.
 const entrances=new IntersectionObserver(entries=>{
  const groups=new Map()
  for(const {target,isIntersecting} of entries){
   if(!isIntersecting)continue
   entrances.unobserve(target)
-  if(target.matches('.preview img')){
-   const reveal=()=>target.classList.remove('preview-pending')
-   target.decode().then(reveal,reveal)
-   continue
-  }
+  target.classList.remove('awaiting-entry')
   if(reduceMotion.matches || !target.isConnected || target.matches(':focus-within'))continue
   const group=target.parentElement
   const order=groups.get(group)||0
   groups.set(group,order+1)
-  target.style.setProperty('--beat',Math.min(order,3)*42+'ms')
+  target.style.setProperty('--beat',Math.min(order,3)*35+'ms')
   target.classList.add('arrived')
   const number=target.querySelector('strong[data-total]:not(.counted)')
   if(number)countImpact(number,order*130)
  }
-},{rootMargin:'0px 0px 90px 0px'})
+})
 function observeEntrances(){
  entrances.disconnect()
+ artwork.disconnect()
+ for(const image of document.querySelectorAll('main :is(.preview,.pair > .illustration) img[loading="lazy"]')){
+  artwork.observe(image)
+ }
  if(reduceMotion.matches)return
  for(const number of document.querySelectorAll('.impact strong:not([data-total])')){
   number.dataset.total=number.textContent
@@ -543,9 +576,9 @@ function observeEntrances(){
   number.style.setProperty('--fill',0)
  }
  for(const item of document.querySelectorAll(
-  'main :is(.pair h2,.preview img,.pair > .illustration,.grid > *,.impact > div,.banner,.module,#home5 li,.skills a,#about2 article)'
+  'main :is(.shutters,.step-flight,#home2 h3,#home5 [data-art="dashboard"],#home8 [data-art="free-test"] img,section > h2,.pair h2,.pair > div > p,.preview h2,.grid > *,.impact > div,.banner,.module,#home5 li,.skills a,#about2 article)'
  )){
-  if(item.matches('.preview img'))item.classList.add('preview-pending')
+  item.classList.add('awaiting-entry')
   entrances.observe(item)
  }
 }
@@ -557,7 +590,7 @@ reduceMotion.addEventListener('change',()=>{
   number.style.setProperty('--fill',1)
   number.classList.add('counted')
  }
- document.querySelector('.preview img')?.classList.remove('preview-pending')
- document.querySelectorAll('main .arrived').forEach(el=>el.classList.remove('arrived'))
+
+ document.querySelectorAll('main .arrived,main .awaiting-entry').forEach(el=>el.classList.remove('arrived','awaiting-entry'))
 })
 render()
