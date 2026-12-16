@@ -159,7 +159,7 @@ function section(page,i,[h,lines]){
  let body
  switch(key){
  case 'tests1':
- body=`<h2>Available Mock Tests</h2>${t[1]}<a class="more" href="#more">View More →</a><div class="grid">${['IELTS','PTE','DTE'].map((name,j)=>`<a class="test" href="#${name.toLowerCase()}"><img loading="lazy" decoding="async" src="assets/test${j}.svg" alt=""><div><strong>${name}</strong><b>Mock Test</b>☷ ${j?3:4} Modules　◷ 2hr 30 min</div><span>View Details →</span></a>`).join('')}</div>`
+ body=`<h2>Available Mock Tests</h2>${t[1]}<a class="more" href="#more">View More →</a><div class="grid">${['IELTS','PTE','DTE'].map((name,j)=>`<a class="test" href="#${name.toLowerCase()}"><img loading="lazy" decoding="async" src="assets/test${j}.svg" alt=""><div><strong>${name}</strong><b>Mock Test</b>☷&nbsp;${j?3:4}&nbsp;Modules　◷&nbsp;2hr&nbsp;30&nbsp;min</div><span>View Details →</span></a>`).join('')}</div>`
  break
  case 'ielts2':case 'ielts3':
  body=each(2,j=>`<a class="module" href="#${t[2*j].toLowerCase()}"><img loading="lazy" decoding="async" src="assets/module${(i-2)*2+j}.${i===3&&j===1?'webp':'svg'}" alt=""><div><h2>${t[2*j]}</h2>${t[2*j+1]}</div></a>`)

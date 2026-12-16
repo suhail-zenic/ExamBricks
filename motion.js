@@ -18,19 +18,20 @@
   for(const card of document.querySelectorAll(CARDS)){
    if(card.querySelector(':scope>.fx-spot'))continue
    card.classList.add('fx-card')
-   const spot=document.createElement('span')
+   // Custom tags, so existing rules such as `.test span` (the View Details
+   // pill) or `.hero > div` can never style these decorative layers.
+   const spot=document.createElement('fx-spot')
    spot.className='fx-spot'
    spot.setAttribute('aria-hidden','true')
    card.append(spot)
   }
   for(const hero of document.querySelectorAll('#main .hero')){
    if(hero.querySelector(':scope>.fx-orbs'))continue
-   // A span, so the hero's `> div` layout rules don't apply to it.
-   const layer=document.createElement('span')
+   const layer=document.createElement('fx-orbs')
    layer.className='fx-orbs'
    layer.setAttribute('aria-hidden','true')
-   layer.innerHTML='<b></b><b></b><b></b>'+Array.from({length:7},(_,i)=>
-    `<i style="--i:${i};--x:${[8,22,37,49,61,83,93][i]}%;--s:${[14,9,18,11,8,15,10][i]}px;--d:${[13,17,11,19,15,12,18][i]}s;--w:${-[2,7,4,11,1,9,6][i]}s"></i>`).join('')
+   layer.innerHTML='<fx-orb></fx-orb><fx-orb></fx-orb><fx-orb></fx-orb>'+Array.from({length:7},(_,i)=>
+    `<fx-brick style="--x:${[8,22,37,49,61,83,93][i]}%;--s:${[14,9,18,11,8,15,10][i]}px;--d:${[13,17,11,19,15,12,18][i]}s;--w:${-[2,7,4,11,1,9,6][i]}s"></fx-brick>`).join('')
    hero.prepend(layer)
   }
   scrollFrame()
@@ -101,7 +102,7 @@
   const container=host.querySelector(':scope>.fx-spot')||host
   const r=container.getBoundingClientRect()
   const size=Math.hypot(r.width,r.height)*2
-  const wave=document.createElement('span')
+  const wave=document.createElement('fx-ripple')
   wave.className='fx-ripple'
   wave.setAttribute('aria-hidden','true')
   wave.style.cssText=`width:${size}px;height:${size}px;left:${e.clientX-r.left-size/2}px;top:${e.clientY-r.top-size/2}px`

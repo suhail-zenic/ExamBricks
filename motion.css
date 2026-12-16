@@ -13,28 +13,28 @@
   transform:translate3d(calc(var(--px,0) * 22px),calc(var(--py,0) * 16px),0);
   transition:transform 1s var(--fx-ease)
  }
- .fx-orbs b{
-  position:absolute;border-radius:50%;filter:blur(48px);opacity:.42;
+ .fx-orbs fx-orb{
+  display:block;position:absolute;border-radius:50%;filter:blur(48px);opacity:.42;
   animation:orb-drift 18s ease-in-out infinite alternate
  }
- .fx-orbs b:nth-child(1){width:34%;aspect-ratio:1;left:24%;top:-22%;background:#ffc58c}
- .fx-orbs b:nth-child(2){width:28%;aspect-ratio:1;left:-8%;bottom:-24%;background:#ff9a4d;animation-duration:22s;animation-delay:-6s;opacity:.3}
- .fx-orbs b:nth-child(3){width:24%;aspect-ratio:1;right:4%;top:8%;background:#ffe0bd;animation-duration:15s;animation-delay:-3s}
+ .fx-orbs fx-orb:nth-child(1){width:34%;aspect-ratio:1;left:24%;top:-22%;background:#ffc58c}
+ .fx-orbs fx-orb:nth-child(2){width:28%;aspect-ratio:1;left:-8%;bottom:-24%;background:#ff9a4d;animation-duration:22s;animation-delay:-6s;opacity:.3}
+ .fx-orbs fx-orb:nth-child(3){width:24%;aspect-ratio:1;right:4%;top:8%;background:#ffe0bd;animation-duration:15s;animation-delay:-3s}
  @keyframes orb-drift{
   0%{transform:translate(0,0) scale(1)}
   50%{transform:translate(6%,8%) scale(1.12)}
   100%{transform:translate(-5%,-4%) scale(.94)}
  }
  /* Little bricks rising through the hero: the ExamBricks motif. */
- .fx-orbs i{
-  position:absolute;left:var(--x);bottom:-40px;width:calc(var(--s) * 1.7);height:var(--s);
+ .fx-orbs fx-brick{
+  display:block;position:absolute;left:var(--x);bottom:-40px;width:calc(var(--s) * 1.7);height:var(--s);
   border-radius:3px;opacity:0;
   background:linear-gradient(135deg,#ff9b4f,#fc5a14);
   box-shadow:inset 0 -2px #c63f0040,0 4px 10px #fc5a1426;
   animation:brick-rise var(--d) var(--w) linear infinite
  }
- .fx-orbs i:nth-child(3n){background:linear-gradient(135deg,#ffd6aa,#ffab64)}
- .fx-orbs i:nth-child(4n){background:linear-gradient(135deg,#3a2318,#140c08)}
+ .fx-orbs fx-brick:nth-child(3n){background:linear-gradient(135deg,#ffd6aa,#ffab64)}
+ .fx-orbs fx-brick:nth-child(4n){background:linear-gradient(135deg,#3a2318,#140c08)}
  @keyframes brick-rise{
   0%{transform:translateY(0) rotate(0deg);opacity:0}
   12%{opacity:.55}
@@ -68,7 +68,7 @@
 
  /* ---------- Click ripple ---------- */
  .fx-ripple{
-  position:absolute;z-index:-1;border-radius:50%;pointer-events:none;scale:0;
+  display:block;position:absolute;z-index:-1;border-radius:50%;pointer-events:none;scale:0;
   background:radial-gradient(circle,#ffffff8c 0 8%,#ffffff38 35%,transparent 65%);
   animation:ripple .7s var(--fx-ease) forwards
  }
