@@ -1293,3 +1293,8 @@ dialog .pop-exams a:is(:hover,:focus-visible){
  @keyframes ring-in{from{opacity:0;transform:scale(.6)}}
  @keyframes pop-rise{from{opacity:0;translate:0 12px}}
 }
+
+/* Freeze the page behind any open popup or the mobile menu. The stable
+   scrollbar gutter keeps the layout from shifting when the bar hides. */
+html:has(dialog[open]){overflow:hidden}
+dialog{overscroll-behavior:contain}
