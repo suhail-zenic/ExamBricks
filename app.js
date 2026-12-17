@@ -399,9 +399,28 @@ function practice(){
  <form></form></div>`
  let current=0,answers=[],timer,remaining=2700
  const play=$('#play'),form=$('form'),audio=$('audio'),seek=$('#seek'),volume=$('#volume')
+ // iPhones and iPads ignore audio.volume (it always reads 1), so there the
+ // recording plays through a Web Audio gain node that the slider controls.
+ audio.volume=.5
+ const fixedVolume=audio.volume!==.5
+ let sound,gain
+ function connectGain(){
+  const Context=window.AudioContext||window.webkitAudioContext
+  if(!fixedVolume||!Context)return
+  if(!sound){
+   // Keep playing with the silent switch on, as a plain <audio> element does.
+   if(navigator.audioSession)navigator.audioSession.type='playback'
+   sound=new Context()
+   gain=sound.createGain()
+   gain.gain.value=volume.valueAsNumber/100
+   sound.createMediaElementSource(audio).connect(gain).connect(sound.destination)
+  }
+  if(sound.state==='suspended')sound.resume()
+ }
  volume.oninput=()=>{
   const level=volume.valueAsNumber
-  audio.volume=level/100
+  if(gain)gain.gain.setTargetAtTime(level/100,gain.context.currentTime,.02)
+  else audio.volume=level/100
   volume.style.setProperty('--level',level+'%')
   volume.setAttribute('aria-valuetext',level+'%')
   volume.nextElementSibling.value=level+'%'
@@ -437,7 +456,7 @@ function practice(){
   audio.currentTime=Number(seek.value)*audio.duration/100
   updateProgress()
  }
- stop=()=>{clearInterval(timer);cancelAnimationFrame(frame);audio.pause()}
+ stop=()=>{clearInterval(timer);cancelAnimationFrame(frame);audio.pause();sound?.close();sound=gain=null}
  function start(){
  if(timer)return
  const end=Date.now()+remaining*1000
@@ -450,6 +469,7 @@ function practice(){
  play.onclick=async()=>{
   if(!audio.paused){audio.pause();syncPlayback();return}
   try{
+   connectGain()
    const playback=audio.play()
    syncPlayback()
    await playback
