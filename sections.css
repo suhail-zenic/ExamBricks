@@ -492,6 +492,24 @@ details[open]{background:#fff8f1}
  main{--settle:cubic-bezier(.2,.8,.2,1)}
  .exam-label{animation:headline-in .72s var(--settle) backwards}
  .hero-art img{transform-origin:bottom center;animation:portrait-in .88s .12s var(--settle) backwards}
+ /* Home hero scene: the plane's flight itself is driven by launchPlane() in app.js. */
+ .flight-orbit{transform-origin:1040px 412px;animation:orbit 4.8s cubic-bezier(.22,.65,.28,1) both}
+ .flight-orbit.inner{animation-direction:reverse;animation-timing-function:cubic-bezier(.72,0,.78,.35)}
+ @keyframes orbit{from{transform:rotate(-48deg)}to{transform:rotate(0deg)}}
+ .flight-halo{transform-origin:1040px 412px;animation:halo-breathe 6s 2.4s ease-in-out infinite alternate}
+ @keyframes halo-breathe{to{transform:scale(1.025)}}
+ .flight-glints{transform-origin:1220px 60px;animation:glint .8s 2.2s ease-out backwards}
+ @keyframes glint{from{transform:scale(0) rotate(-60deg)}55%{transform:scale(1.24) rotate(8deg)}}
+ .flight-burst{transform-box:fill-box;transform-origin:center}
+ /* Once landed, the plane hangs on the breeze and its trail keeps flowing. */
+ .flight-idle{animation:plane-hover 3.4s 2.6s ease-in-out infinite alternate}
+ @keyframes plane-hover{
+  from{transform:translate(0,0) rotate(0deg)}
+  to{transform:translate(4px,-7px) rotate(-3deg)}
+ }
+ .flight-route{animation:trail-flow 1.4s 2.6s linear infinite}
+ @keyframes trail-flow{to{stroke-dashoffset:-14}}
+ .fx-offscreen :is(.flight-idle,.flight-route,.flight-halo){animation-play-state:paused}
  #home0 h1 span:after{animation:draw-line .56s .36s var(--settle) backwards}
  .hero .actions a{animation:brick-in .6s .28s var(--settle) backwards}
  .hero .actions a+a{animation-delay:.38s}
