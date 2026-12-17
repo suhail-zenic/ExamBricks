@@ -399,14 +399,14 @@ function practice(){
  <form></form></div>`
  let current=0,answers=[],timer,remaining=2700
  const play=$('#play'),form=$('form'),audio=$('audio'),seek=$('#seek'),volume=$('#volume')
- // iPhones and iPads ignore audio.volume (it always reads 1), so there the
- // recording plays through a Web Audio gain node that the slider controls.
- audio.volume=.5
- const fixedVolume=audio.volume!==.5
+ // Phones often ignore audio.volume: iOS accepts and reports the new value
+ // but keeps playing at full volume. So the recording plays through a Web
+ // Audio gain node that the slider controls. A page opened from disk cannot
+ // route its audio this way (it would go silent), so it keeps audio.volume.
  let sound,gain
  function connectGain(){
   const Context=window.AudioContext||window.webkitAudioContext
-  if(!fixedVolume||!Context)return
+  if(!Context||location.protocol==='file:')return
   if(!sound){
    // Keep playing with the silent switch on, as a plain <audio> element does.
    if(navigator.audioSession)navigator.audioSession.type='playback'
