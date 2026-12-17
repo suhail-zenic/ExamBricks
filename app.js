@@ -417,9 +417,19 @@ function practice(){
   }
   if(sound.state==='suspended')sound.resume()
  }
+ // While the position bar is dragged the recording fades out, rather than
+ // stuttering through every point the finger passes, and fades back in once
+ // it has jumped to where the bar was let go.
+ let scrubbing=false
+ function fadeTo(level,ease){
+  if(!gain){audio.muted=level===0;return}
+  const now=sound.currentTime
+  gain.gain.cancelScheduledValues(now)
+  gain.gain.setTargetAtTime(level,now,ease)
+ }
  volume.oninput=()=>{
   const level=volume.valueAsNumber
-  if(gain)gain.gain.setTargetAtTime(level/100,gain.context.currentTime,.02)
+  if(gain){if(!scrubbing)fadeTo(level/100,.02)}
   else audio.volume=level/100
   volume.style.setProperty('--level',level+'%')
   volume.setAttribute('aria-valuetext',level+'%')
@@ -428,16 +438,20 @@ function practice(){
  }
  volume.oninput()
  let frame, lastSecond=-1
- function updateProgress(){
-  if(!Number.isFinite(audio.duration))return
-  const pct=100*audio.currentTime/audio.duration
-  seek.value=pct
+ function showPosition(pct){
   seek.parentElement.style.setProperty('--played',pct+'%')
-  const second=Math.floor(audio.currentTime)
+  const second=Math.floor(pct*audio.duration/100)
   if(second!==lastSecond){
    seek.setAttribute('aria-valuetext',second+' of '+Math.round(audio.duration)+' seconds')
    lastSecond=second
   }
+ }
+ function updateProgress(){
+  // The bar follows the finger, not the recording, while it is dragged.
+  if(scrubbing||!Number.isFinite(audio.duration))return
+  const pct=100*audio.currentTime/audio.duration
+  seek.value=pct
+  showPosition(pct)
  }
  function tick(){
   updateProgress()
@@ -450,12 +464,26 @@ function practice(){
   tick()
  }
  audio.onplay=audio.onpause=audio.onended=syncPlayback
- audio.onloadedmetadata=audio.onseeked=updateProgress
+ audio.onloadedmetadata=updateProgress
+ audio.onseeked=()=>{
+  if(scrubbing)return
+  updateProgress()
+  fadeTo(volume.valueAsNumber/100,.06)
+ }
  seek.oninput=()=>{
   if(!audio.duration)return
-  audio.currentTime=Number(seek.value)*audio.duration/100
-  updateProgress()
+  if(!scrubbing){scrubbing=true;fadeTo(0,.015)}
+  showPosition(Number(seek.value))
  }
+ // Jump once, when the bar is let go (or a key has moved it).
+ function commitSeek(){
+  if(!scrubbing)return
+  scrubbing=false
+  audio.currentTime=Number(seek.value)*audio.duration/100
+ }
+ seek.onchange=commitSeek
+ seek.addEventListener('pointerup',commitSeek)
+ seek.addEventListener('pointercancel',commitSeek)
  stop=()=>{clearInterval(timer);cancelAnimationFrame(frame);audio.pause();sound?.close();sound=gain=null}
  function start(){
  if(timer)return
