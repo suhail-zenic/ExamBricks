@@ -1,6 +1,6 @@
 const $ = selector => document.querySelector(selector)
 const links = {
- Home:'home','About Us':'about','Products and Features':'home/7',Solutions:'home/5',
+ Home:'home','About Us':'about','Products and Features':'features',Solutions:'home/5',
  'How It Works':'home/9','Contact Us':'contact',FAQs:'ielts/5'
 }
 const products={'IELTS Preparation':'ielts','PTE Preparation':'pte','Practice Materials':'home/6','Mock Tests':'tests'}
@@ -121,7 +121,9 @@ const topics=[
  ['Our Story','about/1'],['Our Vision and Mission','about/2'],['Our Impact','about/3'],
  ['Founding Partner Programme','about/7'],['Test Instructions','tests/3'],
  ['IELTS Listening and Reading Modules','ielts/2'],['IELTS Writing and Speaking Modules','ielts/3'],['Study Planner and Test Generator','home/3'],
- ['Supported Examinations','home/4']
+ ['Supported Examinations','home/4'],['Product Features','home/7'],
+ ['Tools for Students','features/1'],['Tools for Teachers','features/2'],['Academy Management Suite','features/3'],
+ ['Why Academies Choose ExamBricks','features/4'],['Platform Details','features/5']
 ]
 $('#search').onclick=()=>{
  show(`<section class="site-search">
@@ -162,8 +164,31 @@ $('#search').onclick=()=>{
 }
 const actions={
  home:[['tests','Get Started'],['tests','Take a free test']],
- ielts:[['ielts/2','Get Started'],['listening','Take a free IELTS test']]
+ ielts:[['ielts/2','Get Started'],['listening','Take a free IELTS test']],
+ features:[['contact','Request a Demo'],['listening','Try a free test']]
 }
+// Line icons for the Products & Features page, drawn in the card's own colour.
+const featureIcons={
+ student:'M7 7.5 12 5l5 2.5-5 2.5zM17 7.5V11M8.5 9.2V11a3.5 3.5 0 0 0 7 0V9.2M5 21a7 7 0 0 1 14 0',
+ target:'M20 12a8 8 0 1 1-8-8M16 12a4 4 0 1 1-4-4M12 12l7-7M16 5h3v3',
+ headphones:'M3 15v-3a9 9 0 0 1 18 0v3M3 13h4v8H3zM17 13h4v8h-4z',
+ book:'M12 6.5C9.5 4.8 6 4.4 3 5v14c3-.6 6.5-.2 9 1.5 2.5-1.7 6-2.1 9-1.5V5c-3-.6-6.5-.2-9 1.5zM12 6.5v14',
+ pencil:'M4 20l1.2-4.8L16 4.4 19.6 8 8.8 18.8zM13.8 6.6l3.6 3.6',
+ mic:'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6',
+ paper:'M6 3h8.5L19 7.5V21H6zM14 3v5h5M9 13h7M9 17h5',
+ books:'M3 4h4v16H3zM9 4h4v16H9zM15 5.5l3.4-1 3.6 14.6-3.4 1z',
+ checklist:'M5 3h14v18H5zM8 8.5l1.5 1.5L12.5 7M8 15l1.5 1.5 3-3M14.5 8.5H17M14.5 15H17',
+ trophy:'M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5a3.5 3.5 0 0 0 3.8 3.6M16 6h3.5a3.5 3.5 0 0 1-3.8 3.6M12 13v4M8 21h8M10 17h4z',
+ teacher:'M3 4h18v12H3zM8 20h8M12 16v4M7.5 9.5l2.5 2.5 5-5',
+ bars:'M5 20v-6M12 20V5M19 20v-9M3 20h18',
+ academy:'M3 9 12 4l9 5zM5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 21h18',
+ dashboard:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+ people:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18 13.5a6.5 6.5 0 0 1 3.5 6.5',
+ coupon:'M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM14.5 7v2M14.5 11v2M14.5 15v2',
+ growth:'M3 21h18M6 17v-3M11 17v-6M16 17v-4M4 11l6-5 4 3 6-5M16.5 4H20v3.5',
+ rupee:'M7 4h10M7 8.5h10M7 4h3a4.5 4.5 0 0 1 0 9H7l8 7'
+}
+const featureIcon=name=>`<svg class="feature-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${featureIcons[name]}"/></svg>`
 const vectorArt=new Set(['instructions','cap','idea'])
 function illustration(name,w,h){
  const ext=vectorArt.has(name)?'svg':name==='strengths'?'jpg':'webp'
@@ -373,6 +398,31 @@ function section(page,i,[h,lines]){
  case 'ielts6':
  body=`<div class="banner">${illustration('idea',175,140)}<div><h2>${t[0]}</h2><p>${t[1]}</p></div>${cta('listening','Take a free IELTS test')}</div>`
  break
+ case 'features1':{
+  const cards=[['target','tests'],['headphones','listening'],['book','reading'],['pencil','writing'],['mic','speaking'],
+   ['paper','tests'],['books','home/3'],['checklist','home/3'],['trophy','home/3']]
+  body=`<h2 class="feature-title"><span>${featureIcon('student')}</span>${t[0]}</h2><div class="grid">${cards.map(([icon,url],j)=>
+   `<a class="feature" href="#${url}"><i>${featureIcon(icon)}</i><h3>${t[1+2*j].replace(' - ',' &ndash; ')}</h3><p>${t[2+2*j]}</p><b aria-hidden="true">→</b></a>`).join('')}</div>`
+  break
+ }
+ case 'features2':
+  body=`<div class="teach"><div><b class="tag">${featureIcon('teacher')}${t[0]}</b><h2>${t[1].replace('\n','<br><span>')}</span></h2><p>${t[2]}</p></div>
+  <div class="grid">${['paper','bars','checklist'].map((icon,j)=>`<article>${featureIcon(icon)}<h3>${t[3+2*j]}</h3><p>${t[4+2*j]}</p></article>`).join('')}</div>
+  ${illustration('teacher',982,727)}</div>`
+  break
+ case 'features3':
+  body=`<div class="suite"><div><b class="tag">${featureIcon('academy')}${t[0]}</b><h2>${t[1].replace('\n','<br><span>')}</span></h2><p>${t[2]}</p></div>
+  <div class="grid">${['dashboard','people','coupon','growth'].map((icon,j)=>`<article>${featureIcon(icon)}<h3>${t[3+2*j]}</h3><p>${t[4+2*j]}</p></article>`).join('')}</div></div>`
+  break
+ case 'features4':
+  body=`<h2>Why Academies Choose <span>ExamBricks</span></h2><table class="compare">
+   <thead><tr><th scope="col">${t[1]}</th><td></td><th scope="col">${t[2]}</th></tr></thead>
+   <tbody>${['pencil','mic','paper','growth','rupee'].map((icon,j)=>`<tr><td><span>${t[4+3*j]}</span></td><th scope="row"><i>${featureIcon(icon)}</i><span>${t[3+3*j]}</span></th><td><span>${t[5+3*j]}</span></td></tr>`).join('')}</tbody>
+  </table>`
+  break
+ case 'features5':
+  body=`<div class="platform"><div><h2>${t[0]}</h2><ul>${t.slice(1).map(line=>`<li>${line}</li>`).join('')}</ul>${cta('contact','Request a Demo')}${cta('contact','Partner with Us')}</div>${illustration('platform',900,656)}</div>`
+  break
  }
  return `<div class="screen"><section id="${key}">${body}</section></div>`
 }
@@ -633,7 +683,7 @@ function render(route=location.hash.slice(1)){
  }
  if($('main').firstElementChild)revealPage()
  stop();stop=()=>{}
- document.title=({home:'Home',about:'About Us',tests:'Mock Tests',ielts:'IELTS Academic',listening:'Listening Practice'})[id]+' | ExamBricks'
+ document.title=({home:'Home',about:'About Us',tests:'Mock Tests',ielts:'IELTS Academic',features:'Products & Features',listening:'Listening Practice'})[id]+' | ExamBricks'
  if(id==='listening')practice()
  else $('main').innerHTML=sections[id].map((s,i)=>section(id,i,s)).join('')
  launchPlane()
@@ -761,7 +811,7 @@ function observeEntrances(){
   number.style.setProperty('--fill',0)
  }
  for(const item of document.querySelectorAll(
-  'main :is(.shutters,.step-flight,#home2 h3,#home5 [data-art="dashboard"],#home8 [data-art="free-test"] img,section > h2,.pair h2,.pair > div > p,.preview h2,.grid > *,.impact > div,.banner,.module,#home5 li,.skills a,#about2 article)'
+  'main :is(.shutters,.step-flight,#home2 h3,#home5 [data-art="dashboard"],#home8 [data-art="free-test"] img,section > h2,.pair h2,.pair > div > p,.preview h2,.grid > *,.impact > div,.banner,.module,#home5 li,.skills a,#about2 article,.teach,.suite,.compare tbody tr,.platform)'
  )){
   item.classList.add('awaiting-entry')
   entrances.observe(item)
