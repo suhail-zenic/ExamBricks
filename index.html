@@ -7,6 +7,18 @@
 <title>ExamBricks</title>
 <link rel="preload" href="assets/fonts/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// Start the opening page's hero picture now, alongside the CSS, instead of
+// after the scripts have built the page.
+(()=>{
+ const page=location.hash.slice(1).split('/')[0]
+ if(page==='listening')return
+ const art={about:'about-hd',tests:'tests-hd',ielts:'ielts-hd',features:'features-hd'}[page]||'student'
+ const link=document.createElement('link')
+ link.rel='preload';link.as='image';link.fetchPriority='high';link.href=`assets/${art}.webp`
+ document.head.append(link)
+})()
+</script>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="sections.css">
 <link rel="stylesheet" href="motion.css">
