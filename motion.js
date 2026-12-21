@@ -6,7 +6,7 @@
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
  const finePointer=matchMedia('(hover:hover) and (pointer:fine)')
  const root=document.documentElement
- const CARDS='#main :is(.test,.module,#home3 article,#about5 article,#home4 .grid a,#about2 article,.feature,.teach article,.suite article)'
+ const CARDS='#main :is(.test,.module,#home3 article,#about5 article,#home4 .grid a,#about2 article,.feature,.teach article,.suite article,.sol-card,.sol-more a)'
  const MAGNETS=':is(.actions a,.cta,#login,#search,.listen-demo,#back-to-top)'
  const RIPPLES=':is(.actions a,.cta,#login,.drawer-test,.practice form button,.skills a,.test,.module)'
  const active=()=>!reduce.matches

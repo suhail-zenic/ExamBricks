@@ -1,6 +1,6 @@
 const $ = selector => document.querySelector(selector)
 const links = {
- Home:'home','About Us':'about','Products and Features':'features',Solutions:'home/5',
+ Home:'home','About Us':'about','Products and Features':'features',Solutions:'solutions',
  'How It Works':'home/9','Contact Us':'contact',FAQs:'ielts/5'
 }
 const products={'IELTS Preparation':'ielts','PTE Preparation':'pte','Practice Materials':'home/6','Mock Tests':'tests'}
@@ -123,7 +123,8 @@ const topics=[
  ['IELTS Listening and Reading Modules','ielts/2'],['IELTS Writing and Speaking Modules','ielts/3'],['Study Planner and Test Generator','home/3'],
  ['Supported Examinations','home/4'],['Product Features','home/7'],
  ['Tools for Students','features/1'],['Tools for Teachers','features/2'],['Academy Management Suite','features/3'],
- ['Why Academies Choose ExamBricks','features/4'],['Platform Details','features/5']
+ ['Why Academies Choose ExamBricks','features/4'],['Platform Details','features/5'],
+ ...solutionOrder.map(id=>['Solutions for '+solutionPages[id].name,solutionUrl(id)])
 ]
 $('#search').onclick=()=>{
  show(`<section class="site-search">
@@ -140,9 +141,11 @@ $('#search').onclick=()=>{
  input.oninput=()=>{
   const terms=input.value.trim().toLowerCase().split(/\s+/)
   const matches=topics.filter(([key,url])=>{
-   const page=sections[url.split('/')[0]]
-   const lines=page?.[url.split('/')[1]]?.[1]||[]
-   const content=[key,url.split('/')[0],...lines.map(l=>l[2])].join(' ').toLowerCase()
+   const [id,index]=resolveRoute(url).split('/')
+   const page=sections[id]
+   // A whole Solutions page is searched by all of its copy.
+   const lines=index!==undefined?page?.[index]?.[1]||[]:Object.hasOwn(solutionPages,id)?page.flatMap(s=>s[1]):[]
+   const content=[key,id,...lines.map(l=>l[2])].join(' ').toLowerCase()
    return terms.every(term=>content.includes(term))
   })
   matches.sort(([a],[b])=>Number(b.toLowerCase().includes(terms[0]))-Number(a.toLowerCase().includes(terms[0])))
@@ -298,6 +301,7 @@ function inkAccent(label){
  </svg></span>`
 }
 function section(page,i,[h,lines]){
+ if(Object.hasOwn(solutionPages,page))return solutionSection(page,i)
  const key=page+i,t=lines.map(l=>l[2]),each=(n,fn)=>Array.from({length:n},(_,j)=>fn(j)).join('')
  if(i===0)return hero(page,t)
  let body
@@ -644,6 +648,7 @@ function revealPage(){
  Promise.allSettled(bands.map(b=>b.finished)).then(()=>sweep.remove())
 }
 function render(route=location.hash.slice(1)){
+ route=resolveRoute(route)
  const [page,index]=route.split('/')
  const id=page||'home'
  toggleMenu(false)
@@ -672,8 +677,10 @@ function render(route=location.hash.slice(1)){
   actions:cta('listening','Try IELTS Listening')
  }));return
  }
+ // A single solution page sits under Solutions in the menu.
+ const inSolutions=Object.hasOwn(solutionPages,id)&&id!=='solutions'
  for(const link of nav.children){
-  if(link.hash==='#'+(route||'home'))link.setAttribute('aria-current',index?'location':'page')
+  if(link.hash==='#'+(inSolutions?'solutions':route||'home'))link.setAttribute('aria-current',index||inSolutions?'location':'page')
   else link.removeAttribute('aria-current')
  }
  if(Object.hasOwn(sections,id) && $('main').firstElementChild?.id===id+'0'){
@@ -683,7 +690,7 @@ function render(route=location.hash.slice(1)){
  }
  if($('main').firstElementChild)revealPage()
  stop();stop=()=>{}
- document.title=({home:'Home',about:'About Us',tests:'Mock Tests',ielts:'IELTS Academic',features:'Products & Features',listening:'Listening Practice'})[id]+' | ExamBricks'
+ document.title=(solutionPages[id]?.tab||{home:'Home',about:'About Us',tests:'Mock Tests',ielts:'IELTS Academic',features:'Products & Features',listening:'Listening Practice'}[id])+' | ExamBricks'
  if(id==='listening')practice()
  else $('main').innerHTML=sections[id].map((s,i)=>section(id,i,s)).join('')
  launchPlane()
@@ -710,7 +717,7 @@ document.addEventListener('click',e=>{
  render(route)
  }else if(link.hash===location.hash){
   modal.close()
-  const [page,index]=route.split('/')
+  const [page,index]=resolveRoute(route).split('/')
   if(index)focusSection(page+index,true)
   else window.scrollTo({top:0,behavior:reduceMotion.matches?'instant':'smooth'})
  }
@@ -743,7 +750,7 @@ new IntersectionObserver(([header])=>{
 backToTop.onclick=()=>{
  // Clear the section selection without re-rendering the current page.
  const [page,sectionId]=location.hash.slice(1).split('/')
- if(sectionId && Object.hasOwn(sections,page)){
+ if(/^\d+$/.test(sectionId||'') && Object.hasOwn(sections,page)){
   history.replaceState(history.state,'','#'+page)
   nav.querySelector('[aria-current]')?.removeAttribute('aria-current')
   nav.querySelector(`a[href="#${page}"]`)?.setAttribute('aria-current','page')
@@ -817,7 +824,7 @@ function observeEntrances(){
   number.style.setProperty('--fill',0)
  }
  for(const item of document.querySelectorAll(
-  'main :is(.shutters,.step-flight,#home2 h3,#home5 [data-art="dashboard"],#home8 [data-art="free-test"] img,section > h2,.pair h2,.pair > div > p,.preview h2,.grid > *,.impact > div,.banner,.module,#home5 li,.skills a,#about2 article,.teach,.suite,.compare tbody tr,.platform)'
+  'main :is(.shutters,.step-flight,#home2 h3,#home5 [data-art="dashboard"],#home8 [data-art="free-test"] img,section > h2,.pair h2,.pair > div > p,.preview h2,.grid > *,.impact > div,.banner,.module,#home5 li,.skills a,#about2 article,.teach,.suite,.compare tbody tr,.platform,.sol-intro,.sol-card,.sol-perks li,.sol-block,.sol-bridge,.sol-result,.sol-more-head,.sol-more a)'
  )){
   item.classList.add('awaiting-entry')
   entrances.observe(item)

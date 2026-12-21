@@ -1,0 +1,272 @@
+/* Solutions pages (paired with solutions.js).
+   Desktop sizes use the site's 1440-unit rem grid; phones use px. */
+
+/* ---------- Hero ---------- */
+#main .hero.sol-hero{background:linear-gradient(112deg,#fffaf4 0%,#fff1e4 55%,#ffe5cf 100%)}
+.sol-scene svg,.sol-art svg,.sol-badge svg,.sol-flight svg{display:block;width:100%;height:100%;overflow:visible}
+#main .sol-hero .sol-kicker{
+ display:inline-flex;align-items:center;gap:10px;margin:0 0 16rem;padding:6px 14px 6px 10px;max-width:none;
+ border-radius:99px;background:#ffffffc4;box-shadow:inset 0 0 0 1px #ffd2b0,0 6px 16px -10px #b8480b55;
+ font:600 clamp(11px,.95vw,13px)/1.3 Poppins,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#a33805
+}
+.sol-kicker a{color:#c2410c;text-decoration:underline;text-decoration-color:#ffb27a;text-underline-offset:3px}
+.sol-kicker i{font-style:normal;color:#e9a77a}
+.sol-dot{width:9px;height:9px;border-radius:50%;background:#ff6a1a;box-shadow:0 0 0 4px #ff6a1a2e}
+#main .sol-hero .actions a+a{background:#fff;color:#b23900;box-shadow:inset 0 0 0 1.5px #ff9a5a,0 6px 14px -8px #c9470055}
+@media(hover:hover){#main .sol-hero .actions a+a:hover{background:#fff4ea}}
+@media(min-width:801px){
+ #main .hero.sol-hero{display:grid;align-content:center;min-height:480rem;padding-block:40rem}
+ #main .hero.sol-hero>.hero-art{
+  inset:0 auto 0 auto;right:calc(var(--outer-gap,0px) + 50rem);left:auto;width:610rem;height:100%;
+  max-width:none;margin:0;aspect-ratio:auto;mask-image:none;clip-path:none
+ }
+ #main .sol-hero>div{width:100%}
+ #main .sol-hero h1{max-width:780rem}
+ #main .sol-hero h1+p{max-width:560rem}
+}
+@media(min-width:801px) and (max-width:1100px){
+ #main .hero.sol-hero>.hero-art{width:520rem;right:calc(var(--outer-gap,0px) + 10rem);opacity:.96}
+ #main .sol-hero h1{max-width:600rem}
+ #main .sol-hero h1+p{max-width:500rem}
+}
+
+/* ---------- Shared section parts ---------- */
+.sol-sec{max-width:1248rem;width:100%;margin-inline:auto;padding-block:26rem;font-family:Inter,Arial,sans-serif;color:#2a1d16}
+.sol-eyebrow{
+ display:inline-flex;align-items:center;gap:9px;margin:0 0 8rem;
+ font:600 clamp(11px,.9vw,12.5px)/1.4 Poppins,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#c2410c
+}
+.sol-eyebrow::before{content:"";width:22px;height:3px;border-radius:3px;background:linear-gradient(90deg,#ff5a14,#ffad61)}
+#main .screen .sol-sec h2{font-family:Poppins,Arial,sans-serif;font-weight:600;color:#1d140f}
+.sol-art{position:relative;min-width:0;aspect-ratio:4/3}
+
+/* ---------- Overview ---------- */
+#solutions1{padding-block:58rem 30rem}
+.sol-intro{text-align:center;max-width:760rem;margin:0 auto}
+.sol-intro .sol-eyebrow{justify-content:center}
+.sol-intro>p:last-child{margin-top:12rem;color:#5b4a40;font-size:clamp(15px,1.24vw,17px);line-height:1.6;text-wrap:pretty}
+.sol-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30rem 32rem;margin-top:40rem}
+.sol-card{
+ position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:200rem minmax(0,1fr);
+ grid-template-rows:auto auto 1fr;column-gap:22rem;align-items:start;min-height:250rem;
+ padding:28rem 30rem 28rem 18rem;border-radius:26rem;color:#2a1d16;
+ background:radial-gradient(circle at 100% 0,#ffd9b766,transparent 46%),linear-gradient(150deg,#fffaf5,#ffecdc);
+ box-shadow:inset 0 0 0 1px #f6d6bb,0 5px 8px -6px #72361422,0 18px 36px -22px #813f2040
+}
+.sol-card:hover,.sol-more a:hover{color:#2a1d16}
+.sol-card .sol-badge{grid-row:1/4;align-self:center;display:block;aspect-ratio:220/170}
+.sol-num{
+ position:absolute;z-index:-1;right:22rem;bottom:-10rem;font:800 118rem/1 Inter,Arial,sans-serif;letter-spacing:-.06em;
+ color:transparent;-webkit-text-stroke:1.5px #f6c8a3;opacity:.8
+}
+#main .screen .sol-card h3{margin-top:10rem;font:600 clamp(19px,1.85vw,26px)/1.2 Poppins,Arial,sans-serif;letter-spacing:-.02em;color:#1d140f}
+.sol-card p{margin-top:10rem;color:#5b4a40;font-size:clamp(14px,1.15vw,16px);line-height:1.55}
+.sol-go{
+ align-self:end;justify-self:start;display:inline-flex;align-items:center;gap:10px;margin-top:18rem;padding:10rem 22rem;
+ border-radius:99rem;color:#fff;background:linear-gradient(115deg,#ff6d13,#ed4600);
+ font:500 clamp(13px,1.05vw,15px)/1.3 Poppins,Arial,sans-serif;
+ box-shadow:inset 0 1px 0 #ffffff35,0 8px 16px -10px #c94700aa;transition:gap .25s,box-shadow .25s
+}
+.sol-card:is(:hover,:focus-visible) .sol-go{gap:16px;box-shadow:inset 0 1px 0 #ffffff35,0 12px 22px -10px #c94700cc}
+.sol-included{margin-top:38rem;text-align:center}
+.sol-included>p{font:600 clamp(12px,.95vw,13px)/1.4 Poppins,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a6a58}
+ul.sol-perks{display:flex;flex-wrap:wrap;justify-content:center;gap:12rem;margin:14rem 0 0;padding:0;line-height:1.3}
+.sol-perks li{
+ display:inline-flex;align-items:center;gap:9px;margin:0;padding:10px 16px 10px 12px;border-radius:99px;
+ background:#fff;box-shadow:inset 0 0 0 1px #ffd9bd,0 6px 14px -10px #a3480f55;
+ font:500 clamp(13px,1vw,14.5px)/1.3 Inter,Arial,sans-serif;color:#4a3426
+}
+.sol-perks li::before{content:none}
+.sol-perks svg{width:20px;height:20px;flex:none;padding:3px;border-radius:50%;background:#ffead8;fill:none;stroke:#e24d00;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;box-sizing:content-box}
+.sol-cta-row{display:flex;justify-content:center;margin-top:34rem}
+#main .screen .sol-demo{min-height:60rem;padding:12rem 44rem;margin:0;font-size:clamp(15px,1.4vw,20px);font-weight:600}
+
+/* ---------- Challenges and help ---------- */
+.sol-block{display:grid;align-items:center;gap:36rem;border-radius:30rem;overflow:hidden}
+.sol-pains-block{
+ grid-template-columns:430rem minmax(0,1fr);padding:26rem 48rem 26rem 22rem;
+ background:radial-gradient(circle at 0 100%,#ffd6b066,transparent 40%),linear-gradient(120deg,#fff4e9,#ffe9d6);
+ box-shadow:inset 0 0 0 1px #f8d5b8
+}
+.sol-helps-block{
+ grid-template-columns:minmax(0,1fr) 430rem;padding:26rem 22rem 26rem 48rem;background:#fff;
+ box-shadow:inset 0 0 0 1px #f3e1d2,0 24px 44px -30px #8a3a0a59
+}
+ol.sol-list,ul.sol-list{display:grid;gap:8rem;margin:18rem 0 0;padding:0;list-style:none;line-height:1.5}
+.sol-list li{
+ display:flex;align-items:center;gap:16rem;margin:0;padding:10rem 14rem;border-radius:16rem;
+ font:500 clamp(15px,1.3vw,18px)/1.5 Inter,Arial,sans-serif;color:#2a1d16;transition:background-color .2s,translate .25s
+}
+.sol-list li::before{content:none}
+.sol-pains b{
+ flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#fff;color:#c2410c;
+ font:750 13px/1 Inter,Arial,sans-serif;letter-spacing:.02em;box-shadow:inset 0 0 0 1px #ffcfa8,0 4px 10px -6px #b8480b66
+}
+.sol-fixes i{
+ flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;
+ background:linear-gradient(135deg,#ff8a2b,#f04d00);box-shadow:0 8px 16px -8px #f04d00b3,inset 0 1px #ffffff55
+}
+.sol-fixes i svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){
+ .sol-pains li:hover{background:#ffffffb3}
+ .sol-fixes li:hover{background:#fff4ea}
+ .sol-list li:hover{translate:4px 0}
+}
+.sol-bridge{display:flex;flex-direction:column;align-items:center;gap:6px;margin:-12rem auto 10rem}
+.sol-bridge i{width:2px;height:22px;background:repeating-linear-gradient(#f68339 0 5px,transparent 5px 10px)}
+.sol-bridge span{
+ display:inline-flex;align-items:center;gap:8px;padding:7px 16px 7px 10px;border-radius:99px;background:#1d140f;color:#fff;
+ font:600 12px/1.3 Poppins,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 10px 20px -12px #1d140f
+}
+.sol-bridge svg{width:22px;height:18px}
+
+/* ---------- Result ---------- */
+.sol-result{
+ position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 300rem;align-items:center;gap:24rem;
+ padding:46rem 34rem 46rem 56rem;border-radius:30rem;color:#fff;
+ background:
+  radial-gradient(circle at 96% -30%,transparent 210rem,#ffffff14 211rem 212rem,transparent 213rem 250rem,#ffffff0e 251rem 252rem,transparent 253rem),
+  radial-gradient(circle at 10% 120%,#ff5a0a40,transparent 40%),
+  linear-gradient(120deg,#0e0a08 45%,#3d1a0b)
+}
+.sol-result::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(#ffffff26 1px,transparent 1.3px) 0 0/16px 16px;
+ mask-image:radial-gradient(ellipse 50% 90% at 100% 100%,#000,transparent 80%)
+}
+.sol-result .sol-eyebrow{color:#ffa565}
+#main .screen .sol-result h2{color:#fff}
+.sol-result p:not(.sol-eyebrow){margin-top:14rem;max-width:660rem;font:500 clamp(17px,1.6vw,23px)/1.5 Poppins,Arial,sans-serif;color:#fff3e8}
+#main .screen .sol-result .cta{margin-top:28rem}
+.sol-flight{aspect-ratio:320/220;align-self:center}
+
+/* ---------- More solutions ---------- */
+.sol-more-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.sol-all{display:inline-flex;align-items:center;gap:8px;margin-bottom:6rem;font:600 clamp(13px,1.05vw,15px)/1.3 Poppins,Arial,sans-serif;color:#c2410c}
+.sol-all span{transition:translate .25s}
+.sol-all:hover span{translate:4px 0}
+.sol-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20rem;margin:20rem 0 30rem}
+.sol-more a{
+ position:relative;display:flex;align-items:center;gap:12rem;padding:14rem 50rem 14rem 8rem;border-radius:22rem;
+ background:linear-gradient(145deg,#fffaf5,#fff0e3);box-shadow:inset 0 0 0 1px #f6dac4,0 12px 26px -22px #813f2066
+}
+.sol-more .sol-badge{flex:none;width:118rem;aspect-ratio:220/170}
+.sol-more b{display:block;font:600 clamp(14px,1.15vw,16.5px)/1.3 Poppins,Arial,sans-serif;color:#1d140f}
+.sol-more small{display:block;margin-top:4px;font:450 clamp(12.5px,.98vw,14px)/1.45 Inter,Arial,sans-serif;color:#6a5548}
+.sol-more a::after{
+ content:"";position:absolute;right:16rem;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;transition:background-color .2s,translate .25s;
+ background:#ffe8d2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 15 15 5M5 5H15V15' stroke='%23b23b05' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center/16px no-repeat
+}
+.sol-more a:is(:hover,:focus-visible)::after{background-color:#ffcd99;translate:2px -2px}
+
+/* ---------- Phones ---------- */
+@media(max-width:800px){
+ #main .hero.sol-hero>.hero-art{
+  position:relative;inset:auto;width:min(100%,520px);height:auto;aspect-ratio:720/540;
+  align-self:center;clip-path:none;mask-image:none;margin:4px auto -6px;flex:none
+ }
+ #main .sol-hero .sol-kicker{margin-bottom:12px;font-size:11px}
+ .sol-sec{padding:22px 5%}
+ #solutions1{padding-block:30px 20px}
+ .sol-grid{grid-template-columns:1fr;gap:14px;margin-top:20px}
+ .sol-card{grid-template-columns:104px minmax(0,1fr);column-gap:12px;min-height:0;padding:16px 16px 16px 8px;border-radius:20px}
+ .sol-card .sol-badge{grid-row:1/3;align-self:start}
+ .sol-go{grid-column:1/-1;justify-self:stretch;justify-content:center;margin-top:14px;padding:11px 18px}
+ .sol-num{font-size:84px;right:12px;bottom:-6px}
+ .sol-included{margin-top:24px}
+ ul.sol-perks{gap:8px;margin-top:10px}
+ .sol-perks li{padding:8px 12px 8px 9px}
+ .sol-cta-row{margin-top:22px}
+ #main .screen .sol-demo{width:100%;min-height:52px;padding:12px 18px;font-size:15px;text-align:center}
+ .sol-block,.sol-pains-block,.sol-helps-block{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:18px 16px 14px;border-radius:22px}
+ .sol-helps-block{flex-direction:column-reverse}
+ .sol-art{width:min(100%,340px);align-self:center}
+ ol.sol-list,ul.sol-list{gap:4px;margin-top:12px}
+ .sol-list li{gap:12px;padding:9px 6px;font-size:15px}
+ .sol-pains b{width:32px;height:32px;border-radius:10px;font-size:12px}
+ .sol-fixes i{width:34px;height:34px;border-radius:11px}
+ .sol-fixes i svg{width:18px;height:18px}
+ .sol-bridge{margin:-6px auto 8px}
+ .sol-result{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:26px 20px 8px;border-radius:22px}
+ .sol-result p:not(.sol-eyebrow){font-size:17px;margin-top:10px}
+ #main .screen .sol-result .cta{margin:20px 0 0;width:fit-content}
+ .sol-flight{width:min(70%,240px);align-self:flex-end;margin:-6px -8px 0 0}
+ .sol-more-head{align-items:flex-start;flex-direction:column;gap:2px}
+ .sol-more{grid-template-columns:1fr;gap:10px;margin:14px 0 20px}
+ .sol-more a{gap:8px;padding:10px 52px 10px 4px;border-radius:18px}
+ .sol-more .sol-badge{width:88px}
+ .sol-more a::after{right:14px}
+}
+@media(min-width:801px) and (max-width:1100px){
+ .sol-card{grid-template-columns:170rem minmax(0,1fr)}
+ .sol-pains-block{grid-template-columns:360rem minmax(0,1fr)}
+ .sol-helps-block{grid-template-columns:minmax(0,1fr) 360rem}
+ .sol-more a{flex-direction:column;align-items:flex-start;padding:14rem 16rem 50rem}
+ .sol-more a::after{top:auto;bottom:14rem;margin:0;left:16rem;right:auto}
+}
+
+/* ---------- Motion ---------- */
+@media(prefers-reduced-motion:no-preference){
+ .sa-float{animation:sa-float 5.5s ease-in-out infinite alternate}
+ .sa-float.d2{animation-duration:6.6s;animation-delay:-2.4s}
+ .sa-float.d3{animation-duration:4.6s;animation-delay:-1.3s}
+ @keyframes sa-float{from{transform:translateY(5px)}to{transform:translateY(-8px)}}
+ .sa-tassel{transform-box:fill-box;transform-origin:50% 0;animation:sa-sway 3.2s ease-in-out infinite alternate}
+ @keyframes sa-sway{from{transform:rotate(-8deg)}to{transform:rotate(7deg)}}
+ .sa-orbit{transform-box:view-box;animation:sa-spin 48s linear infinite}
+ .sa-upright{transform-box:fill-box;transform-origin:center;animation:sa-spin 48s linear infinite reverse}
+ .sa-ring{transform-box:fill-box;transform-origin:center;animation:sa-spin 120s linear infinite}
+ @keyframes sa-spin{to{transform:rotate(360deg)}}
+ .sa-pulse{transform-box:fill-box;transform-origin:50% 60%;animation:sa-beat 1.9s ease-in-out infinite}
+ @keyframes sa-beat{0%,42%,100%{transform:scale(1)}14%{transform:scale(1.07)}28%{transform:scale(.985)}}
+ .sa-ecg{stroke-dasharray:.3 .7;animation:sa-ecg 2.4s linear infinite}
+ @keyframes sa-ecg{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ .sa-trail{animation:sa-trail 1.5s linear infinite}
+ @keyframes sa-trail{to{stroke-dashoffset:-23}}
+ .sa-wave{transform-box:fill-box;transform-origin:center;animation:sa-wave 1.1s var(--d,0s) ease-in-out infinite alternate}
+ @keyframes sa-wave{from{transform:scaleY(.35)}}
+ .sa-twinkle{transform-box:fill-box;transform-origin:center;animation:sa-twinkle 3.4s ease-in-out infinite}
+ .sa-twinkle.d2{animation-delay:-1.2s;animation-duration:4.2s}
+ .sa-twinkle.d3{animation-delay:-2.1s;animation-duration:2.8s}
+ @keyframes sa-twinkle{0%,100%{transform:scale(1) rotate(0deg);opacity:1}50%{transform:scale(.55) rotate(45deg);opacity:.55}}
+ /* One-off builds: the hero plays at once, section art once it scrolls in. */
+ :is(.sol-hero,.arrived) .sa-bar{transform-box:fill-box;transform-origin:50% 100%;animation:sa-bar .9s var(--d,.2s) cubic-bezier(.2,.8,.2,1) backwards}
+ @keyframes sa-bar{from{transform:scaleY(0)}}
+ :is(.sol-hero,.arrived) .sa-draw{stroke-dasharray:1;animation:sa-draw 1.4s .55s ease-out backwards}
+ @keyframes sa-draw{from{stroke-dashoffset:1}}
+ .sol-hero .sol-kicker{animation:sol-kicker .6s .05s cubic-bezier(.2,.8,.2,1) backwards}
+ @keyframes sol-kicker{from{opacity:0;translate:0 -10px}}
+ /* Looping artwork rests while it is out of view. */
+ .fx-offscreen .sol-scene svg *{animation-play-state:paused}
+
+ .sol-card{--entry:land}
+ .sol-card:nth-child(odd).arrived{--entry:sol-from-left}
+ .sol-card:nth-child(even).arrived{--entry:sol-from-right}
+ @keyframes sol-from-left{from{opacity:.15;translate:-26px 18px;rotate:-1.2deg}}
+ @keyframes sol-from-right{from{opacity:.15;translate:26px 18px;rotate:1.2deg}}
+ .sol-pains-block.arrived,.sol-helps-block.arrived{animation:finale .6s var(--settle) backwards}
+ .arrived .sol-list li{animation:sol-item .5s calc(.18s + var(--n,0) * 70ms) cubic-bezier(.2,.8,.2,1) backwards}
+ .sol-list li:nth-child(2){--n:1}
+ .sol-list li:nth-child(3){--n:2}
+ .sol-list li:nth-child(4){--n:3}
+ .sol-list li:nth-child(5){--n:4}
+ @keyframes sol-item{from{opacity:0;translate:-14px 0}}
+ .arrived .sol-fixes i{animation:sol-pop .55s calc(.3s + var(--n,0) * 70ms) cubic-bezier(.2,.8,.2,1) backwards}
+ @keyframes sol-pop{from{scale:.3;rotate:-25deg}70%{scale:1.12;rotate:4deg}}
+ .sol-bridge.arrived span{animation:sol-pop .6s .1s cubic-bezier(.2,.8,.2,1) backwards}
+ .sol-bridge.arrived i{animation:draw-line .4s ease-out backwards;transform-origin:top}
+ .sol-result.arrived{animation:finale .6s var(--settle) backwards}
+ .sol-result.arrived .sol-flight{animation:sol-fly-in 1.1s .2s cubic-bezier(.2,.8,.2,1) backwards}
+ @keyframes sol-fly-in{from{opacity:0;translate:-60px 40px;rotate:-8deg}}
+ .sol-perks li.arrived{--entry:land}
+ @media(hover:hover){
+  .sol-card:hover .sol-badge,.sol-more a:hover .sol-badge{animation:sol-bob .6s ease-out}
+  @keyframes sol-bob{35%{translate:0 -6px;rotate:-4deg}70%{translate:0 -1px;rotate:2deg}}
+ }
+ @media(max-width:800px){
+  .sol-card:nth-child(n).arrived{--entry:land}
+ }
+}
+@media(forced-colors:active){
+ .sol-go,.sol-bridge span{border:1px solid}
+}
