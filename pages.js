@@ -283,16 +283,22 @@ function hiwProgress(){
  hiwQueued=false
  const line=document.querySelector('#main .hiw-line')
  if(!line)return
- const mark=innerHeight*.62,r=line.getBoundingClientRect()
- line.style.setProperty('--p',Math.min(1,Math.max(0,(mark-r.top)/r.height)).toFixed(4))
- for(const step of line.querySelectorAll('.hiw-step')){
-  step.classList.toggle('reached',step.querySelector('.hiw-dot').getBoundingClientRect().top<mark)
- }
+ // Read every size first, then write, so no frame forces an extra layout.
+ const mark=innerHeight*.62,r=line.getBoundingClientRect(),p=Math.min(1,Math.max(0,(mark-r.top)/r.height))
+ const trackHeight=line.querySelector('.hiw-track').offsetHeight
+ const steps=[...line.querySelectorAll('.hiw-step')].map(step=>[step,step.querySelector('.hiw-dot').getBoundingClientRect().top<mark])
+ // Move the plane and fill the line with transforms, so the GPU handles them
+ // without relayout, even while the page is still loading.
+ line.style.setProperty('--p',p.toFixed(4))
+ line.style.setProperty('--py',(p*trackHeight).toFixed(1)+'px')
+ for(const [step,reached] of steps)step.classList.toggle('reached',reached)
 }
 const queueHiw=()=>{if(!hiwQueued){hiwQueued=true;requestAnimationFrame(hiwProgress)}}
 addEventListener('scroll',queueHiw,{passive:true})
 addEventListener('resize',queueHiw,{passive:true})
 new MutationObserver(queueHiw).observe(document.getElementById('main'),{childList:true})
+document.fonts?.ready.then(queueHiw)
+addEventListener('load',queueHiw)
 
 // FAQs: filter by topic and by search words; a search opens every match.
 function filterFaqs(){
