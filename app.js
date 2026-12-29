@@ -322,7 +322,8 @@ function section(page,i,[h,lines]){
  body=`<h2>${t[0]}</h2>${t[1]}<div class="grid">${[5,7,12].map((k,j)=>`<article><img loading="lazy" decoding="async" src="assets/tool${j}.webp" alt=""><h3>${t[k]}</h3>${t[k+1]}<ul>${t.slice(j?k+2:2,j?k+5:5).map(s=>'<li>'+s.replace('mintues','minutes')+'</li>').join('')}</ul></article>`).join('')}</div>`
  break
  case 'home4':
- body=`<h2>${t[0]}</h2>${t[1]}<div class="grid">${each(5,j=>`<a href="#${t[2+j*2].toLowerCase()}"><svg class="tile-edge" aria-hidden="true" width="100%" height="100%"><rect x="0" y="0" width="100%" height="100%" rx="10" pathLength="1"/></svg><h3>${t[2+j*2]}</h3>${t[3+j*2]}</a>`)}</div>`
+ // Exams with free practice tests open the free tests hub on that exam; the others explain what is coming.
+ body=`<h2>${t[0]}</h2>${t[1]}<div class="grid">${each(5,j=>{const exam={ielts:'ielts',pte:'pte',det:'dte',dte:'dte'}[t[2+j*2].toLowerCase()];return `<a href="#${exam?'free-tests':t[2+j*2].toLowerCase()}"${exam?` data-exam="${exam}"`:''}><svg class="tile-edge" aria-hidden="true" width="100%" height="100%"><rect x="0" y="0" width="100%" height="100%" rx="10" pathLength="1"/></svg><h3>${t[2+j*2]}</h3>${t[3+j*2]}</a>`})}</div>`
  break
  case 'home7':
  body=`<h2>${t[0]}</h2>${t[1]}<div class="grid">${each(6,j=>`<div><img loading="lazy" decoding="async" src="assets/feature${j}.webp" alt=""><div><b>${t[2+j].replace('\n','</b><br>')}</div></div>`)}</div>`
@@ -678,8 +679,9 @@ function render(route=location.hash.slice(1)){
  // Point each module at the matching free practice tests.
  const exam={pte:'pte',dte:'dte',det:'dte'}[id],skill=Object.hasOwn(ftSkills,id)?id:''
  show(pop({
-  kind:'module',icon:'layers',kicker:label,title:'Practice modules',
-  body:exam?`<p>Try the free ${label} practice tests now: listening, reading, writing and speaking, each with an instant score.</p>`
+  kind:'module',icon:'layers',kicker:label,title:id==='oet'||id==='toefl'?'Coming soon':'Practice modules',
+  body:id==='oet'||id==='toefl'?`<p>Free ${label} practice tests are coming soon. In the meantime, try the free IELTS, PTE and DTE tests in listening, reading, writing and speaking, each with an instant score.</p>`
+   :exam?`<p>Try the free ${label} practice tests now: listening, reading, writing and speaking, each with an instant score.</p>`
    :skill?`<p>Try a free ${label.toLowerCase()} practice test now, in IELTS, PTE or DTE format, with an instant score.</p>`
    :'<p>This module is unavailable in the preview. Free IELTS, PTE and DTE practice tests are ready to try now.</p>',
   actions:exam?cta('free-tests',`Free ${label} tests`).replace('href=',`data-exam="${exam}" href=`)
