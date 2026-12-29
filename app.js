@@ -117,7 +117,7 @@ modal.addEventListener('click',e=>{
  if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)dismissModal()
 })
 const topics=[
- ...Object.entries({...links,...products,'IELTS Listening Practice Test':'listening'}),
+ ...Object.entries({...links,...products}),
  ['Our Story','about/1'],['Our Vision and Mission','about/2'],['Our Impact','about/3'],
  ['Founding Partner Programme','about/7'],['Test Instructions','tests/3'],
  ['IELTS Listening and Reading Modules','ielts/2'],['IELTS Writing and Speaking Modules','ielts/3'],['Study Planner and Test Generator','home/3'],
@@ -291,9 +291,14 @@ function hero(page,copy){
   <div>${badge}<h1>${opening}<br><span>${lines[1]}</span></h1>
   <p>${page==='home'?'Give your academy one place for IELTS, PTE, OET and Duolingo practice. Students can take mock tests, get instant feedback and track their progress.':copy[1]}</p><div class="actions">${buttons}</div></div>
   ${page==='home'?`<button type="button" class="explore">Scroll to explore</button>
-  <a class="listen-demo" href="#listening">
-   <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ff5814"/><path d="M16 12v16l12-8z" fill="white"/></svg>
-   <div>Try listening practice<div class="sound-bars" aria-hidden="true">${[4,8,6,12,16,9,5,12,20,14,7,4,8,13,7,5,9,16,12,6,9,5,12,8,4,6].map(h=>'<i style="height:'+h*5+'%"></i>').join('')}</div></div>
+  <a class="listen-demo" href="#test/ielts/listening" data-exam="ielts" aria-label="Take the free IELTS Listening test">
+   <span class="ld-play" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#ff5814"/><path d="M16 12v16l12-8z" fill="white"/></svg></span>
+   <div class="ld-text">
+    <span class="ld-kicker"><i class="ld-dot" aria-hidden="true"></i>Free listening test</span>
+    <span class="ld-swap"><b class="ld-title">IELTS Listening</b><small class="ld-meta">${ftMinutes(ftTests['ielts/listening'])} min · Instant band score</small></span>
+    <div class="sound-bars" aria-hidden="true">${[4,8,6,12,16,9,5,12,20,14,7,4,8,13,7,5,9,16,12,6,9,5,12,8,4,6].map(h=>'<i style="height:'+h*5+'%"></i>').join('')}</div>
+   </div>
+   <span class="ld-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
   </a>`:''}</section>`
 }
 // Decorative ink follows the width of the highlighted phrase.
@@ -344,7 +349,7 @@ function section(page,i,[h,lines]){
  body=`<div class="pair"><div><h2>Everything Your Institution<br>Needs in One Place</h2><p>${t.slice(1,4).join(' ')}</p><ul>${each(3,j=>`<li>${illustration('service'+j,52,51)}${t[j+4]}</li>`)}</ul></div>${illustration('dashboard',4096,3072)}</div>`
  break
  case 'home6':
- body=`<div class="pair">${illustration('practice',705,507)}<div><h2>Experience Real<br>Exam-Style Practice</h2><p>${t[1]}</p><div class="skills">${['Listening','Writing','Reading','Speaking'].map((name,j)=>`<a href="#${j?'ielts/'+(j===2?2:3):'listening'}">${illustration('skill'+j,31,30)}${name}</a>`).join('')}</div></div></div>`
+ body=`<div class="pair">${illustration('practice',705,507)}<div><h2>Experience Real<br>Exam-Style Practice</h2><p>${t[1]}</p><div class="skills">${['Listening','Writing','Reading','Speaking'].map((name,j)=>`<a href="#test/ielts/${name.toLowerCase()}">${illustration('skill'+j,31,30)}${name}</a>`).join('')}</div></div></div>`
  break
  case 'home8':
  body=`<div class="pair"><div><h2>Experience<br>${inkAccent('ExamBricks')} for free.</h2><p>${t[1]}</p>${cta('tests','Get your free test')}</div>${illustration('free-test',559,420)}</div>`
@@ -407,7 +412,7 @@ function section(page,i,[h,lines]){
  body=`<div class="banner">${illustration('idea',175,140)}<div><h2>${t[0]}</h2><p>${t[1]}</p></div>${cta('free-tests','Take a free IELTS test')}</div>`
  break
  case 'features1':{
-  const cards=[['target','tests'],['headphones','listening'],['book','reading'],['pencil','writing'],['mic','speaking'],
+  const cards=[['target','tests'],['headphones','test/ielts/listening'],['book','test/ielts/reading'],['pencil','test/ielts/writing'],['mic','test/ielts/speaking'],
    ['paper','tests'],['books','home/3'],['checklist','home/3'],['trophy','home/3']]
   body=`<h2 class="feature-title"><span>${featureIcon('student')}</span>${t[0]}</h2><div class="grid">${cards.map(([icon,url],j)=>
    `<a class="feature" href="#${url}"><i>${featureIcon(icon)}</i><h3>${t[1+2*j].replace(' - ',' &ndash; ')}</h3><p>${t[2+2*j]}</p><b aria-hidden="true">→</b></a>`).join('')}</div>`
@@ -652,6 +657,8 @@ function revealPage(){
  Promise.allSettled(bands.map(b=>b.finished)).then(()=>sweep.remove())
 }
 function render(route=location.hash.slice(1)){
+ // The old listening demo now lives on as the free IELTS Listening test.
+ if(route==='listening'){route='test/ielts/listening';history.replaceState(null,'','#'+route)}
  route=resolveRoute(route)
  const [page,index]=route.split('/')
  const id=page||'home'
@@ -663,9 +670,9 @@ function render(route=location.hash.slice(1)){
  if(id==='contact'){ $('#contact').scrollIntoView({behavior:reduceMotion.matches?'instant':'smooth'});$('#contact a').focus({preventScroll:true});return }
  if(id==='preview'){show(pop({
   kind:'preview',icon:'play',kicker:'Product tour',title:'ExamBricks Experience',
-  body:`<p>Explore a timed practice test with sample audio and three questions.</p>
-   <div class="pop-chips">${[['clock','Timed test'],['headphones','Sample audio'],['check','3 questions']].map(([icon,label])=>`<small>${popIcon(icon)}${label}</small>`).join('')}</div>`,
-  actions:cta('listening','Try listening practice')
+  body:`<p>Take the free IELTS Listening test: two recordings, eleven questions and an instant band score with a full answer review.</p>
+   <div class="pop-chips">${[['clock',ftMinutes(ftTests['ielts/listening'])+'-minute test'],['headphones','2 recordings'],['check','Instant band score']].map(([icon,label])=>`<small>${popIcon(icon)}${label}</small>`).join('')}</div>`,
+  actions:cta('test/ielts/listening','Start the free test')+ghost('free-tests','All free tests')
  }));return}
  if(id==='more'){show(pop({
   kind:'exams',icon:'grid',kicker:'Mock tests',title:'Examinations',

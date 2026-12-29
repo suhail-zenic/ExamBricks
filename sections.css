@@ -852,6 +852,27 @@ html:has(#mobile-drawer[open]){overflow:hidden}
 .listen-demo .sound-bars i{background:#ff8c45}
 .listen-demo .sound-bars i:nth-child(n+16){background:#ffdfc461}
 .listen-demo svg{border-radius:50%;box-shadow:0 0 0 4px #ff793127}
+/* Hero free-test card */
+#main .listen-demo{gap:.9em;padding:.85em 1em .85em .85em;font-weight:500}
+.ld-play{position:relative;flex:none;display:grid}
+.ld-play::after{content:"";position:absolute;inset:-4px;border-radius:50%;box-shadow:0 0 0 2px #ff7a3a88;opacity:0}
+.ld-text{display:grid;min-width:0}
+.ld-kicker{display:flex;align-items:center;gap:.45em;font:700 .66em/1.2 Inter,Arial;letter-spacing:.12em;text-transform:uppercase;color:#ffb47e}
+.ld-dot{width:.6em;height:.6em;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 3px #3ddc8433}
+.ld-swap{display:grid;margin-top:.3em;transition:opacity .26s,translate .26s}
+.ld-swap.ld-out{opacity:0;translate:0 6px}
+.ld-title{font:600 1.08em/1.2 Poppins,Arial,sans-serif;color:#fff;white-space:nowrap}
+.ld-meta{margin-top:.15em;font-size:.76em;color:#ffd9bf;white-space:nowrap}
+.listen-demo .sound-bars{margin-top:.5em}
+.ld-go{flex:none;display:grid;place-items:center;width:2.1em;height:2.1em;margin-left:.2em;border-radius:50%;background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff2e;transition:background .25s,translate .25s}
+#main .listen-demo .ld-go svg{width:1.05em;height:1.05em;border-radius:0;box-shadow:none;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){#main .listen-demo:hover .ld-go{background:#ff5814;translate:3px 0}}
+@media(prefers-reduced-motion:no-preference){
+ .ld-play::after{animation:ld-ping 2.4s 1.6s ease-out infinite}
+ .ld-dot{animation:ld-live 1.8s ease-in-out infinite}
+}
+@keyframes ld-ping{0%{opacity:.9;scale:.9}80%,100%{opacity:0;scale:1.35}}
+@keyframes ld-live{50%{box-shadow:0 0 0 6px #3ddc8400}}
 #main :is(.module,.test,#home3 article,#about5 article){
  box-shadow:inset 0 0 0 1px #bc510e20,0 5px 8px -6px #72361422,0 16px 36px -20px #813f2033
 }

@@ -1601,3 +1601,26 @@ function ftSpeakFinish(){
  if(!rows.length){renderFreeTest(`test/${ftRun.exam}/${ftRun.skill}`);return}
  ftResults({kind:'speaking',rows},Math.round((Date.now()-ftRun.started)/1000))
 }
+
+/* The hero's free-test card cycles through the three listening tests. */
+{
+ const demos=Object.keys(ftExams).map(exam=>({exam,label:`${ftExams[exam].code} Listening`,
+  meta:`${ftMinutes(ftTests[ftKey(exam,'listening')])} min · Instant ${exam==='ielts'?'band ':''}score`}))
+ let at=0
+ setInterval(()=>{
+  const card=document.querySelector('.listen-demo')
+  if(!card||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches||card.matches(':hover,:focus-visible'))return
+  at=(at+1)%demos.length
+  const d=demos[at],swap=card.querySelector('.ld-swap')
+  if(!swap)return
+  swap.classList.add('ld-out')
+  setTimeout(()=>{
+   card.href='#test/'+d.exam+'/listening';card.dataset.exam=d.exam
+   card.setAttribute('aria-label',`Take the free ${d.label} test`)
+   swap.querySelector('.ld-title').textContent=d.label
+   swap.querySelector('.ld-meta').textContent=d.meta
+   swap.classList.remove('ld-out')
+  },260)
+ },4200)
+}
+
