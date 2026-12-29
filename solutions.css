@@ -7,7 +7,7 @@
 #main .sol-hero .sol-kicker{
  display:inline-flex;align-items:center;gap:10px;margin:0 0 16rem;padding:6px 14px 6px 10px;max-width:none;
  border-radius:99px;background:#ffffffc4;box-shadow:inset 0 0 0 1px #ffd2b0,0 6px 16px -10px #b8480b55;
- font:600 clamp(11px,.95vw,13px)/1.3 Poppins,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#a33805
+ font:600 clamp(12px,.95vw,13px)/1.3 Poppins,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#a33805
 }
 .sol-kicker a{color:#c2410c;text-decoration:underline;text-decoration-color:#ffb27a;text-underline-offset:3px}
 .sol-kicker i{font-style:normal;color:#e9a77a}
@@ -34,7 +34,7 @@
 .sol-sec{max-width:1248rem;width:100%;margin-inline:auto;padding-block:26rem;font-family:Inter,Arial,sans-serif;color:#2a1d16}
 .sol-eyebrow{
  display:inline-flex;align-items:center;gap:9px;margin:0 0 8rem;
- font:600 clamp(11px,.9vw,12.5px)/1.4 Poppins,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#c2410c
+ font:600 clamp(12px,.9vw,13px)/1.4 Poppins,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#c2410c
 }
 .sol-eyebrow::before{content:"";width:22px;height:3px;border-radius:3px;background:linear-gradient(90deg,#ff5a14,#ffad61)}
 #main .screen .sol-sec h2{font-family:Poppins,Arial,sans-serif;font-weight:600;color:#1d140f}
@@ -165,7 +165,7 @@ ol.sol-list,ul.sol-list{display:grid;gap:8rem;margin:18rem 0 0;padding:0;list-st
   position:relative;inset:auto;width:min(100%,520px);height:auto;aspect-ratio:720/540;
   align-self:center;clip-path:none;mask-image:none;margin:4px auto -6px;flex:none
  }
- #main .sol-hero .sol-kicker{margin-bottom:12px;font-size:11px}
+ #main .sol-hero .sol-kicker{margin-bottom:12px;font-size:12px}
  .sol-sec{padding:22px 5%}
  #solutions1{padding-block:30px 20px}
  .sol-grid{grid-template-columns:1fr;gap:14px;margin-top:20px}
