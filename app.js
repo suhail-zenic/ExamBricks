@@ -343,7 +343,7 @@ function section(page,i,[h,lines]){
  body=`<a class="preview" href="#preview" aria-label="Discover the ExamBricks experience"><h2>${t[0]}</h2><img decoding="async" loading="lazy" width="2720" height="1530" src="assets/preview.webp" alt=""><i class="shutters" aria-hidden="true"></i></a>`
  break
  case 'home2':
- body=`<div class="pair">${illustration('product',1666,944)}<div><h2>${inkAccent('Our Product')}</h2><h3>A complete exam preparation solution</h3><p>${t[2]}</p>${cta('home/7','Learn More')}</div></div>`
+ body=`<div class="pair">${illustration('product',1666,944)}<div><h2>${inkAccent('Our Product')}</h2><h3>A complete exam preparation solution</h3><p>${t[2]}</p>${cta('our-product','Learn More')}</div></div>`
  break
  case 'home5':
  body=`<div class="pair"><div><h2>Everything Your Institution<br>Needs in One Place</h2><p>${t.slice(1,4).join(' ')}</p><ul>${each(3,j=>`<li>${illustration('service'+j,52,51)}${t[j+4]}</li>`)}</ul></div>${illustration('dashboard',4096,3072)}</div>`
