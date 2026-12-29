@@ -355,7 +355,7 @@ function section(page,i,[h,lines]){
  body=`<div class="pair"><div><h2>Experience<br>${inkAccent('ExamBricks')} for free.</h2><p>${t[1]}</p>${cta('tests','Get your free test')}</div>${illustration('free-test',559,420)}</div>`
  break
  case 'home10':
- body=`<div class="banner"><div><h2>${t[0]}</h2><p>${t[1]}</p></div><div class="partner-actions">${cta('contact','Partner with Us')}${cta('contact','Request a Demo')}</div>${illustration('cap',223,160)}<div class="celebration" aria-hidden="true">${each(12,j=>`<i style="--angle:${j*30}deg;--distance:${[54,74,62,85][j%4]}px;--wait:${(j%3)*55}ms"></i>`)}</div></div>`
+ body=`<div class="banner"><div><h2>${t[0]}</h2><p>${t[1]}</p></div><div class="partner-actions">${cta('partner-with-us','Partner with Us')}${cta('request-a-demo','Request a Demo')}</div>${illustration('cap',223,160)}<div class="celebration" aria-hidden="true">${each(12,j=>`<i style="--angle:${j*30}deg;--distance:${[54,74,62,85][j%4]}px;--wait:${(j%3)*55}ms"></i>`)}</div></div>`
  break
  case 'about1':
  body=`<div class="pair">${illustration('office',690,437)}<div><b class="tag">Our Story</b><h2>${t[1]}<br>${t[2]}</h2><p>${t[3]}</p><p>${t[4]}.</p>${cta('about/3','Our Journey')}</div></div>`

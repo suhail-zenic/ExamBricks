@@ -1,0 +1,121 @@
+/* Partner with Us and Request a Demo pages (paired with partner.js). They build
+   on solutions.css and pages.css, and reuse the Contact Us form styles. */
+
+/* ---------- Who we partner with ---------- */
+.pt-who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20rem}
+.pt-whocard{
+ position:relative;display:grid;align-content:start;gap:6px;padding:26rem 24rem 24rem;border-radius:24rem;background:#fff;overflow:hidden;
+ box-shadow:inset 0 0 0 1px #f3e1d2,0 24px 44px -30px #8a3a0a59;transition:translate .3s,box-shadow .3s
+}
+.pt-whocard::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#ffb14b,#f04d00);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.pt-wico{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#ff8a2b,#f04d00);box-shadow:0 12px 20px -12px #f04d00}
+.pt-wico svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#main .screen .pt-whocard h3{margin-top:14px;font:600 clamp(17px,1.4vw,20px)/1.3 Poppins,Arial,sans-serif;color:#1d140f}
+#main .screen .pt-whocard p{color:#5b4a40;font-size:clamp(14px,1.05vw,15px);line-height:1.6}
+.pt-more{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font:600 14px Poppins,Arial,sans-serif;color:#c2410c}
+.pt-more svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:translate .25s}
+@media(hover:hover){
+ .pt-whocard:hover{translate:0 -5px;box-shadow:inset 0 0 0 1.5px #ffb98a,0 30px 50px -30px #8a3a0a80;color:inherit}
+ .pt-whocard:hover::before{transform:scaleX(1)}
+ .pt-whocard:hover .pt-more svg{translate:4px 0}
+}
+
+/* ---------- What partners get ---------- */
+.pt-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18rem}
+.pt-benefit{display:flex;gap:16px;align-items:flex-start;padding:24rem;border-radius:22rem;background:linear-gradient(150deg,#fffaf5,#fff0e3);box-shadow:inset 0 0 0 1px #f6dac4}
+#main .screen .pt-benefit h3{font:600 clamp(16px,1.3vw,18.5px)/1.3 Poppins,Arial,sans-serif;color:#1d140f}
+#main .screen .pt-benefit p{margin-top:4px;color:#5b4a40;font-size:clamp(14px,1.05vw,15px);line-height:1.55}
+
+/* ---------- Founding Partner Programme ---------- */
+.pt-founding{
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;overflow:hidden;
+ padding:clamp(26px,4vw,52px);border-radius:32rem;color:#fff;
+ background:radial-gradient(circle at 100% 0,#ff5a0a55,transparent 45%),radial-gradient(circle at 0 100%,#ff8a2b33,transparent 40%),linear-gradient(140deg,#1d140f,#3d1a0b)
+}
+.pt-founding::after{content:"";position:absolute;right:-120px;bottom:-120px;width:320px;height:320px;border-radius:50%;box-shadow:0 0 0 1px #ffffff14,0 0 0 40px #ffffff05,0 0 0 80px #ffffff04;pointer-events:none}
+.pt-badge{display:inline-flex;align-items:center;gap:6px;margin-bottom:14px;padding:6px 14px;border-radius:99px;background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff2e;color:#ffd9bf;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.pt-badge svg{width:15px;height:15px;fill:#ffb14b}
+#main .screen .pt-founding .sol-eyebrow{color:#ffb47e}
+#main .screen .pt-founding h2{margin-top:6px;color:#fff;font:600 clamp(24px,2.6vw,36px)/1.2 Poppins,Arial,sans-serif}
+#main .screen .pt-fcopy>p:not(.sol-eyebrow){margin-top:12px;color:#f3dccb;font-size:clamp(15px,1.2vw,17px);line-height:1.6}
+.pg-sec .pt-perks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pt-perks li{display:grid;gap:12px;padding:20px;border-radius:20px;background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff1f;backdrop-filter:blur(4px);transition:background .3s,translate .3s}
+.pt-pico{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#ff8a2b,#f04d00);box-shadow:0 10px 18px -10px #f04d00}
+.pt-pico svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pt-perks b{display:block;font:600 16px/1.3 Poppins,Arial,sans-serif;color:#fff}
+.pt-perks small{display:block;margin-top:4px;font-size:13.5px;line-height:1.5;color:#f3dccb}
+@media(hover:hover){.pt-perks li:hover{background:#ffffff17;translate:0 -3px}}
+
+/* ---------- Steps ---------- */
+.pg-sec .pt-steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20rem;margin:0 0 40rem;padding:0;list-style:none}
+.pt-steps::before{content:"";position:absolute;left:12%;right:12%;top:53px;border-top:2.5px dashed #ffbf94}
+.pt-steps li{position:relative;display:grid;justify-items:center;text-align:center;gap:6px;padding:0 8px}
+.pt-steps li::before{content:none}
+.pt-snum{margin-bottom:10px;font:700 13px/1 Inter,Arial,sans-serif;letter-spacing:.14em;color:#c2410c}
+.pt-steps .hiw-ico{width:60px;height:60px;border-radius:50%;box-shadow:0 0 0 8px #fff,0 0 0 9px #ffd9bd,0 14px 24px -12px #f04d00}
+.pt-steps .hiw-ico svg{width:26px;height:26px}
+#main .screen .pt-steps h3{margin-top:12px;font:600 clamp(17px,1.4vw,20px)/1.3 Poppins,Arial,sans-serif;color:#1d140f}
+#main .screen .pt-steps p{color:#5b4a40;font-size:clamp(14px,1.05vw,15px);line-height:1.55;max-width:260px}
+
+/* ---------- Forms ---------- */
+.pt-fstep{display:flex;align-items:center;gap:10px;margin-top:6rem;padding-top:14rem;border-top:1px solid #f3e1d4;font:600 14px/1.2 Poppins,Arial,sans-serif;color:#1d140f;letter-spacing:.02em}
+#main .ct-form h2+.pt-fstep{border-top:0;padding-top:0}
+.pt-fstep b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#1d140f;color:#fff;font:700 12px/1 Inter,Arial,sans-serif}
+#main .pt-form .ct-chips input{min-height:0;padding:0;border-radius:99px}
+#main .pt-form .ct-row{align-items:start}
+#main .pt-form .ct-row>.ct-chips legend{margin-bottom:6px;line-height:1.3}
+#main .pt-form input[type=date]{cursor:pointer}
+#main .pt-form input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.75;filter:invert(35%) sepia(90%) saturate(2000%) hue-rotate(0deg)}
+.pt-link{transition:translate .25s,box-shadow .25s}
+.pt-link span:last-child{color:#c2410c}
+@media(hover:hover){.pt-link:hover{translate:0 -2px;box-shadow:inset 0 0 0 1.5px #ffb98a;color:inherit}}
+.pt-agenda{padding:24rem 24rem 20rem;border-radius:24rem;background:#fff;box-shadow:inset 0 0 0 1px #f3e1d2,0 24px 44px -30px #8a3a0a59}
+#main .screen .pt-agenda h3{display:flex;align-items:center;gap:10px;margin-bottom:14px;font:600 19px/1.3 Poppins,Arial,sans-serif;color:#1d140f}
+.pt-agenda h3 svg{width:34px;height:34px;padding:7px;border-radius:50%;background:linear-gradient(135deg,#ff8a2b,#f04d00);fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pt-agenda ol{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.pt-agenda li{display:flex;gap:12px;align-items:flex-start;padding:10px 8px;border-radius:14px;transition:background .25s}
+.pt-agenda li::before{content:none}
+.pt-agenda li+li{border-top:1px dashed #f1dccb}
+.pt-aico{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#fff0e3}
+.pt-aico svg{width:18px;height:18px;fill:none;stroke:#f05a0b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pt-agenda b{display:block;font:600 14.5px/1.35 Poppins,Arial,sans-serif;color:#1d140f}
+.pt-agenda small{display:block;margin-top:2px;font-size:13px;line-height:1.5;color:#6b5649}
+@media(hover:hover){.pt-agenda li:hover{background:#fff8f2}}
+
+/* ---------- Demo FAQs ---------- */
+.pt-faqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18rem;margin-bottom:34rem}
+.pt-faq{display:flex;gap:14px;align-items:flex-start;padding:22rem 24rem;border-radius:22rem;background:#fff;box-shadow:inset 0 0 0 1px #f3e1d2,0 20px 40px -30px #8a3a0a59}
+.pt-q{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#1d140f}
+.pt-q svg{width:19px;height:19px;fill:none;stroke:#ffb47e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#main .screen .pt-faq h3{font:600 clamp(16px,1.3vw,18px)/1.35 Poppins,Arial,sans-serif;color:#1d140f}
+#main .screen .pt-faq p{margin-top:4px;color:#5b4a40;font-size:clamp(14px,1.05vw,15px);line-height:1.55}
+
+/* ---------- Motion ---------- */
+@media(prefers-reduced-motion:no-preference){
+ .pt-steps .hiw-ico{animation:pt-bob 3.2s calc(var(--i) * .3s) ease-in-out infinite}
+ .pt-badge svg{animation:pt-spin 6s linear infinite}
+}
+@keyframes pt-bob{50%{translate:0 -5px}}
+@keyframes pt-spin{to{rotate:360deg}}
+
+/* ---------- Medium and small screens ---------- */
+@media(max-width:1100px){
+ .pt-who{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pt-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+ .pt-founding{grid-template-columns:1fr}
+ .pg-sec .pt-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+ .pt-steps::before{content:none}
+ .pt-faqs{grid-template-columns:1fr}
+}
+@media(max-width:800px){
+ .pt-who,.pt-benefits,.pt-faqs{gap:14px}
+ .pt-whocard,.pt-benefit,.pt-faq,.pt-agenda{padding:20px;border-radius:20px}
+ .pt-founding{border-radius:24px}
+}
+@media(max-width:560px){
+ .pt-who,.pt-benefits{grid-template-columns:1fr}
+ .pg-sec .pt-perks{grid-template-columns:1fr}
+ .pg-sec .pt-steps{grid-template-columns:1fr}
+}
