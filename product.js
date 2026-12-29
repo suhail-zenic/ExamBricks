@@ -45,7 +45,7 @@ sitePages['our-product']={
  tab:'Our Product',kicker:'Our Product',
  title:['A Complete Exam','Preparation Solution'],
  intro:'ExamBricks brings practice, mock tests, AI scoring and student analytics into one platform. Trainers spend less time marking, students get instant feedback and you see exactly who is ready for exam day.',
- buttons:[['our-product/1','Take the product tour','↓'],['contact','Request a Demo']]
+ buttons:[['our-product/1','Take the product tour','↓'],['request-a-demo','Request a Demo']]
 }
 // Register the page with the site data, so routing and search find it.
 {
@@ -154,7 +154,7 @@ sitePageBodies['our-product']=[
   <div class="op-wins">${opWins.map(([big,what,how],i)=>`<div class="op-win" style="--i:${i}"><b>${big}</b><span>${what}</span><small>${how}</small></div>`).join('')}</div>
   <p class="op-plat">${['Web-based, no installation','Works in any laptop or desktop browser','Secure logins for admins, trainers and students'].map(t=>`<span>${solIcon('check')}${t}</span>`).join('')}</p>`,
  ()=>darkBanner('rop','See it for yourself','See ExamBricks in Action','Book a walkthrough of the platform with your own exams and batches, or try a free test as a student first.',
-  cta('contact','Request a Demo')+ghostCta('free-tests','Take a free test'))
+  cta('request-a-demo','Request a Demo')+ghostCta('free-tests','Take a free test'))
 ]
 
 /* The product tour tabs: click or use the arrow keys. */

@@ -109,7 +109,7 @@ modal.oncancel=e=>{e.preventDefault();dismissModal()}
 $('#login').onclick=()=>show(pop({
  kind:'login',icon:'lock',kicker:'Students &amp; academies',title:'Log In',
  body:'<p>Account access is unavailable in this frontend preview. You can still try a free practice test, or ask us for a walkthrough of the platform.</p>',
- actions:cta('free-tests','Take a free test')+ghost('contact','Request a demo')
+ actions:cta('free-tests','Take a free test')+ghost('request-a-demo','Request a demo')
 }))
 modal.addEventListener('click',e=>{
  if(e.target!==modal)return
@@ -170,7 +170,7 @@ $('#search').onclick=()=>{
 const actions={
  home:[['tests','Get Started'],['free-tests','Take a free test']],
  ielts:[['ielts/2','Get Started'],['free-tests','Take a free IELTS test']],
- features:[['contact','Request a Demo'],['free-tests','Try a free test']]
+ features:[['request-a-demo','Request a Demo'],['free-tests','Try a free test']]
 }
 // Line icons for the Products & Features page, drawn in the card's own colour.
 const featureIcons={
@@ -373,7 +373,7 @@ function section(page,i,[h,lines]){
  body=`<div class="pair">${illustration('map',595,317)}<div><h2>${t[0]}</h2><p>${t[1].replace(/-\s+/g,'-')}</p></div></div>`
  break
  case 'about7':
- body=`<div class="pair"><div><h2>${t[0]}</h2><p>${t[1]}</p>${cta('contact','Become a Founding Partner')}${cta('contact','Request a Demo')}</div>${illustration('partners',610,300)}</div>`
+ body=`<div class="pair"><div><h2>${t[0]}</h2><p>${t[1]}</p>${cta('partner-with-us/3','Become a Founding Partner')}${cta('request-a-demo','Request a Demo')}</div>${illustration('partners',610,300)}</div>`
  break
  case 'tests2':
  body=`<div class="pair"><div class="chart">${illustration('strengths',340,273)}<h2>${t[0]}</h2><p>With Detailed<br>Performance Insights</p></div><div><h2>Why Choose<br><span>ExamBricks</span> Mock Test</h2><p>${t[3]}</p></div></div>`
@@ -434,7 +434,7 @@ function section(page,i,[h,lines]){
   </table>`
   break
  case 'features5':
-  body=`<div class="platform"><div><h2>${t[0]}</h2><ul>${t.slice(1).map(line=>`<li>${line}</li>`).join('')}</ul>${cta('contact','Request a Demo')}${cta('contact','Partner with Us')}</div>${illustration('platform',900,656)}</div>`
+  body=`<div class="platform"><div><h2>${t[0]}</h2><ul>${t.slice(1).map(line=>`<li>${line}</li>`).join('')}</ul>${cta('request-a-demo','Request a Demo')}${cta('partner-with-us','Partner with Us')}</div>${illustration('platform',900,656)}</div>`
   break
  }
  return `<div class="screen"><section id="${key}">${body}</section></div>`

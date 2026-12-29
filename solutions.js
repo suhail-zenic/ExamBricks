@@ -650,8 +650,8 @@ function solutionHero(id){
   ?'<span class="sol-dot" aria-hidden="true"></span>Solutions'
   :`<a href="#solutions">Solutions</a><i aria-hidden="true">/</i>${page.name}`
  const buttons=id==='solutions'
-  ?[['solutions/1','Find Your Solution'],['contact','Request a Demo']]
-  :[['contact','Request a Demo'],['contact','Partner with Us']]
+  ?[['solutions/1','Find Your Solution'],['request-a-demo','Request a Demo']]
+  :[['request-a-demo','Request a Demo'],['partner-with-us','Partner with Us']]
  return `<section id="${id}0" class="hero sol-hero" data-sol="${id}">
   <figure class="hero-art sol-scene" aria-hidden="true">${heroScenes[id]('h'+id)}</figure>
   <div><p class="sol-kicker">${kicker}</p><h1>${words}<br><span>${page.title[1]}</span></h1>
@@ -672,7 +672,7 @@ function solutionsOverview(){
    <span class="sol-go">Explore solution <span aria-hidden="true">→</span></span>
   </a>`}).join('')}</div>
  <div class="sol-included"><p>Included in every solution</p><ul class="sol-perks">${perks.map(([icon,label])=>`<li>${solIcon(icon)}${label}</li>`).join('')}</ul></div>
- <div class="sol-cta-row"><a class="cta sol-demo" href="#contact">Find Your Solution – Request a Demo <span aria-hidden="true">→</span></a></div>`
+ <div class="sol-cta-row"><a class="cta sol-demo" href="#request-a-demo">Find Your Solution – Request a Demo <span aria-hidden="true">→</span></a></div>`
 }
 
 function solutionSection(id,i){
@@ -693,7 +693,7 @@ function solutionSection(id,i){
  </div>`
  else if(i===3)body=`<div class="sol-result">
   <div><p class="sol-eyebrow">The outcome</p><h2>The Result</h2><p>${page.result}</p>
-  <a class="cta" href="#contact">Book Your Free Demo <span aria-hidden="true">→</span></a></div>
+  <a class="cta" href="#request-a-demo">Book Your Free Demo <span aria-hidden="true">→</span></a></div>
   <div class="sol-flight">${resultArt('r'+id)}</div>
  </div>`
  else if(i===4)body=`<div class="sol-more-head"><div><p class="sol-eyebrow">Keep exploring</p><h2>Explore Other Solutions</h2></div>

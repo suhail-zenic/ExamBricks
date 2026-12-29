@@ -86,7 +86,7 @@ const sitePages={
   tab:'How It Works',kicker:'How It Works',
   title:['Launch Your AI-Powered','Exam Preparation in Minutes'],
   intro:'Five simple steps take your academy from registration to AI-scored mock tests, with every student’s progress in one place.',
-  buttons:[['how-it-works/1','See the five steps','↓'],['contact','Request a Demo']]
+  buttons:[['how-it-works/1','See the five steps','↓'],['request-a-demo','Request a Demo']]
  },
  'contact-us':{
   tab:'Contact Us',kicker:'Contact Us',
@@ -218,7 +218,7 @@ const sitePageBodies={
    <div class="hiw-roles">${hiwRoles.map(role=>`<article class="hiw-role"><span class="hiw-ico">${solIcon(role.icon)}</span><h3>${role.who}</h3>
     <ul>${role.points.map(point=>`<li>${point}</li>`).join('')}</ul></article>`).join('')}</div>`,
   ()=>darkBanner('rhiw','Ready when you are','Ready to Launch Your Academy?','Partner with ExamBricks today and empower your learners.',
-   cta('contact','Request a Demo')+ghostCta('free-tests','Take a free test'))
+   cta('request-a-demo','Request a Demo')+ghostCta('free-tests','Take a free test'))
  ],
  'contact-us':[
   ()=>{
@@ -267,7 +267,7 @@ const sitePageBodies={
    <p class="faq-empty" hidden>No questions match your search. <a href="#contact-us">Ask us directly →</a></p>
   </div>`,
   ()=>darkBanner('rfaq','Still curious?','Still Have Questions?','Tell us about your institution and we will show you how ExamBricks fits the way you teach.',
-   cta('contact-us','Contact Us')+ghostCta('contact','Request a Demo'))
+   cta('contact-us','Contact Us')+ghostCta('request-a-demo','Request a Demo'))
  ]
 }
 

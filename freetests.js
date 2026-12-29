@@ -600,7 +600,7 @@ sitePageBodies['free-tests']=[
   ].map(([icon,title,text],i)=>`<article class="ft-feat" style="--i:${i}"><span class="hiw-ico">${solIcon(icon)}</span><h3>${title}</h3><p>${text}</p></article>`).join('')}</div>
   <p class="ft-note">${solIcon('spark')}Writing and speaking get an instant indicative score from text and speech analysis. All scores are practice estimates, not official results.</p>`,
  ()=>darkBanner('rft','For academies','Give Every Student Unlimited Practice','Full-length mock tests, AI scoring for writing and speaking, and progress dashboards for every batch.',
-  cta('contact','Request a Demo')+ghostCta('solutions','Explore solutions'))
+  cta('request-a-demo','Request a Demo')+ghostCta('solutions','Explore solutions'))
 ]
 // Switch the exam on the hub, and remember the exam a link asks for.
 document.addEventListener('click',e=>{
@@ -1312,7 +1312,7 @@ function ftResults(result,used){
   </section>
   <section class="ft-block" aria-labelledby="ft-rv"><h2 id="ft-rv">${result.kind==='objective'?'Answer review':'Task feedback'}</h2>${review}</section>
   <section class="ft-block ft-more"><h2>Try another free test</h2><div class="ft-morelinks">${Object.entries(ftExams).flatMap(([ek,ex])=>Object.entries(ftSkills).filter(([sk])=>!(ek===exam&&sk===skill)).map(([sk,si])=>[ek,ex,sk,si])).filter(([ek])=>ek===exam).concat(Object.entries(ftExams).filter(([ek])=>ek!==exam).map(([ek,ex])=>[ek,ex,skill,s])).map(([ek,ex,sk,si])=>`<a href="#test/${ek}/${sk}">${solIcon(si.icon)}<span><b>${ex.code} ${si.label}</b><small>${ftMinutes(ftTests[ftKey(ek,sk)])} min</small></span></a>`).join('')}</div></section>
-  <div class="ft-block">${darkBanner('rftr','For academies','Want This for Every Student?','ExamBricks gives your students full-length mock tests, AI scoring for writing and speaking, and dashboards for trainers.',cta('contact','Request a Demo')+ghostCta('free-tests','All free tests'))}</div>
+  <div class="ft-block">${darkBanner('rftr','For academies','Want This for Every Student?','ExamBricks gives your students full-length mock tests, AI scoring for writing and speaking, and dashboards for trainers.',cta('request-a-demo','Request a Demo')+ghostCta('free-tests','All free tests'))}</div>
  </div>`
  const main=$('main')
  main.querySelector('.ft-retake').onclick=()=>renderFreeTest(`test/${exam}/${skill}`)
