@@ -669,10 +669,10 @@ function render(route=location.hash.slice(1)){
  launchPlane()
  if(id==='contact'){ $('#contact').scrollIntoView({behavior:reduceMotion.matches?'instant':'smooth'});$('#contact a').focus({preventScroll:true});return }
  if(id==='preview'){show(pop({
-  kind:'preview',icon:'play',kicker:'Product tour',title:'ExamBricks Experience',
-  body:`<p>Take the free IELTS Listening test: two recordings, eleven questions and an instant band score with a full answer review.</p>
-   <div class="pop-chips">${[['clock',ftMinutes(ftTests['ielts/listening'])+'-minute test'],['headphones','2 recordings'],['check','Instant band score']].map(([icon,label])=>`<small>${popIcon(icon)}${label}</small>`).join('')}</div>`,
-  actions:cta('test/ielts/listening','Start the free test')+ghost('free-tests','All free tests')
+  kind:'preview',icon:'play',kicker:'ExamBricks Experience',title:'Coming soon',
+  body:`<p>Our video tour of the ExamBricks platform is coming soon. In the meantime, see the platform live with a guided demo, or try a free test with an instant score.</p>
+   <div class="pop-chips">${[['play','Video tour'],['clock','Launching soon'],['check','Free tests ready now']].map(([icon,label])=>`<small>${popIcon(icon)}${label}</small>`).join('')}</div>`,
+  actions:cta('request-a-demo','Request a Demo')+ghost('free-tests','Try a free test')
  }));return}
  if(id==='more'){show(pop({
   kind:'exams',icon:'grid',kicker:'Mock tests',title:'Examinations',
