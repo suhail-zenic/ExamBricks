@@ -1371,7 +1371,7 @@ dialog{overscroll-behavior:contain}
 .compare th[scope=row]::before,.compare th[scope=row]::after{content:"";position:absolute;width:38rem;height:28rem;border:4rem dotted #fd7a22;border-color:#fd7a22 transparent transparent;border-radius:50%}
 .compare th[scope=row]::before{left:-14rem;top:4rem;rotate:-8deg}
 .compare th[scope=row]::after{right:-14rem;bottom:4rem;rotate:172deg}
-.platform{display:grid;grid-template-columns:auto 31%;align-items:stretch;background:linear-gradient(100deg,#fe7a1f,#fdc591 42%,#fde7d3 70%,#fef3ea);border-radius:12rem;overflow:hidden;padding-left:40rem;margin-block:20rem 50rem;min-height:270rem;font-size:18rem}
+.platform{display:grid;grid-template-columns:minmax(0,1fr) 31%;align-items:stretch;background:linear-gradient(100deg,#fe7a1f,#fdc591 42%,#fde7d3 70%,#fef3ea);border-radius:12rem;overflow:hidden;padding-left:40rem;margin-block:20rem 50rem;min-height:270rem;font-size:18rem}
 .platform>div{align-self:center;padding-block:28rem}
 #main .platform h2{font-family:Poppins,Arial,sans-serif;font-weight:600;font-size:clamp(20px,2vw,28px)}
 .platform ul{padding:0;margin:8rem 0 10rem;line-height:1.75}

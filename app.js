@@ -1,7 +1,7 @@
 const $ = selector => document.querySelector(selector)
 const links = {
  Home:'home','About Us':'about','Products and Features':'features',Solutions:'solutions',
- 'How It Works':'home/9','Contact Us':'contact',FAQs:'ielts/5'
+ 'How It Works':'how-it-works','Contact Us':'contact-us',FAQs:'faqs'
 }
 const products={'IELTS Preparation':'ielts','PTE Preparation':'pte','Practice Materials':'home/6','Mock Tests':'tests'}
 const anchors = obj => Object.entries(obj).map(([label,url])=>`<a href="#${url}">${label}</a>`).join('')
@@ -144,7 +144,8 @@ $('#search').onclick=()=>{
    const [id,index]=resolveRoute(url).split('/')
    const page=sections[id]
    // A whole Solutions page is searched by all of its copy.
-   const lines=index!==undefined?page?.[index]?.[1]||[]:Object.hasOwn(solutionPages,id)?page.flatMap(s=>s[1]):[]
+   const whole=Object.hasOwn(solutionPages,id)||Object.hasOwn(sitePages,id)
+   const lines=index!==undefined?page?.[index]?.[1]||[]:whole?page.flatMap(s=>s[1]):[]
    const content=[key,id,...lines.map(l=>l[2])].join(' ').toLowerCase()
    return terms.every(term=>content.includes(term))
   })
@@ -302,6 +303,7 @@ function inkAccent(label){
 }
 function section(page,i,[h,lines]){
  if(Object.hasOwn(solutionPages,page))return solutionSection(page,i)
+ if(Object.hasOwn(sitePages,page))return sitePageSection(page,i)
  const key=page+i,t=lines.map(l=>l[2]),each=(n,fn)=>Array.from({length:n},(_,j)=>fn(j)).join('')
  if(i===0)return hero(page,t)
  let body
@@ -690,7 +692,7 @@ function render(route=location.hash.slice(1)){
  }
  if($('main').firstElementChild)revealPage()
  stop();stop=()=>{}
- document.title=(solutionPages[id]?.tab||{home:'Home',about:'About Us',tests:'Mock Tests',ielts:'IELTS Academic',features:'Products & Features',listening:'Listening Practice'}[id])+' | ExamBricks'
+ document.title=(solutionPages[id]?.tab||sitePages[id]?.tab||{home:'Home',about:'About Us',tests:'Mock Tests',ielts:'IELTS Academic',features:'Products & Features',listening:'Listening Practice'}[id])+' | ExamBricks'
  if(id==='listening')practice()
  else $('main').innerHTML=sections[id].map((s,i)=>section(id,i,s)).join('')
  launchPlane()
@@ -824,7 +826,7 @@ function observeEntrances(){
   number.style.setProperty('--fill',0)
  }
  for(const item of document.querySelectorAll(
-  'main :is(.shutters,.step-flight,#home2 h3,#home5 [data-art="dashboard"],#home8 [data-art="free-test"] img,section > h2,.pair h2,.pair > div > p,.preview h2,.grid > *,.impact > div,.banner,.module,#home5 li,.skills a,#about2 article,.teach,.suite,.compare tbody tr,.platform,.sol-intro,.sol-card,.sol-perks li,.sol-block,.sol-bridge,.sol-result,.sol-more-head,.sol-more a)'
+  'main :is(.shutters,.step-flight,#home2 h3,#home5 [data-art="dashboard"],#home8 [data-art="free-test"] img,section > h2,.pair h2,.pair > div > p,.preview h2,.grid > *,.impact > div,.banner,.module,#home5 li,.skills a,#about2 article,.teach,.suite,.compare tbody tr,.platform,.sol-intro,.sol-card,.sol-perks li,.sol-block,.sol-bridge,.sol-result,.sol-more-head,.sol-more a,.hiw-step,.hiw-role,.ct-form,.ct-card,.ct-next,.pg-links a,.faq-tools,.faq-list)'
  )){
   item.classList.add('awaiting-entry')
   entrances.observe(item)

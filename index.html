@@ -13,7 +13,7 @@
 (()=>{
  const page=location.hash.slice(1).split('/')[0]
  // These pages draw their hero artwork inline, so there is no picture to fetch.
- if(['listening','solutions','coaching','consultancy','nursing','colleges'].includes(page))return
+ if(['listening','solutions','coaching','consultancy','nursing','colleges','how-it-works','contact-us','faqs'].includes(page))return
  const art={about:'about-hd',tests:'tests-hd',ielts:'ielts-hd',features:'features-hd'}[page]||'student'
  const link=document.createElement('link')
  link.rel='preload';link.as='image';link.fetchPriority='high';link.href=`assets/${art}.webp`
@@ -24,8 +24,10 @@
 <link rel="stylesheet" href="sections.css">
 <link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="solutions.css">
+<link rel="stylesheet" href="pages.css">
 <script defer src="sections.js"></script>
 <script defer src="solutions.js"></script>
+<script defer src="pages.js"></script>
 <script defer src="app.js"></script>
 <script defer src="motion.js"></script>
 </head>

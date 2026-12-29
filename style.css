@@ -190,8 +190,8 @@ button:disabled{cursor:default}
 .hero p{font:400 23rem/26rem Poppins,Arial;white-space:pre-line;margin-top:21rem}
 .hero .badge{display:inline-block;background:#fbe4cb;color:black;border-radius:40rem;box-shadow:0 4rem 8rem #0003;font-size:16rem;font-weight:700;padding:5rem 14rem;margin-bottom:14rem}
 .actions{display:flex;gap:30rem;position:absolute;top:372rem}
-.actions a{display:grid;place-items:center;background:linear-gradient(115deg,#ff6600,#fc4900);border-radius:40rem;color:white;font-weight:500;width:197rem;height:49rem}
-.actions a+a{width:214rem}
+.actions a{display:grid;place-items:center;background:linear-gradient(115deg,#ff6600,#fc4900);border-radius:40rem;color:white;font-weight:500;min-width:197rem;height:49rem;padding:0 22rem;white-space:nowrap}
+.actions a+a{min-width:214rem}
 .actions a:hover{filter:brightness(.9)}
 #home0 h1{font:500 60rem/74rem Poppins,Arial;letter-spacing:0}
 #home0 p{margin-top:28rem;font-size:20rem}
@@ -205,7 +205,7 @@ button:disabled{cursor:default}
 #ielts0 h1{line-height:1.1}
 #ielts0 p{font:400 20rem/26rem Inter,Arial,sans-serif}
 #ielts0 .actions{top:330rem;left:133rem;gap:12rem}
-#ielts0 .actions a+a{width:238rem}
+#ielts0 .actions a+a{min-width:238rem}
 /* Orange ring for keyboard (Tab) users only; nothing on mouse clicks or
    on sections and headings the page focuses by itself. */
 :focus-visible{outline:2px solid #ff6a1a;outline-offset:3px}
@@ -221,7 +221,7 @@ button:disabled{cursor:default}
  .hero .badge,#ielts0 .badge{margin:0 0 14px;font-size:14px}
  #ielts0 .actions a:first-child{min-width:38%}
  .actions,#ielts0 .actions{position:static;gap:8px}
- .actions a,.actions a+a,#ielts0 .actions a+a{margin-top:20px;width:auto;flex:1 1 auto;font-size:clamp(12px,3.4vw,16px);height:44px}
+ .actions a,.actions a+a,#ielts0 .actions a+a{margin-top:20px;min-width:0;padding:0;white-space:normal;flex:1 1 auto;font-size:clamp(12px,3.4vw,16px);height:44px}
 }
 .audio svg{width:1em;vertical-align:middle;stroke:currentColor;stroke-width:2;fill:none}
 .audio span{color:black}
