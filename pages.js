@@ -58,7 +58,7 @@ const faqGroups=[
   ['How do we get started?','Register your institution, purchase course credits, enrol and assign your students, and they can start practising straight away, with AI scoring tracking their results. <a href="#how-it-works">See how it works →</a>'],
   ['Do students or trainers need to install anything?','No. ExamBricks is web-based and works on any laptop or desktop browser, with no installation.'],
   ['Who can log in?','There are secure logins for admins, trainers and students. ExamBricks runs under the ExamBricks brand, with your academy managing its own students.'],
-  ['Can we try ExamBricks first?','Yes. Take a <a href="#listening">free practice test</a>, or ask us for a demo and we will walk you through the platform.']
+  ['Can we try ExamBricks first?','Yes. Take a <a href="#free-tests">free practice test</a>, or ask us for a demo and we will walk you through the platform.']
  ]},
  {key:'exams',label:'Exams & practice',icon:'paper',items:[
   ['Which exams does ExamBricks support?','IELTS, PTE, the Duolingo English Test (DET), OET and TOEFL.'],
@@ -218,7 +218,7 @@ const sitePageBodies={
    <div class="hiw-roles">${hiwRoles.map(role=>`<article class="hiw-role"><span class="hiw-ico">${solIcon(role.icon)}</span><h3>${role.who}</h3>
     <ul>${role.points.map(point=>`<li>${point}</li>`).join('')}</ul></article>`).join('')}</div>`,
   ()=>darkBanner('rhiw','Ready when you are','Ready to Launch Your Academy?','Partner with ExamBricks today and empower your learners.',
-   cta('contact','Request a Demo')+ghostCta('listening','Take a free test'))
+   cta('contact','Request a Demo')+ghostCta('free-tests','Take a free test'))
  ],
  'contact-us':[
   ()=>{
@@ -250,7 +250,7 @@ const sitePageBodies={
    <div class="pg-links">${[
     ['layers','Explore solutions','See how ExamBricks fits your type of institution.','solutions'],
     ['question','Read the FAQs','Answers about exams, AI scoring, pricing and credits.','faqs'],
-    ['headphones','Take a free test','Try the IELTS listening practice test for yourself.','listening']
+    ['headphones','Take a free test','Free IELTS, PTE and DTE practice tests with an instant score.','free-tests']
    ].map(([icon,title,text,url])=>`<a href="#${url}"><span class="hiw-ico">${solIcon(icon)}</span><b>${title}</b><small>${text}</small></a>`).join('')}</div>`
  ],
  faqs:[
@@ -352,5 +352,5 @@ document.addEventListener('submit',e=>{
  }
  show(pop({kind:'contact',icon:'check',kicker:'Contact us',title:`Thanks, ${first}`,
   body:'<p>Online sending is not switched on in this preview yet, so your message has not been sent. In the meantime you can try a free practice test or explore our solutions.</p>',
-  actions:cta('listening','Take a free test')+ghost('solutions','Explore solutions')}))
+  actions:cta('free-tests','Take a free test')+ghost('solutions','Explore solutions')}))
 })

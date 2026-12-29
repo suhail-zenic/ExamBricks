@@ -3,7 +3,7 @@ const links = {
  Home:'home','About Us':'about','Products and Features':'features',Solutions:'solutions',
  'How It Works':'how-it-works','Contact Us':'contact-us',FAQs:'faqs'
 }
-const products={'IELTS Preparation':'ielts','PTE Preparation':'pte','Practice Materials':'home/6','Mock Tests':'tests'}
+const products={'IELTS Preparation':'ielts','PTE Preparation':'pte','Practice Materials':'home/6','Mock Tests':'tests','Free Tests':'free-tests'}
 const anchors = obj => Object.entries(obj).map(([label,url])=>`<a href="#${url}">${label}</a>`).join('')
 $('nav').innerHTML=anchors(links)
 $('footer').innerHTML=`<div><a href="#home"><img loading="lazy" decoding="async" src="assets/logo.webp" alt="ExamBricks"></a>Empowering institutions.<br>Transforming learning.</div>
@@ -109,7 +109,7 @@ modal.oncancel=e=>{e.preventDefault();dismissModal()}
 $('#login').onclick=()=>show(pop({
  kind:'login',icon:'lock',kicker:'Students &amp; academies',title:'Log In',
  body:'<p>Account access is unavailable in this frontend preview. You can still try a free practice test, or ask us for a walkthrough of the platform.</p>',
- actions:cta('listening','Take a free test')+ghost('contact','Request a demo')
+ actions:cta('free-tests','Take a free test')+ghost('contact','Request a demo')
 }))
 modal.addEventListener('click',e=>{
  if(e.target!==modal)return
@@ -124,7 +124,8 @@ const topics=[
  ['Supported Examinations','home/4'],['Product Features','home/7'],
  ['Tools for Students','features/1'],['Tools for Teachers','features/2'],['Academy Management Suite','features/3'],
  ['Why Academies Choose ExamBricks','features/4'],['Platform Details','features/5'],
- ...solutionOrder.map(id=>['Solutions for '+solutionPages[id].name,solutionUrl(id)])
+ ...solutionOrder.map(id=>['Solutions for '+solutionPages[id].name,solutionUrl(id)]),
+ ...Object.keys(ftTests).map(key=>[`${ftExams[key.split('/')[0]].code} ${ftSkills[key.split('/')[1]].label} Free Test`,'test/'+key])
 ]
 $('#search').onclick=()=>{
  show(`<section class="site-search">
@@ -167,9 +168,9 @@ $('#search').onclick=()=>{
  input.oninput()
 }
 const actions={
- home:[['tests','Get Started'],['tests','Take a free test']],
- ielts:[['ielts/2','Get Started'],['listening','Take a free IELTS test']],
- features:[['contact','Request a Demo'],['listening','Try a free test']]
+ home:[['tests','Get Started'],['free-tests','Take a free test']],
+ ielts:[['ielts/2','Get Started'],['free-tests','Take a free IELTS test']],
+ features:[['contact','Request a Demo'],['free-tests','Try a free test']]
 }
 // Line icons for the Products & Features page, drawn in the card's own colour.
 const featureIcons={
@@ -402,7 +403,7 @@ function section(page,i,[h,lines]){
  </svg></div>`
  break
  case 'ielts6':
- body=`<div class="banner">${illustration('idea',175,140)}<div><h2>${t[0]}</h2><p>${t[1]}</p></div>${cta('listening','Take a free IELTS test')}</div>`
+ body=`<div class="banner">${illustration('idea',175,140)}<div><h2>${t[0]}</h2><p>${t[1]}</p></div>${cta('free-tests','Take a free IELTS test')}</div>`
  break
  case 'features1':{
   const cards=[['target','tests'],['headphones','listening'],['book','reading'],['pencil','writing'],['mic','speaking'],
@@ -655,7 +656,8 @@ function render(route=location.hash.slice(1)){
  const id=page||'home'
  toggleMenu(false)
  modal.close()
- if(!$('main').children.length && !Object.hasOwn(sections,id) && id!=='listening') $('main').innerHTML=sections.home.map((s,i)=>section('home',i,s)).join('')
+ const standalone=id==='listening'||id==='test'
+ if(!$('main').children.length && !Object.hasOwn(sections,id) && !standalone) $('main').innerHTML=sections.home.map((s,i)=>section('home',i,s)).join('')
  launchPlane()
  if(id==='contact'){ $('#contact').scrollIntoView({behavior:reduceMotion.matches?'instant':'smooth'});$('#contact a').focus({preventScroll:true});return }
  if(id==='preview'){show(pop({
@@ -671,12 +673,18 @@ function render(route=location.hash.slice(1)){
    ['DTE','Duolingo English Test','dte'],['OET','Occupational English Test','oet'],['TOEFL','Test of English as a Foreign Language','toefl']
   ].map(([code,name,url],i)=>`<a href="#${url}" style="--i:${i}"><b>${code}</b><small>${name}</small></a>`).join('')}</div>`
  }));return}
- if(!Object.hasOwn(sections,id)&&id!=='listening'){
- const label={pte:'PTE',dte:'DTE',det:'DET',oet:'OET',toefl:'TOEFL',writing:'Writing',reading:'Reading',speaking:'Speaking'}[id]||'Practice'
+ if(!Object.hasOwn(sections,id)&&!standalone){
+ const label={pte:'PTE',dte:'DTE',det:'DTE',oet:'OET',toefl:'TOEFL',writing:'Writing',reading:'Reading',speaking:'Speaking'}[id]||'Practice'
+ // Point each module at the matching free practice tests.
+ const exam={pte:'pte',dte:'dte',det:'dte'}[id],skill=Object.hasOwn(ftSkills,id)?id:''
  show(pop({
   kind:'module',icon:'layers',kicker:label,title:'Practice modules',
-  body:'<p>This module is unavailable in the preview. The IELTS listening practice test is ready to try now.</p>',
-  actions:cta('listening','Try IELTS Listening')
+  body:exam?`<p>Try the free ${label} practice tests now: listening, reading, writing and speaking, each with an instant score.</p>`
+   :skill?`<p>Try a free ${label.toLowerCase()} practice test now, in IELTS, PTE or DTE format, with an instant score.</p>`
+   :'<p>This module is unavailable in the preview. Free IELTS, PTE and DTE practice tests are ready to try now.</p>',
+  actions:exam?cta('free-tests',`Free ${label} tests`).replace('href=',`data-exam="${exam}" href=`)
+   :skill?cta('test/ielts/'+skill,`Try IELTS ${label}`)+ghost('free-tests','All free tests')
+   :cta('free-tests','See free tests')
  }));return
  }
  // A single solution page sits under Solutions in the menu.
@@ -692,8 +700,9 @@ function render(route=location.hash.slice(1)){
  }
  if($('main').firstElementChild)revealPage()
  stop();stop=()=>{}
- document.title=(solutionPages[id]?.tab||sitePages[id]?.tab||{home:'Home',about:'About Us',tests:'Mock Tests',ielts:'IELTS Academic',features:'Products & Features',listening:'Listening Practice'}[id])+' | ExamBricks'
+ document.title=(id==='test'?ftTitle(route):solutionPages[id]?.tab||sitePages[id]?.tab||{home:'Home',about:'About Us',tests:'Mock Tests',ielts:'IELTS Academic',features:'Products & Features',listening:'Listening Practice'}[id])+' | ExamBricks'
  if(id==='listening')practice()
+ else if(id==='test')renderFreeTest(route)
  else $('main').innerHTML=sections[id].map((s,i)=>section(id,i,s)).join('')
  launchPlane()
  $('.explore')?.addEventListener('click',()=>{
@@ -826,7 +835,7 @@ function observeEntrances(){
   number.style.setProperty('--fill',0)
  }
  for(const item of document.querySelectorAll(
-  'main :is(.shutters,.step-flight,#home2 h3,#home5 [data-art="dashboard"],#home8 [data-art="free-test"] img,section > h2,.pair h2,.pair > div > p,.preview h2,.grid > *,.impact > div,.banner,.module,#home5 li,.skills a,#about2 article,.teach,.suite,.compare tbody tr,.platform,.sol-intro,.sol-card,.sol-perks li,.sol-block,.sol-bridge,.sol-result,.sol-more-head,.sol-more a,.hiw-step,.hiw-role,.ct-form,.ct-card,.ct-next,.pg-links a,.faq-tools,.faq-list)'
+  'main :is(.shutters,.step-flight,#home2 h3,#home5 [data-art="dashboard"],#home8 [data-art="free-test"] img,section > h2,.pair h2,.pair > div > p,.preview h2,.grid > *,.impact > div,.banner,.module,#home5 li,.skills a,#about2 article,.teach,.suite,.compare tbody tr,.platform,.sol-intro,.sol-card,.sol-perks li,.sol-block,.sol-bridge,.sol-result,.sol-more-head,.sol-more a,.hiw-step,.hiw-role,.ct-form,.ct-card,.ct-next,.pg-links a,.faq-tools,.faq-list,.ft-pick,.ft-feat)'
  )){
   item.classList.add('awaiting-entry')
   entrances.observe(item)
