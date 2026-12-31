@@ -46,15 +46,15 @@ sectionTemplates.home2=t=>`<div class="pair">${illustration('product',1666,944)}
 sectionTemplates.home3=t=>`<h2>${t[0]}</h2>${t[1]}<div class="grid">${[5,7,12].map((k,j)=>`<article><img loading="lazy" decoding="async" src="assets/tool${j}.webp" alt=""><h3>${t[k]}</h3>${t[k+1]}<ul>${t.slice(j?k+2:2,j?k+5:5).map(s=>'<li>'+s.replace('mintues','minutes')+'</li>').join('')}</ul></article>`).join('')}</div>`
 
 // Exams with free practice tests open the free tests hub on that exam; the others explain what is coming.
-sectionTemplates.home4=t=>`<h2>${t[0]}</h2>${t[1]}<div class="grid">${repeat(5,j=>{const exam={ielts:'ielts',pte:'pte',det:'dte',dte:'dte'}[t[2+j*2].toLowerCase()];return `<a href="#${exam?'free-tests':t[2+j*2].toLowerCase()}"${exam?` data-exam="${exam}"`:''}><svg class="tile-edge" aria-hidden="true" width="100%" height="100%"><rect x="0" y="0" width="100%" height="100%" rx="10" pathLength="1"/></svg><h3>${t[2+j*2]}</h3>${t[3+j*2]}</a>`})}</div>`
+sectionTemplates.home4=t=>`<h2>${t[0]}</h2>${t[1]}<div class="grid">${repeat(5,j=>{const exam={ielts:'ielts',pte:'pte',det:'dte',dte:'dte'}[t[2+j*2].toLowerCase()];return `<a ${cardHref(exam?'free-tests':t[2+j*2].toLowerCase())}${exam?` data-exam="${exam}"`:''}><svg class="tile-edge" aria-hidden="true" width="100%" height="100%"><rect x="0" y="0" width="100%" height="100%" rx="10" pathLength="1"/></svg><h3>${t[2+j*2]}</h3>${t[3+j*2]}</a>`})}</div>`
 
 sectionTemplates.home5=t=>`<div class="pair"><div><h2>Everything Your Institution<br>Needs in One Place</h2><p>${t.slice(1,4).join(' ')}</p><ul>${repeat(3,j=>`<li>${illustration('service'+j,52,51)}${t[j+4]}</li>`)}</ul></div>${illustration('dashboard',4096,3072)}</div>`
 
-sectionTemplates.home6=t=>`<div class="pair">${illustration('practice',705,507)}<div><h2>Experience Real<br>Exam-Style Practice</h2><p>${t[1]}</p><div class="skills">${['Listening','Writing','Reading','Speaking'].map((name,j)=>`<a href="#test/ielts/${name.toLowerCase()}">${illustration('skill'+j,31,30)}${name}</a>`).join('')}</div></div></div>`
+sectionTemplates.home6=t=>`<div class="pair">${illustration('practice',705,507)}<div><h2>Experience Real<br>Exam-Style Practice</h2><p>${t[1]}</p>${isClosedRoute('test')?'':`<div class="skills">${['Listening','Writing','Reading','Speaking'].map((name,j)=>`<a href="#test/ielts/${name.toLowerCase()}">${illustration('skill'+j,31,30)}${name}</a>`).join('')}</div>`}</div></div>`
 
 sectionTemplates.home7=t=>`<h2>${t[0]}</h2>${t[1]}<div class="grid">${repeat(6,j=>`<div><img loading="lazy" decoding="async" src="assets/feature${j}.webp" alt=""><div><b>${t[2+j].replace('\n','</b><br>')}</div></div>`)}</div>`
 
-sectionTemplates.home8=t=>`<div class="pair"><div><h2>Experience<br>${inkAccent('ExamBricks')} for free.</h2><p>${t[1]}</p>${cta('tests','Get your free test')}</div>${illustration('free-test',559,420)}</div>`
+sectionTemplates.home8=t=>`<div class="pair"><div><h2>Experience<br>${inkAccent('ExamBricks')} for free.</h2><p>${freeTestsOpen?t[1]:'Explore a smarter way to prepare, and see the difference AI feedback makes.'}</p>${freeTestsOpen?cta('tests','Get your free test'):''}</div>${illustration('free-test',559,420)}</div>`
 
 sectionTemplates.home9=t=>`<h2>${t[1]}</h2>${t[0]}<div class="step-flight" aria-hidden="true"><i><svg viewBox="0 0 40 32"><path fill="#ff6114" d="M0 5 40 0 22 32 14 18Z"/><path fill="#a83509" d="M14 18 40 0 18 23 11 28Z"/><path fill="#ffb55e" d="M0 5 40 0 14 18Z"/></svg></i></div><div class="grid">${repeat(5,j=>`<div><img loading="lazy" decoding="async" src="assets/step${j}.webp" alt="">${t[j+2]}</div>`)}</div>`
 

@@ -4,7 +4,7 @@ heroes.ielts={
  buttons:[['ielts/2','Get Started'],['free-tests','Take a free IELTS test']]
 }
 // Two module cards side by side, each with its picture from assets/.
-const moduleCards=(t,art)=>repeat(2,j=>`<a class="module" href="#${t[2*j].toLowerCase()}"><img loading="lazy" decoding="async" src="assets/${art[j]}" alt=""><div><h2>${t[2*j]}</h2>${t[2*j+1]}</div></a>`)
+const moduleCards=(t,art)=>repeat(2,j=>`<a class="module" ${cardHref(t[2*j].toLowerCase(),!freeTestsOpen)}><img loading="lazy" decoding="async" src="assets/${art[j]}" alt=""><div><h2>${t[2*j]}</h2>${t[2*j+1]}</div></a>`)
 sectionTemplates.ielts2=t=>moduleCards(t,['module0.svg','module1.svg'])
 sectionTemplates.ielts3=t=>moduleCards(t,['module2.svg','module3.webp'])
 

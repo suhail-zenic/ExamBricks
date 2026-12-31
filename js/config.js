@@ -7,6 +7,10 @@ const siteFeatures={
  homeListeningTest:false   // the hero's "Free listening test" card
 }
 
+// Set to true to reopen the free tests: the #free-tests page, every #test/... page,
+// and all the buttons, links and wording that lead to them.
+const freeTestsOpen=false
+
 // Fill these in to show them on the Contact page. With an email address set,
 // the enquiry forms open the visitor's email app with the message ready to send.
 const contactDetails={email:'',phone:'',address:''}

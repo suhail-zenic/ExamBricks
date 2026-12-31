@@ -79,6 +79,6 @@ enquiryForms.contact={
  rows:[['Name','name'],['Institution','institution'],['Email','email'],['Phone','phone'],['Institution type','type'],['Interested in','interest']],
  opened:'Your email app should now open with your message ready. Press send there to reach us.',
  openedActions:cta('solutions','Explore solutions'),
- unsent:'Online sending is not switched on in this preview yet, so your message has not been sent. In the meantime you can try a free practice test or explore our solutions.',
+ unsent:'Online sending is not switched on in this preview yet, so your message has not been sent. In the meantime you can '+(freeTestsOpen?'try a free practice test or ':'')+'explore our solutions.',
  unsentActions:cta('free-tests','Take a free test')+ghost('solutions','Explore solutions')
 }

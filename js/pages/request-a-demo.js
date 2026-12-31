@@ -106,6 +106,6 @@ enquiryForms.demo={
  rows:[['Name','name'],['Institution','institution'],['Email','email'],['Phone','phone'],['Institution type','type'],['Students per year','size'],['Exams','exams'],['Would like to see','topics'],['Preferred date','date'],['Preferred time','time']],
  opened:'Your email app should now open with your details ready. Press send there to reach us.',
  openedActions:cta('free-tests','Take a free test'),
- unsent:'Online sending is not switched on in this preview yet, so your demo request has not been sent. In the meantime you can try a free practice test or take the product tour.',
+ unsent:'Online sending is not switched on in this preview yet, so your demo request has not been sent. In the meantime you can '+(freeTestsOpen?'try a free practice test or ':'')+'take the product tour.',
  unsentActions:cta('free-tests','Take a free test')+ghost('our-product','Product tour')
 }

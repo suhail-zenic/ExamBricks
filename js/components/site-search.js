@@ -9,7 +9,7 @@ const topics=[
  ['Why Academies Choose ExamBricks','features/4'],['Platform Details','features/5'],
  ...solutionOrder.map(id=>['Solutions for '+solutionPages[id].name,solutionUrl(id)]),
  ...Object.keys(ftTests).map(key=>[ftTitle('test/'+key),'test/'+key])
-]
+].filter(([,url])=>!isClosedRoute(url))
 $('#search').onclick=()=>{
  show(`<section class="site-search">
   <h2>Search <span>ExamBricks</span></h2>

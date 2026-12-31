@@ -5,7 +5,7 @@ sectionTemplates.features1=t=>{
  const cards=[['target','tests'],['headphones-wide','test/ielts/listening'],['book','test/ielts/reading'],['pencil','test/ielts/writing'],['mic-stand','test/ielts/speaking'],
   ['paper','tests'],['books','home/3'],['checklist','home/3'],['trophy','home/3']]
  return `<h2 class="feature-title"><span>${iconSvg('student','feature-icon')}</span>${t[0]}</h2><div class="grid">${cards.map(([icon,url],j)=>
-  `<a class="feature" href="#${url}"><i>${iconSvg(icon,'feature-icon')}</i><h3>${t[1+2*j].replace(' - ',' &ndash; ')}</h3><p>${t[2+2*j]}</p><b aria-hidden="true">→</b></a>`).join('')}</div>`
+  `<a class="feature" ${cardHref(url)}><i>${iconSvg(icon,'feature-icon')}</i><h3>${t[1+2*j].replace(' - ',' &ndash; ')}</h3><p>${t[2+2*j]}</p>${isClosedRoute(url)?'':'<b aria-hidden="true">→</b>'}</a>`).join('')}</div>`
 }
 
 sectionTemplates.features2=t=>`<div class="teach"><div><b class="tag">${iconSvg('teacher','feature-icon')}${t[0]}</b><h2>${t[1].replace('\n','<br><span>')}</span></h2><p>${t[2]}</p></div>

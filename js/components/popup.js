@@ -50,6 +50,6 @@ modal.addEventListener('click',e=>{
 
 $('#login').onclick=()=>show(pop({
  kind:'login',icon:'lock',kicker:'Students &amp; academies',title:'Log In',
- body:'<p>Account access is unavailable in this frontend preview. You can still try a free practice test, or ask us for a walkthrough of the platform.</p>',
+ body:`<p>Account access is unavailable in this frontend preview. You can still ${freeTestsOpen?'try a free practice test, or ':''}ask us for a walkthrough of the platform.</p>`,
  actions:cta('free-tests','Take a free test')+ghost('request-a-demo','Request a demo')
 }))

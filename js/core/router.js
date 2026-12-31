@@ -13,6 +13,14 @@ function focusSection(id,smooth=false){
 }
 
 function render(route=location.hash.slice(1)){
+ // While the free tests are closed (see js/config.js), their addresses open a popup instead.
+ if(isClosedRoute(route)){
+  // Opened directly by address: put the home page behind the popup.
+  if(!$('main').children.length){history.replaceState(null,'','#home');render('home')}
+  toggleMenu(false)
+  modal.close()
+  return showFreeTestsClosedPopup()
+ }
  // The old listening demo now lives on as the free IELTS Listening test.
  if(route==='listening'){route='test/ielts/listening';history.replaceState(null,'','#'+route)}
  route=resolveRoute(route)
@@ -63,7 +71,7 @@ document.addEventListener('click',e=>{
   return
  }
  const route=link.hash.slice(1)
- if(['contact','more','preview','pte','dte','det','toefl','oet','writing','reading','speaking'].includes(route)){
+ if(['contact','more','preview','pte','dte','det','toefl','oet','writing','reading','speaking'].includes(route)||isClosedRoute(route)){
  e.preventDefault()
  render(route)
  }else if(link.hash===location.hash){

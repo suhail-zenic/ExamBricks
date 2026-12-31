@@ -35,7 +35,7 @@ const darkBanner=(p,eyebrow,heading,text,actions)=>`<div class="sol-result">
 </div>`
 const iconBadge=name=>`<span class="hiw-ico">${iconSvg(name)}</span>`
 // Cards that link to other pages: [[icon, title, text, url], ...].
-const linkCards=(cards,cls='')=>`<div class="pg-links${cls?' '+cls:''}">${cards.map(([icon,title,text,url])=>
+const linkCards=(cards,cls='')=>`<div class="pg-links${cls?' '+cls:''}">${cards.filter(card=>!isClosedRoute(card[3])).map(([icon,title,text,url])=>
  `<a href="#${url}">${iconBadge(icon)}<b>${title}</b><small>${text}</small></a>`).join('')}</div>`
 // A bullet list whose bullets are tick icons.
 const checkList=points=>`<ul>${points.map(point=>`<li>${iconSvg('check')}${point}</li>`).join('')}</ul>`

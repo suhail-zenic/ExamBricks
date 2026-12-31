@@ -112,7 +112,7 @@ registerSitePage('partner-with-us',{
      `<a class="ct-card pt-link" href="#${url}">${iconBadge(icon)}<div><b>${title}</b><span>${label} →</span></div></a>`).join('')}</div>
    </aside>
   </div>`,
- ()=>darkBanner('rpt','Not ready to apply yet?','See ExamBricks in Action First','Book a walkthrough of the platform with your own exams and batches, or try a free test as a student.',
+ ()=>darkBanner('rpt','Not ready to apply yet?','See ExamBricks in Action First','Book a walkthrough of the platform with your own exams and batches'+(freeTestsOpen?', or try a free test as a student.':'.'),
   cta('request-a-demo','Request a Demo')+ghostCta('free-tests','Take a free test'))
 ]
 })
@@ -122,6 +122,6 @@ enquiryForms.partner={
  rows:[['Name','name'],['Role','role'],['Email','email'],['Phone','phone'],['Institution','institution'],['City','city'],['Institution type','type'],['Students per year','size'],['Exams','exams'],['Interested in','plan']],
  opened:'Your email app should now open with your details ready. Press send there to reach us.',
  openedActions:cta('free-tests','Take a free test'),
- unsent:'Online sending is not switched on in this preview yet, so your application has not been sent. In the meantime you can try a free practice test or take the product tour.',
+ unsent:'Online sending is not switched on in this preview yet, so your application has not been sent. In the meantime you can '+(freeTestsOpen?'try a free practice test or ':'')+'take the product tour.',
  unsentActions:cta('free-tests','Take a free test')+ghost('our-product','Product tour')
 }

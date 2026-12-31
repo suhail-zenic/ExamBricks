@@ -13,7 +13,8 @@ const faqGroups=[
   ['How do we get started?','Register your institution, purchase course credits, enrol and assign your students, and they can start practising straight away, with AI scoring tracking their results. <a href="#how-it-works">See how it works →</a>'],
   ['Do students or trainers need to install anything?','No. ExamBricks is web-based and works on any laptop or desktop browser, with no installation.'],
   ['Who can log in?','There are secure logins for admins, trainers and students. ExamBricks runs under the ExamBricks brand, with your academy managing its own students.'],
-  ['Can we try ExamBricks first?','Yes. Take a <a href="#free-tests">free practice test</a>, or ask us for a demo and we will walk you through the platform.']
+  ['Can we try ExamBricks first?',freeTestsOpen?'Yes. Take a <a href="#free-tests">free practice test</a>, or ask us for a demo and we will walk you through the platform.'
+   :'Yes. <a href="#request-a-demo">Ask us for a demo</a> and we will walk you through the platform.']
  ]},
  {key:'exams',label:'Exams & practice',icon:'paper',items:[
   ['Which exams does ExamBricks support?','IELTS, PTE, the Duolingo English Test (DET), OET and TOEFL.'],
