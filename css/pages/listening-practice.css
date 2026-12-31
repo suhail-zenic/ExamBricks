@@ -1,0 +1,39 @@
+/* Listening test typography */
+#main .practice h1{
+ color:#241b16;font:750 clamp(22px,2.4vw,32px)/1.2 Inter,Arial,sans-serif;
+ letter-spacing:-.035em;text-wrap:balance
+}
+.practice h1::after{
+ content:"";display:block;width:42px;height:4px;margin:10px auto 0;
+ border-radius:4px;background:linear-gradient(90deg,#ff5610,#ffb14b)
+}
+.practice .audio{margin-block:clamp(16px,2vw,26px)}
+.practice .audio b,.practice form strong{
+ font-size:clamp(14px,1.15vw,16px);font-weight:650;line-height:1.3;
+ padding:9px 16px;color:#482915
+}
+.practice time{font-size:clamp(15px,1.4vw,19px);color:#a33805;font-weight:700;width:auto;padding-inline:1em}
+.practice form{font-size:clamp(15px,1.26vw,17px);line-height:1.45;color:#281f19;min-height:0}
+.practice form strong{font-variant-numeric:tabular-nums}
+.practice form strong em{color:#bb3800;font-weight:800}
+.practice form h3,.practice form h2{
+ font-size:clamp(19px,1.72vw,23px);line-height:1.3;letter-spacing:-.025em;
+ margin:20px 0 16px;font-weight:700
+}
+.practice form label{
+ font-weight:500;height:auto;min-height:48px;padding:12px clamp(14px,2vw,28px);
+ gap:16px;border-radius:12px;margin-inline:0
+}
+.practice form label:has(:checked){color:#962f04;background:#fffaf4}
+.practice form input{width:18px;height:18px;border-width:2px}
+.practice form button{font-size:clamp(14px,1.15vw,16px);font-weight:650;min-height:44px}
+.practice .review{font-size:clamp(15px,1.18vw,16px)}
+@media(min-width:801px){
+ .practice form{padding-block:30px;background-size:min(29%,300px) auto}
+ .practice form h3,.practice .review{max-width:69%}
+ .practice form button{margin:16px 14px 0 0;padding:10px 28px}
+}
+@media(max-width:480px){
+ .practice form button{margin-inline:0;padding-inline:9px;font-size:13px}
+ .practice form button+button{margin-left:10px}
+}

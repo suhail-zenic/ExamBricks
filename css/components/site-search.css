@@ -1,0 +1,45 @@
+/* Search shares the dialog shell with other pages. */
+dialog:has(.site-search){
+ width:min(92vw,540px);
+ margin:min(12dvh,100px) auto auto;
+ max-height:84dvh;
+ border-radius:24px;
+ padding:0;
+ background:linear-gradient(#fff1e4,white 154px);
+}
+dialog:has(.site-search) #close{
+ top:14px;right:14px;color:#40342d;line-height:1;
+}
+dialog:has(.site-search) #close:hover{background:white}
+.site-search{padding:24px 24px 16px}
+.site-search h2{font:600 23px/1.4 Poppins,Arial,sans-serif;letter-spacing:-.6px;margin:0 28px 17px 0}
+.site-search h2 span,.site-search svg{color:var(--orange)}
+.site-search label{
+ display:flex;align-items:center;gap:11px;background:white;
+ border:1.5px solid #e7c9b1;border-radius:32px;padding:0 17px;
+ box-shadow:0 4px 12px #7c35080b;
+}
+.site-search label:focus-within{border-color:var(--orange)}
+.site-search svg{width:21px;flex:none}
+.site-search input{
+ min-width:0;padding:0;height:50px;margin:0;outline:none;
+ border:0;background:transparent;caret-color:var(--orange);
+}
+.site-search input::placeholder{color:#766c65;opacity:1}
+.site-search [role=status]{font:500 13px/1.4 Poppins,Arial,sans-serif;color:#76685f;margin:22px 8px 7px}
+.site-search article{max-height:min(47dvh,344px);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#dbb798 transparent}
+.site-search article p{padding:12px 8px 20px;color:#514740}
+.site-search a{
+ display:flex;justify-content:space-between;align-items:center;gap:14px;
+ color:#241d18;font-size:15px;font-weight:500;line-height:1.4;
+ padding:12px;border-radius:12px;outline-offset:-2px;
+}
+.site-search a::after{content:"";width:7px;height:7px;border:solid #e55a17;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin-right:4px;flex:none}
+@media(max-width:480px){
+ .site-search{padding:20px 14px 12px}
+ .site-search h2{font-size:19px;margin-left:4px}
+ .site-search label{padding-inline:12px;gap:8px}
+ .site-search input{height:46px}
+ .site-search input::placeholder{font-size:14px}
+ dialog:has(.site-search) #close{top:13px;right:7px}
+}

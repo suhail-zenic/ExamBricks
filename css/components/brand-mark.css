@@ -1,0 +1,55 @@
+/* Split only the symbol, keeping the original wordmark and accessible name. */
+.brand-stack{position:relative;display:block}
+.hero h1 b{font-weight:inherit}
+.hero .actions a{display:flex;justify-content:center;gap:.35em}
+#main .actions a>span{color:inherit}
+.page-sweep{position:fixed;inset:0;display:grid;grid-template-rows:repeat(3,1fr);overflow:hidden;pointer-events:none;z-index:100}
+.page-sweep i{
+ margin:-1px -14vh;transform-origin:left;
+ background:linear-gradient(90deg,#ff5200 0 3%,#ff9b48 3% 5%,#17110e 5%);
+}
+.page-sweep i:nth-child(2){background:linear-gradient(90deg,#ffac52 0 3%,#ffe3c5 3% 5%,#ff540c 5%)}
+@media(prefers-reduced-motion:reduce){.page-sweep{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ @supports(clip-path:polygon(0 0,100% 0,0 100%)){
+  .brand-stack img{clip-path:inset(0 0 0 38%);animation:wordmark .52s .16s ease-out backwards}
+  .brand-stack i{
+   position:absolute;inset:0;background:url(../../assets/brand.webp) center/100% 100% no-repeat;
+   animation:stack-layer .64s var(--delay) cubic-bezier(.19,.8,.26,1) backwards;
+   transition:translate .36s cubic-bezier(.2,.8,.2,1)
+  }
+  .brand-stack i:first-of-type{--delay:160ms;clip-path:polygon(0 0,38% 0,38% 47%,30% 47%,20% 52%,0 35%)}
+  .brand-stack i:nth-of-type(2){--delay:80ms;clip-path:polygon(0 35%,20% 52%,30% 47%,38% 47%,38% 56%,30% 56%,20% 69%,0 52%)}
+  .brand-stack i:last-of-type{--delay:0ms;clip-path:polygon(0 52%,20% 69%,30% 56%,38% 56%,38% 100%,0 100%)}
+  .brand-stack:is(:hover,:focus-visible) i:first-of-type{translate:0 -8%}
+  .brand-stack:is(:hover,:focus-visible) i:last-of-type{translate:0 8%}
+  @keyframes stack-layer{
+   from{opacity:0;transform:translate(-6%,-38%)}
+   70%{opacity:1;transform:translateY(3%)}
+  }
+  @keyframes wordmark{from{opacity:0;translate:6% 0}}
+ }
+ .hero h1 b{
+  display:inline-block;transform-origin:50% 100%;
+  animation:unfold-word .64s calc(80ms + var(--word)*65ms) var(--settle) backwards
+ }
+ @keyframes unfold-word{
+  from{opacity:0;transform:perspective(480px) translateY(.38em) rotateX(-64deg)}
+  72%{opacity:1;transform:perspective(480px) translateY(-.025em) rotateX(3deg)}
+ }
+ .hero h1>span{
+  display:inline-block;max-width:100%;transform-origin:left center
+ }
+ @keyframes title-stroke{
+  from{opacity:.15;clip-path:inset(-20% 100% -20% 0)}
+  to{opacity:1;clip-path:inset(-20% -5% -20% 0)}
+ }
+ :is(.actions a,.cta)>span[aria-hidden]{display:inline-block}
+ :is(.actions a,.cta):is(:hover,:focus-visible)>span[aria-hidden]{animation:pass-arrow .46s ease-out}
+ @keyframes pass-arrow{
+  42%{transform:translateX(.65em);opacity:0}
+  43%{transform:translateX(-.55em);opacity:0}
+ }
+ .explore::before{animation:explore-cue 1.5s 1s ease-in-out 2}
+ @keyframes explore-cue{40%{translate:0 5px}60%{translate:0 3px}}
+}

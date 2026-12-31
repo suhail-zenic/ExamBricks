@@ -1,0 +1,50 @@
+/* IELTS module picker */
+#ielts1 .status{
+ margin:22px auto 14px;padding:8px 18px;gap:12px;border:1px solid #ffdfc6;
+ border-radius:40px;box-shadow:none;background:#fff9f3;font:14px/1.4 Inter,Arial,sans-serif
+}
+#ielts1 .status .illustration{width:34px}
+#ielts1 .status b+b{padding-left:12px;border-color:#ead3bf}
+#ielts2,#ielts3{gap:16px;padding-block:8px}
+#main .module{
+ position:relative;gap:clamp(12px,1.6vw,22px);padding:clamp(18px,2vw,28px);
+ background:linear-gradient(115deg,#fff3e6,#fffdfa 65%);border-radius:22px;
+ border:1px solid #f6dac4;box-shadow:0 5px 16px #7a390709;
+ color:#574b44;font:450 clamp(14px,1.1vw,16px)/1.5 Inter,Arial,sans-serif
+}
+#main .module img{width:clamp(68px,7vw,98px);aspect-ratio:1;object-fit:contain;border-radius:50%}
+#main .screen section .module h2{
+ display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;
+ color:#261b15;font:700 clamp(19px,1.65vw,23px)/1.2 Inter,Arial,sans-serif;letter-spacing:-.03em
+}
+#main .module div{flex:1}
+.module h2::after{
+ content:"";width:28px;height:28px;border-radius:50%;
+ background:#ffe8d2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 15 15 5M5 5H15V15' stroke='%23b23b05' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center/16px no-repeat
+}
+#main .module:is(:hover,:focus-visible){border-color:#ff8b46;box-shadow:0 8px 22px #a74b101a}
+.module:is(:hover,:focus-visible) h2::after{background-color:#ffcd99}
+#ielts5{min-height:0}
+#ielts5 details{min-height:0;padding:16px 18px;font:15px/1.55 Inter,Arial,sans-serif;border-radius:14px}
+#ielts5 summary{display:flex;justify-content:space-between;gap:12px;margin:0;font-size:16px;line-height:1.4}
+#ielts5 summary::after{content:"+";color:#c34408;font-size:21px;line-height:1}
+#ielts5 details[open] summary{margin-bottom:10px}
+#ielts5 details[open] summary::after{content:"−"}
+@media(max-width:800px){
+ #ielts2,#ielts3{gap:12px;padding-block:6px}
+ #main .module{padding:16px;border-radius:18px;font-size:14px}
+ #main .module img{width:clamp(48px,15vw,80px)}
+ #ielts1 .status{margin:16px auto 10px;gap:6px;padding:8px 10px;font-size:clamp(11px,3.2vw,14px)}
+ #ielts1 .status b+b{padding-left:6px}
+ #ielts1 .status .illustration{width:24px}
+ #ielts5 summary{font-size:15px}
+}
+
+/* Let phones resample the original images without sharpening or zoom artifacts. */
+@media(max-width:800px) and (prefers-reduced-motion:no-preference){
+ .hero-art img,.pair>.illustration.arrived,.module.arrived,
+ .grid>.arrived:has(img),#home9 .arrived img,.skills a.arrived{
+  animation-name:mobile-image-in;animation-duration:.36s
+ }
+ @keyframes mobile-image-in{from{opacity:.35}to{opacity:1}}
+}

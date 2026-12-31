@@ -1,0 +1,51 @@
+/* ---------- Phones and small laptops ---------- */
+@media(max-width:800px){
+ .pg-sec{padding:24px 5% 14px}
+ .pg-sec .sol-intro{margin-bottom:18px}
+ .hiw-line{--gap:56px}
+ .hiw-track{left:28px;top:20px;bottom:20px}
+ .hiw-line ol{gap:14px}
+ .hiw-step{grid-template-columns:var(--gap) minmax(0,1fr);align-items:start}
+ .hiw-dot{grid-column:1;width:46px;height:46px;font-size:14px;margin-top:14px}
+ .hiw-step:nth-child(n) article{grid-column:2;padding:18px;border-radius:18px}
+ .hiw-step article .hiw-ico{width:38px;height:38px;right:16px;top:16px}
+ .hiw-roles,.pg-links{grid-template-columns:1fr;gap:12px}
+ .hiw-role{padding:20px;border-radius:18px}
+ .ct-grid{grid-template-columns:1fr;gap:16px}
+ #main form.ct-form{padding:22px 18px;border-radius:22px;gap:14px;background:#fff}
+ .ct-row{grid-template-columns:1fr;gap:14px}
+ #main .ct-form .ct-send{justify-self:stretch;justify-content:center;margin:4px 0 0;font-size:15px}
+ .ct-side{gap:14px}
+ .ct-card{padding:14px}
+ .ct-next{padding:20px;border-radius:18px}
+ .pg-links a{padding:18px;border-radius:18px}
+ .faq-search{padding:0 16px}
+ .faq-search input{height:50px;font-size:15px}
+ .faq-tabs{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;scrollbar-width:none}
+ .faq-tabs button{flex:none}
+ .faq-list{gap:18px}
+ #main .faq-item summary{padding:15px 14px 15px 16px}
+ .faq-a{padding:0 16px 16px}
+}
+@media(min-width:801px) and (max-width:1100px){
+ .hiw-line{--gap:70rem}
+}
+
+/* ---------- Motion ---------- */
+@media(prefers-reduced-motion:no-preference){
+ .sa-typing{transform-box:fill-box;transform-origin:center;animation:pg-typing 1.2s var(--d,0s) ease-in-out infinite}
+ @keyframes pg-typing{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-7px);opacity:1}}
+ .hiw-track :is(i,span){transition:transform .12s linear}
+ .hiw-step.reached .hiw-dot{animation:pg-dot .5s cubic-bezier(.2,.8,.2,1)}
+ @keyframes pg-dot{40%{scale:1.18}}
+ .hiw-step:nth-child(odd).arrived{--entry:sol-from-left}
+ .hiw-step:nth-child(even).arrived{--entry:sol-from-right}
+ .hiw-role.arrived,.pg-links a.arrived,.ct-card.arrived{--entry:land}
+ .ct-form.arrived{animation:finale .6s var(--settle) backwards}
+ #main details.faq-item[open] .faq-a{animation:pg-open .35s cubic-bezier(.2,.8,.2,1)}
+ @keyframes pg-open{from{opacity:0;translate:0 -6px}}
+ .faq-list.arrived .faq-group{animation:copy-rise .5s cubic-bezier(.2,.8,.2,1) backwards}
+ .faq-list.arrived .faq-group:nth-child(2){animation-delay:.06s}
+ .faq-list.arrived .faq-group:nth-child(3){animation-delay:.12s}
+ @media(max-width:800px){.hiw-step:nth-child(n).arrived{--entry:land}}
+}

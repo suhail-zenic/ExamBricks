@@ -1,0 +1,70 @@
+/* Motion follows the reading order. Use individual transforms to preserve hover states. */
+@media (prefers-reduced-motion:no-preference){
+ main{--settle:cubic-bezier(.2,.8,.2,1)}
+ .exam-label{animation:headline-in .72s var(--settle) backwards}
+ .hero-art img{transform-origin:bottom center;animation:portrait-in .88s .12s var(--settle) backwards}
+ /* Home hero scene: the plane's flight itself is driven by launchPlane() in js/components/flight.js. */
+ .flight-orbit{transform-origin:1040px 412px;animation:orbit 4.8s cubic-bezier(.22,.65,.28,1) both}
+ .flight-orbit.inner{animation-direction:reverse;animation-timing-function:cubic-bezier(.72,0,.78,.35)}
+ @keyframes orbit{from{transform:rotate(-48deg)}to{transform:rotate(0deg)}}
+ .flight-halo{transform-origin:1040px 412px;animation:halo-breathe 6s 2.4s ease-in-out infinite alternate}
+ @keyframes halo-breathe{to{transform:scale(1.025)}}
+ .flight-glints{transform-origin:1220px 60px;animation:glint .8s 2.2s ease-out backwards}
+ @keyframes glint{from{transform:scale(0) rotate(-60deg)}55%{transform:scale(1.24) rotate(8deg)}}
+ .flight-burst{transform-box:fill-box;transform-origin:center}
+ /* Once landed, the plane hangs on the breeze and its trail keeps flowing. */
+ .flight-idle{animation:plane-hover 3.4s 2.6s ease-in-out infinite alternate}
+ @keyframes plane-hover{
+  from{transform:translate(0,0) rotate(0deg)}
+  to{transform:translate(4px,-7px) rotate(-3deg)}
+ }
+ .flight-route{animation:trail-flow 1.4s 2.6s linear infinite}
+ @keyframes trail-flow{to{stroke-dashoffset:-14}}
+ .fx-offscreen :is(.flight-idle,.flight-route,.flight-halo){animation-play-state:paused}
+ #home0 h1 span:after{animation:draw-line .56s .36s var(--settle) backwards}
+ .hero .actions a{animation:brick-in .6s .28s var(--settle) backwards}
+ .hero .actions a+a{animation-delay:.38s}
+ .listen-demo{animation:land .65s .5s var(--settle) backwards, demo-float 3.5s 1.15s ease-in-out}
+ .listen-demo:not(:hover) i{animation:wave-intro .48s .92s ease-in-out 2}
+ .listen-demo:not(:hover) i:nth-child(3n){animation-delay:1.04s}
+ .listen-demo:not(:hover) i:nth-child(3n+1){animation-delay:1.16s}
+ .arrived{
+  animation:var(--entry,brick-in) .42s var(--beat) var(--settle) backwards;
+ }
+ .preview img,.preview::before,.preview::after{
+  transition:transform .23s,scale .5s ease
+ }
+ .pair>.illustration.arrived{--entry:picture-in;animation-duration:.48s;transform-origin:50% 75%}
+ #home3 article,#about5 article,.module{--entry:land}
+ #home5 li,.skills a{--entry:slide-in}
+ .impact strong.counted{animation:impact-finish .48s ease-out}
+ @keyframes impact-finish{
+  35%{scale:1.09;color:#fff1d7;text-shadow:0 0 18px #ff761599}
+ }
+ #home9 .arrived img{
+  display:block;animation:stamp .55s calc(var(--beat) + .12s) var(--settle) backwards
+ }
+ #home9 .arrived+.arrived:before{animation:draw-line .4s var(--beat) ease-out backwards}
+ .banner.arrived [data-art="cap"]{animation:cap-toss .95s .12s ease-out backwards}
+ @keyframes headline-in{from{opacity:.35;translate:0 .35em}}
+ @keyframes portrait-in{from{scale:.91;opacity:.35}}
+ @keyframes draw-line{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes wave-intro{50%{scale:1 .25}}
+ @keyframes brick-in{from{opacity:.15;translate:0 22px;scale:.97}}
+ @keyframes land{
+  0%{opacity:.1;translate:0 24px;scale:.92}
+  65%{translate:0 -4px;scale:1.008}
+ }
+ @keyframes stamp{from{scale:.7;rotate:-6deg}65%{scale:1.06;rotate:2deg}}
+ @keyframes slide-in{from{opacity:.2;translate:-12px 0}}
+ @keyframes picture-in{from{opacity:.35;scale:.94;translate:0 16px}}
+ @keyframes cap-toss{
+  0%{translate:0 12%;rotate:-10deg}
+  45%{translate:0 -9%;rotate:7deg}
+  75%{translate:0 2%;rotate:-2deg}
+ }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ #home3 article:hover img,#about5 article:hover img{animation:stamp .48s ease-out}
+ .preview:hover img{scale:1.012}
+}

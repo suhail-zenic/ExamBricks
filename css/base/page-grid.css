@@ -1,0 +1,70 @@
+/* Type details, and full-width bands aligned to the 1440-unit design grid. */
+.audio svg{width:1em;vertical-align:middle;stroke:currentColor;stroke-width:2;fill:none}
+.audio span{color:black}
+@media(min-width:801px){
+ .practice{padding-bottom:10rem}
+ .audio{margin:42rem 0 57rem}
+ .audio div{gap:15rem}
+ .audio span{margin-left:auto}
+ time{width:213rem;padding-inline:10rem}
+ form{line-height:1.25}
+ form label{height:62rem}
+ form button{margin-top:26rem}
+}
+
+
+#about0 h1 span,#tests0 h1 span{color:#fc3a02}
+#ielts0 h1{font-family:Poppins,Arial,sans-serif;font-weight:600;letter-spacing:-2rem}
+.test,footer,details,summary,.module,.practice{font-family:Inter,Arial,sans-serif}
+.test{font-size:16rem}
+.test img,.module img,#home7 img{flex-shrink:0}
+#home7 .grid{font-size:16rem}
+#home9 .grid{font-size:18rem}
+#home9 .grid div{white-space:normal}
+#home3 article{font-size:14rem}
+#home3 li{line-height:1.55;margin:7rem 0}
+#home4 a{padding-inline:5rem}
+#about5 article{font-size:15rem}
+#home7 .grid b,.test b,footer b{font-weight:600}
+time{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:800px){
+ #ielts0 h1{letter-spacing:-.7px}
+ #home9 .grid,.test{font-size:14px}
+ #home7 .grid{font-size:15px}
+ #about5 article{font-size:13px;overflow-wrap:anywhere}
+ #home3 article{padding-inline:8px}
+ .hero p,#home0 p,#tests0 p,#ielts0 p{font-size:15px}
+ .actions a,#ielts0 .actions a+a{font-weight:500}
+ .test span{left:50%;transform:translateX(-50%);white-space:nowrap}
+}
+
+/* Full-width bands with the content aligned to the original design grid. */
+@media(min-width:801px){
+ body{--inset:max(0px,calc((100% - 1440rem)/2))}
+ header{padding-inline:calc(var(--inset) + 65rem) calc(var(--inset) + 98rem)}
+ main{margin-inline:var(--inset)}
+ footer{
+  padding-inline:calc(var(--inset) + 100rem);
+  padding-top:max(150rem,10.4vw);
+ }
+ #home1,#home5,#home6,.hero{
+  margin-inline:calc(-1 * var(--outer-gap));
+ }
+ #home1{background:#070300}
+ .hero>div{margin-inline:auto;max-width:1244rem}
+ #about0>div,#tests0>div{max-width:1248rem}
+ #ielts0>div{max-width:1140rem}
+ #ielts0 .actions{left:calc(var(--inset) + 133rem)}
+ .hero-art{max-width:1440rem;margin:auto}
+}
+@media(min-width:1001px){
+ #home0{background:#faeee5}
+ #about0{background:linear-gradient(#fcf4e9,#fcf1e4)}
+ #tests0{background:linear-gradient(#fcefe4,#fce6d8)}
+ #ielts0{background:linear-gradient(#fcebdd,#fce0c6)}
+ .hero-art{
+  left:auto;right:0;width:calc(1440rem + var(--outer-gap) * .33);
+  max-width:100%;mask-image:linear-gradient(to right,transparent,#000 34%);
+ }
+ #home0 .hero-art{right:var(--outer-gap);width:1440rem;mask-image:linear-gradient(to right,transparent,#000 12% 94%,transparent)}
+}

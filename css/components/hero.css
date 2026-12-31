@@ -1,0 +1,55 @@
+/* The hero at the top of every page. */
+.hero{position:relative;isolation:isolate;height:537rem;padding:31rem 98rem;overflow:hidden;background:#faede4}
+.hero-art{position:absolute;margin:0;inset:0;width:100%;height:100%;z-index:-1;background-size:100% 100%;overflow:hidden}
+.hero-art img{position:absolute;right:0;bottom:0;width:49.31%;height:100%;mask-image:linear-gradient(to right,transparent,#000 5%)}
+#home0 .hero-art>.flight{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* The plane rests where its route ends; js/components/flight.js flies it there along the route. */
+.flight-plane{transform-box:view-box;transform-origin:0 0;transform:translate(836px,76px)}
+.flight-idle{transform-box:fill-box;transform-origin:center}
+#home0 .hero-art img{right:.58%;width:57.38%;height:94.23%;mask-image:none}
+#about0 .hero-art{aspect-ratio:1440/390}
+#tests0 .hero-art{aspect-ratio:1440/376}
+#ielts0 .hero-art{aspect-ratio:1440/449}
+.hero:not(#home0) .hero-art img{mask-image:linear-gradient(to right,transparent,#000 16%)}
+@media(max-width:800px){
+ .hero:not(#home0) .hero-art{width:100%;clip-path:none;aspect-ratio:auto}
+ .hero:not(#home0) .hero-art img{position:static;display:block;width:100%;height:auto;mask-image:none}
+}
+.hero h1{font:700 64rem/1.17 Inter,Arial,sans-serif;letter-spacing:-1.4rem}
+.hero span,.hero .badge{color:var(--orange)}
+.hero p{font:400 23rem/26rem Poppins,Arial;white-space:pre-line;margin-top:21rem}
+.hero .badge{display:inline-block;background:#fbe4cb;color:black;border-radius:40rem;box-shadow:0 4rem 8rem #0003;font-size:16rem;font-weight:700;padding:5rem 14rem;margin-bottom:14rem}
+.actions{display:flex;gap:30rem;position:absolute;top:372rem}
+.actions a{display:grid;place-items:center;background:linear-gradient(115deg,#ff6600,#fc4900);border-radius:40rem;color:white;font-weight:500;min-width:197rem;height:49rem;padding:0 22rem;white-space:nowrap}
+.actions a+a{min-width:214rem}
+.actions a:hover{filter:brightness(.9)}
+#home0 h1{font:500 60rem/74rem Poppins,Arial;letter-spacing:0}
+#home0 p{margin-top:28rem;font-size:20rem}
+#about0{height:390rem;padding:14rem 96rem}
+#tests0{height:376rem;padding:23rem 96rem}
+#tests0 h1{font-size:70rem;line-height:1}
+#tests0 p{margin-top:31rem;font-size:24rem}
+#ielts0{height:449rem;padding:13rem 150rem}
+#ielts0 .badge{padding:10rem 22rem;margin:0 0 6rem -8rem;font-size:18rem}
+#ielts0 span{color:black}
+#ielts0 h1{line-height:1.1}
+#ielts0 p{font:400 20rem/26rem Inter,Arial,sans-serif}
+#ielts0 .actions{top:330rem;left:133rem;gap:12rem}
+#ielts0 .actions a+a{min-width:238rem}
+/* Orange ring for keyboard (Tab) users only; nothing on mouse clicks or
+   on sections and headings the page focuses by itself. */
+:focus-visible{outline:2px solid #ff6a1a;outline-offset:3px}
+:focus:not(:focus-visible),[tabindex="-1"]:focus{outline:none}
+@media(max-width:800px){
+ .hero,#about0,#tests0,#ielts0{display:flex;flex-direction:column-reverse;height:auto;padding:0;background:#fceee2}
+ .hero-art{position:relative;inset:auto;flex:none;width:190%;height:auto;align-self:flex-end;clip-path:inset(0 0 0 47.36%)}
+ #home1{position:relative;background:#070300}
+ #home1::after{content:"";position:absolute;inset:-2px 0 auto;height:4px;background:inherit;pointer-events:none}
+ .hero>div{padding:24px 5%}
+ .hero h1,#home0 h1,#tests0 h1,#ielts0 h1{font-size:clamp(23px,7.3vw,40px);line-height:1.15;letter-spacing:-.7px}
+ .hero p,#home0 p,#tests0 p,#ielts0 p{white-space:normal;font-size:16px;line-height:1.5;margin-top:15px}
+ .hero .badge,#ielts0 .badge{margin:0 0 14px;font-size:14px}
+ #ielts0 .actions a:first-child{min-width:38%}
+ .actions,#ielts0 .actions{position:static;gap:8px}
+ .actions a,.actions a+a,#ielts0 .actions a+a{margin-top:20px;min-width:0;padding:0;white-space:normal;flex:1 1 auto;font-size:clamp(12px,3.4vw,16px);height:44px}
+}

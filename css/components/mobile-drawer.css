@@ -1,0 +1,47 @@
+/* The phone menu. */
+header nav svg{display:none}
+html:has(#mobile-drawer[open]){overflow:hidden}
+#mobile-drawer{
+ position:fixed;inset:0 0 0 auto;margin:0;padding:0;width:min(88vw,372px);
+ height:100dvh;max-height:none;max-width:none;border-radius:24px 0 0 24px;
+ background:#fffaf5;color:#291e19;overscroll-behavior:contain;
+ box-shadow:-16px 0 60px #1e0e0533
+}
+#mobile-drawer[open]{display:flex;flex-direction:column}
+#mobile-drawer::backdrop{background:#170f0abd;backdrop-filter:blur(5px)}
+.drawer-brand{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:calc(22px + env(safe-area-inset-top)) 20px 22px;
+ background:radial-gradient(circle at 94% 130%,#ff772429 27%,transparent 27.5% 36%,#ff772451 36.5% 37%,transparent 37.5%),#000
+}
+.drawer-brand button{
+ -webkit-tap-highlight-color:transparent;
+ width:42px;height:42px;border-radius:50%;background:#ffffff17;border:1px solid #ffffff40;
+ font:400 28px/1 Inter,Arial;color:white
+}
+.drawer-brand button:focus{outline:2px solid white;outline-offset:3px}
+#mobile-drawer.pointer-open .drawer-brand button:focus{outline:none}
+.drawer-content{
+ flex:1;display:flex;flex-direction:column;gap:26px;padding:20px 14px calc(20px + env(safe-area-inset-bottom))
+}
+#mobile-drawer nav{
+ display:grid;position:static;flex:none;background:none;padding:0;margin:0;
+ grid-template-columns:1fr;gap:5px;font:580 15px/1.35 Inter,Arial,sans-serif
+}
+#mobile-drawer nav a{
+ display:flex;align-items:center;gap:13px;min-height:50px;padding:12px;
+ border-radius:14px;letter-spacing:-.015em;color:#291e19
+}
+#mobile-drawer nav svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;color:#b4440c;flex:none}
+#mobile-drawer nav a::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin-left:auto;opacity:.55}
+#mobile-drawer nav a:is([aria-current],:hover,:focus-visible){color:#a53600;background:#ffe7d4}
+#mobile-drawer .drawer-test{
+ display:flex;align-items:center;justify-content:center;gap:16px;margin:auto 4px 0;
+ border-radius:30px;color:white;background:linear-gradient(110deg,#d84800,#ba3600);
+ box-shadow:0 6px 16px #c94d0029;font:650 15px/1.4 Inter,Arial;padding:14px
+}
+.drawer-test span{font-size:19px}
+@media(prefers-reduced-motion:no-preference){
+ #mobile-drawer[open]{animation:drawer-in .32s cubic-bezier(.2,.8,.2,1)}
+ @keyframes drawer-in{from{translate:100% 0}to{translate:0 0}}
+}

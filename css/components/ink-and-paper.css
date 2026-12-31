@@ -1,0 +1,21 @@
+/* Orange ink and dot paper across the exam pages */
+::selection{background:#ffcf9d;color:#321708}
+#main .hero::before{
+ content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+ background:radial-gradient(#cd5c182d 1px,transparent 1.3px) 0 0/15px 15px;
+ mask-image:radial-gradient(ellipse 46% 95% at 0 0,#000,transparent 90%)
+}
+#main .hero h1 span{
+ color:#de4709;background:linear-gradient(105deg,#e33d00,#fa6912 60%,#cb3500);
+ background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent
+}
+#main .hero p{color:#47372e;text-wrap:pretty}
+#home0 h1 span:after{width:48%;border-color:#ff9046;bottom:-.15em}
+#main .listen-demo{
+ color:white;background:linear-gradient(115deg,#35241cee,#15110ffa);
+ border-color:#ffffff65;box-shadow:0 10px 30px #34100040,inset 0 1px #ffffff26;
+ backdrop-filter:none
+}
+.listen-demo .sound-bars i{background:#ff8c45}
+.listen-demo .sound-bars i:nth-child(n+16){background:#ffdfc461}
+.listen-demo svg{border-radius:50%;box-shadow:0 0 0 4px #ff793127}

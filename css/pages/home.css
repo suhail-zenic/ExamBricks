@@ -1,0 +1,51 @@
+/* Carry the curved flight motif through the product sections. */
+#home0{background:linear-gradient(112deg,#fffaf4,#ffefe1 70%,#ffead7)}
+#main #home0 h1{font-weight:760;letter-spacing:-.043em}
+#home0 .actions a:first-child{box-shadow:0 7px 18px #da48042b}
+#home3,#home10 .banner{
+ background:radial-gradient(circle at 95% -60px,transparent 175px,#ffffff15 176px 177px,transparent 178px 204px,#ffffff12 205px 206px,transparent 207px),
+ linear-gradient(120deg,#1a1412 38%,#512818);
+ color:#fff;border:0
+}
+#home3{min-height:0;padding-block:clamp(26px,3vw,42px);border-radius:24px}
+#home3 h2{color:#fff;margin-bottom:6px}
+#home3 article{
+ position:relative;text-align:left;color:#382b25;padding:clamp(14px,1.55vw,24px);
+ font:450 clamp(13px,1.04vw,15px)/1.5 Inter,Arial,sans-serif
+}
+#home3 article img{display:block;width:48px;padding:9px;background:#fff0e4;border-radius:14px;margin:0 0 14px}
+#home3 article h3{color:#211814}
+#home3 article ul{padding:12px 0 0;border-top:1px solid #f1dfd1}
+#home3 li{display:flex;align-items:baseline}
+#home3 li:before{color:#cc4300;font-weight:700}
+@media(max-width:800px){
+ #home3{padding:22px 4% 16px;font-size:14px;text-wrap:balance}
+ #home3 .grid{gap:10px;margin-top:16px}
+ #home3 article{
+  padding:14px 16px;border-radius:16px;color:#75503b;text-wrap:wrap;
+  background:linear-gradient(120deg,#fff7ee,#fff 60%);line-height:1.4
+ }
+ #home3 article img{
+  float:left;width:40px;padding:7px;margin:0 12px 0 0;
+  background:#ffe7d2;border-radius:12px
+ }
+ #main #home3 article h3{margin:0 0 2px;font-size:17px;line-height:1.25}
+ #home3 article ul{clear:both;margin:10px 0 0;padding-top:8px;color:#392f29}
+ #home3 li{line-height:1.4;margin:0}
+ #home3 li+li{margin-top:4px}
+ #home3 li::before{
+  content:"✓";align-self:flex-start;flex:none;width:15px;margin:2px 8px 0 0;
+  background:#ffebda;border-radius:50%;font:750 11px/15px Inter,Arial;text-align:center
+ }
+}
+#home4 h2{color:#211814;text-transform:capitalize;margin-bottom:6px}
+#home4 .grid{background:none;padding:0;border:0;box-shadow:none}
+#home4 .grid a{
+ background:linear-gradient(145deg,#fffaf5,#fff0e3);color:#553625;
+ font:500 clamp(12px,.95vw,14px)/1.45 Inter,Arial,sans-serif;padding:20px 8px
+}
+#home4 .grid h3{color:#bb3a00}
+#home4 .grid a:is(:hover,:focus-visible){box-shadow:inset 0 0 0 2px #ff762e,0 8px 20px #ad420019}
+#home10 .banner{padding-block:24rem;background-color:#271610}
+#home10 .partner-actions .cta:first-child{background:#eb5006;border-color:#ff8534}
+#home10 .partner-actions .cta:first-child:hover{background:#bc3900}

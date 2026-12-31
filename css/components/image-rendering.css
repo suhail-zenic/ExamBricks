@@ -1,0 +1,7 @@
+/* Compensate for softness in the source photography after viewport scaling. */
+@media(min-width:801px){
+ #home8 [data-art="free-test"] img{filter:contrast(1.06)}
+}
+/* Keep interface screenshots at a steady scale while scrolling. */
+#home5 [data-art="dashboard"] img{filter:none}
+:is(#home2,#home5) .pair>.illustration.arrived{animation:none;opacity:1;transform:none;scale:1;translate:none}

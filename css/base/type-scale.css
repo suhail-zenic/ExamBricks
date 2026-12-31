@@ -1,0 +1,51 @@
+/* Shared responsive type scale for page titles, section headings and copy. */
+#main{
+ --title-size:clamp(30px,3.65vw,48px);
+ --heading-size:clamp(24px,2.45vw,32px);
+ --copy-size:clamp(15px,1.24vw,17px);
+}
+#main .hero h1{
+ font:700 var(--title-size)/1.13 Inter,Arial,sans-serif;
+ letter-spacing:-.035em
+}
+#main .hero p{
+ font:450 var(--copy-size)/1.55 Inter,Arial,sans-serif;
+ margin-top:1em;max-width:min(48%,54ch);white-space:normal
+}
+#main .screen section h2:not(.preview h2),#main .practice h1{
+ font-size:var(--heading-size);line-height:1.22;letter-spacing:-.025em;text-wrap:balance
+}
+#main .screen section :is(.banner,.module,article) h2,
+#main .screen section h3{
+ font-size:clamp(18px,1.6vw,22px);line-height:1.3;letter-spacing:-.015em
+}
+#main .screen .pair p,#main .screen .pair li,#main .screen .banner p{
+ font-size:var(--copy-size);line-height:1.6
+}
+#main .screen .pair p{margin-top:.85em}
+#main .hero .actions a,#main .screen .cta{font-size:clamp(14px,1.14vw,16px)}
+@media(max-width:800px){
+ #main{--title-size:clamp(24px,7.15vw,36px);--heading-size:clamp(22px,5.9vw,28px)}
+ #main .hero p{max-width:54ch}
+ #main .hero .actions a{font-size:clamp(12px,3.5vw,15px)}
+}
+
+#home10 .partner-actions{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,174px),1fr));
+ gap:16px;width:min(100%,410px);justify-self:center;align-self:center
+}
+#main #home10 .cta{
+ display:flex;justify-content:center;align-items:center;gap:10px;
+ min-height:48px;margin:0;padding:10px 12px;border-radius:28px;
+ font:650 14px/1.3 Inter,Arial,sans-serif;box-shadow:0 5px 12px #76260024
+}
+#home10 .partner-actions .cta:first-child{background:#302019;color:white;border-color:#302019}
+#home10 .partner-actions .cta:last-child{background:white;color:#982f06}
+#home10 .partner-actions .cta:focus-visible{outline:3px solid #241611;outline-offset:4px}
+@media(hover:hover){
+ #home10 .partner-actions .cta:first-child:hover{background:#160f0b}
+ #home10 .partner-actions .cta:last-child:hover{background:#fff2e6}
+}
+@media(min-width:801px){
+ #home10 .banner{column-gap:18rem;padding-block:16rem}
+}

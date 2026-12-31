@@ -1,0 +1,66 @@
+/* How It Works, Contact Us and FAQs pages (paired with js/pages/how-it-works.js, contact-us.js and faqs.js).
+   They build on the hero, section and banner styles in pages/solutions.css. */
+
+.pg-sec{padding-block:48rem 24rem}
+.pg-sec .sol-intro{margin-bottom:34rem}
+.hiw-ico{
+ flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;
+ background:linear-gradient(135deg,#ff8a2b,#f04d00);box-shadow:0 10px 18px -10px #f04d00c0,inset 0 1px #ffffff55
+}
+.hiw-ico svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pg-actions{display:flex;flex-wrap:wrap;gap:14rem;margin-top:26rem}
+#main .screen .pg-actions .cta{margin:0}
+#main .screen .pg-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff80}
+@media(hover:hover){#main .screen .pg-ghost:hover{background:#ffffff14}}
+.pg-sec ul{margin:0;padding:0;list-style:none;line-height:1.5}
+.pg-sec ul li::before{content:none}
+
+/* ---------- How It Works: timeline ---------- */
+.hiw-line{position:relative;--gap:96rem}
+.hiw-track{position:absolute;left:50%;top:30rem;bottom:30rem;width:4px;margin-left:-2px;border-radius:4px;
+ background:repeating-linear-gradient(#f6b384 0 8px,transparent 8px 16px)}
+.hiw-track i{position:absolute;inset:0;border-radius:4px;background:linear-gradient(#ffb14b,#f04d00);transform-origin:top;transform:scaleY(var(--p));will-change:transform}
+.hiw-track span{
+ position:absolute;left:50%;top:0;transform:translateY(var(--py,0px));will-change:transform;width:40px;height:40px;margin:-20px 0 0 -20px;display:grid;place-items:center;
+ border-radius:50%;background:#fff;box-shadow:0 0 0 5px #ffe3cb,0 10px 20px -8px #a3480f88
+}
+.hiw-track svg{width:24px;height:20px;rotate:115deg}
+.hiw-line ol{display:grid;gap:26rem;margin:0;padding:0;list-style:none}
+.hiw-step{position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--gap) minmax(0,1fr);align-items:center}
+/* Steps on opposite sides overlap vertically, so the zigzag reads as one path. */
+@media(min-width:801px){.hiw-step+.hiw-step{margin-top:-118rem}}
+.hiw-step::before{content:none}
+.hiw-dot{
+ grid-column:2;grid-row:1;justify-self:center;z-index:1;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;
+ background:#fff;color:#c2410c;font:750 16px/1 Inter,Arial,sans-serif;box-shadow:inset 0 0 0 2px #ffcfa8,0 8px 18px -10px #a3480f88;
+ transition:background-color .35s,color .35s,box-shadow .35s,scale .35s
+}
+.hiw-step.reached .hiw-dot{background:linear-gradient(135deg,#ff8a2b,#f04d00);color:#fff;box-shadow:0 0 0 6px #ffe3cb,0 12px 22px -10px #f04d00b3}
+.hiw-step article{
+ grid-row:1;position:relative;padding:26rem 30rem;border-radius:24rem;
+ background:linear-gradient(150deg,#fffaf5,#ffeedf);box-shadow:inset 0 0 0 1px #f6d6bb,0 18px 36px -26px #813f2066;
+ font:450 clamp(14px,1.15vw,16px)/1.6 Inter,Arial,sans-serif;color:#5b4a40;transition:box-shadow .35s,translate .35s
+}
+.hiw-step:nth-child(odd) article{grid-column:1}
+.hiw-step:nth-child(even) article{grid-column:3}
+.hiw-step.reached article{box-shadow:inset 0 0 0 1.5px #ff9a5a,0 22px 40px -26px #c2410c88}
+.hiw-step article .hiw-ico{position:absolute;right:24rem;top:24rem}
+.hiw-k{font:600 12px/1.4 Poppins,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#c2410c}
+#main .screen .hiw-step h3{margin:4rem 60px 10rem 0;font:600 clamp(18px,1.6vw,23px)/1.25 Poppins,Arial,sans-serif;color:#1d140f}
+.hiw-step ul,.hiw-role ul{display:grid;gap:6rem;margin-top:14rem}
+.hiw-step ul li,.hiw-role li{display:flex;gap:10px;align-items:flex-start;color:#2a1d16;font-weight:500}
+.pg-sec .hiw-step ul li::before,.pg-sec .hiw-role ul li::before{
+ content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;
+ background:#ffe3cb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' stroke='%23d94300' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center/14px no-repeat
+}
+
+/* ---------- How It Works: roles ---------- */
+.hiw-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24rem}
+.hiw-role{
+ padding:28rem;border-radius:24rem;background:#fff;box-shadow:inset 0 0 0 1px #f3e1d2,0 24px 44px -30px #8a3a0a59;
+ font:450 clamp(14px,1.1vw,15.5px)/1.55 Inter,Arial,sans-serif
+}
+.hiw-role:nth-child(2){background:linear-gradient(160deg,#1d140f,#3d1a0b);box-shadow:none}
+#main .screen .hiw-role h3{margin:16rem 0 6rem;font:600 clamp(18px,1.6vw,22px)/1.25 Poppins,Arial,sans-serif;color:#1d140f}
+#main .screen .hiw-role:nth-child(2) :is(h3,li){color:#fff3e8}
+.pg-sec .hiw-role:nth-child(2) ul li::before{background-color:#fff}

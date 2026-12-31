@@ -1,0 +1,92 @@
+/* Timed section entrances. Keep artwork visible while its accents wait. */
+.shutters,.step-flight{display:none}
+@media(prefers-reduced-motion:no-preference){
+ #home2 h2{--reveal:ink-line;transform-origin:left}
+ #home2 h3{--reveal:side-note;--side:24px}
+ #home3 article{--reveal:fan-card;--tilt:0deg;--side:0px;transform-origin:50% 95%}
+ #home3 article:first-child{--tilt:5deg;--side:12%}
+ #home3 article:last-child{--tilt:-5deg;--side:-12%}
+ #home4 .grid a{--reveal:tile-turn;transform-origin:center bottom}
+ #home5 li{--reveal:side-note;--side:-28px}
+ #home6 .skills a{--reveal:join-skills;--side:18px}
+ #home6 .skills a:nth-child(even){--side:-18px}
+ #home7 .grid>div{--reveal:side-note;--side:20px}
+ #home7 .grid>div:nth-child(even){--side:-20px}
+ #home8 [data-art="free-test"] img{--reveal:report-in;transform-origin:80% 85%}
+ #home9 .grid>div{--reveal:step-in}
+ #home10 .banner.arrived{animation:finale .6s var(--settle) backwards}
+ #home10 .banner.arrived .partner-actions{animation:copy-rise .52s .14s var(--settle) backwards}
+
+ @keyframes ink-line{from{opacity:.4;clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes side-note{from{opacity:.2;translate:var(--side) 8px}}
+ @keyframes fan-card{
+  from{opacity:.25;translate:var(--side) 38px;rotate:var(--tilt);scale:.93}
+  to{opacity:1;translate:0 0;rotate:0deg;scale:1}
+ }
+ @keyframes tile-turn{
+  from{opacity:.3;transform:perspective(750px) rotateX(-38deg) translateY(18px)}
+  to{transform:perspective(750px) rotateX(0) translateY(0)}
+ }
+ @keyframes join-skills{
+  from{opacity:.24;translate:var(--side) 12px;scale:.84}
+  80%{scale:1.025}
+ }
+ @keyframes report-in{
+  from{opacity:.4;translate:4% 9%;rotate:5deg}
+  to{opacity:1;translate:0 0;rotate:0deg}
+ }
+ @keyframes step-in{from{opacity:.25;scale:.8;translate:0 14px}75%{scale:1.04}}
+ @keyframes finale{from{opacity:.4;transform:translateY(18px) scale(.96)}}
+
+ /* The shutters and scanner move over stationary artwork. */
+ .shutters{
+  display:flex;position:absolute;left:6.6%;top:17.3%;width:87.08%;height:72.25%;
+  overflow:hidden;border-radius:2.1cqw;z-index:2;pointer-events:none
+ }
+ .shutters::before,.shutters::after{
+  content:"";flex:1;background:linear-gradient(90deg,#160e0a 80%,#54250c 99%,#ff8126 99%);
+  transform:translateX(-101%)
+ }
+ .shutters::after{background:linear-gradient(-90deg,#160e0a 80%,#54250c 99%,#ff8126 99%);transform:translateX(101%)}
+ @keyframes open-left{from{transform:translateX(0)}to{transform:translateX(-101%)}}
+ @keyframes open-right{from{transform:translateX(0)}to{transform:translateX(101%)}}
+ [data-art="dashboard"]::after{
+  content:"";position:absolute;inset:0;pointer-events:none;transform:translateX(100%);
+  background:linear-gradient(105deg,transparent 33%,#ffffff66 48%,#ffbb6b38 49%,transparent 62%)
+ }
+ @keyframes scan-panel{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+ #main :is(.shutters,.step-flight,[data-art="dashboard"]){animation:none}
+
+ .step-flight{
+  display:block;position:relative;overflow:hidden;width:88%;height:34px;
+  margin:12px auto -10px;pointer-events:none
+ }
+ .step-flight i{position:absolute;inset:0}
+ .step-flight i::before{
+  content:"";position:absolute;left:0;right:35px;top:50%;height:2px;
+  background:repeating-linear-gradient(90deg,#f68339 0 7px,transparent 7px 14px)
+ }
+ .step-flight svg{position:absolute;right:2px;width:32px;top:4px;transform:rotate(17deg)}
+ @keyframes step-flight{from{transform:translateX(-96%)}to{transform:translateX(0)}}
+ @keyframes icon-roll{from{opacity:.4;rotate:-24deg;scale:.6}to{opacity:1;rotate:0deg;scale:1}}
+
+ .awaiting-entry:not(:focus-within,.shutters,[data-art="dashboard"]){opacity:0}
+ .shutters.awaiting-entry::before,.shutters.awaiting-entry::after{transform:none}
+ .shutters.arrived::before{animation:open-left .62s var(--settle) backwards}
+ .shutters.arrived::after{animation:open-right .62s var(--settle) backwards}
+ [data-art="dashboard"].arrived::after{animation:scan-panel .85s ease-out backwards}
+ .step-flight.arrived i{animation:step-flight 1.1s var(--settle) backwards}
+ #home7 .arrived img{animation:icon-roll .5s var(--beat) ease-out backwards}
+ #main :is(#home2 h2,#home2 h3,#home3 article,#home4 .grid a,#home5 li,
+  #home6 .skills a,#home7 .grid>div,#home8 [data-art="free-test"] img,#home9 .grid>div).arrived{
+  animation:var(--reveal) .48s var(--beat) var(--settle) backwards
+ }
+
+ @media(max-width:800px){
+  .shutters{position:relative;inset:auto;grid-area:2/1;width:100%;height:100%;border-radius:16px}
+  #home3 article:nth-child(n){--side:0px;--tilt:1.5deg}
+  #home3 article:nth-child(even){--tilt:-1.5deg}
+  /* On phones nothing slides in from the side, so nothing starts off screen. */
+  #home7 .grid>div:nth-child(n),#home2 h3,#home5 li,#home6 .skills a:nth-child(n){--side:0px}
+ }
+}

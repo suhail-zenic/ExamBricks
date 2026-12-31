@@ -1,0 +1,20 @@
+/* Original artwork, with responsive copy and buttons */
+.illustration{position:relative;overflow:hidden;min-width:0}
+.illustration img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.preview{display:block;position:relative;max-width:1440rem;margin:auto;aspect-ratio:1440/803;container-type:inline-size;background:#070300;color:white}
+.preview h2{position:absolute;top:7.5%;width:100%;color:white;text-align:center;font:700 2.78cqw/1.2 Inter,Arial,sans-serif}
+.preview img{position:absolute;left:6.6%;top:17.3%;width:87.08%;height:72.25%;object-fit:cover;border-radius:2.1cqw}
+.preview::after{content:"";position:absolute;top:53.5%;left:50%;transform:translate(-50%,-50%);width:6.94%;aspect-ratio:1;border-radius:50%;background:#0008}
+.preview::before{content:"";position:absolute;top:53.5%;left:50.25%;transform:translate(-50%,-50%);border:1.46cqw solid transparent;border-left:2.05cqw solid white;border-right:0;z-index:1}
+[data-art="product"] img{object-fit:contain;border-radius:0 0 8% 10%}
+[data-art="dashboard"] img,[data-art="office"] img{object-fit:cover;object-position:top}
+#home6 [data-art="practice"] img{
+ width:88.65%;height:98.62%;inset:auto auto -1px 10.07%;clip-path:inset(2px 2px 0);
+}
+#home6 [data-art="practice"].arrived{animation:none}
+[data-art="bricks"] img{width:93.08%;height:86.9%;inset:5.3% auto auto 4.27%}
+[data-art="map"] img{width:97.14%;height:99.5%;inset:auto auto 0 .34%}
+[data-art="partners"] img{width:98.36%;height:102.64%;inset:-2.65% 0 auto auto}
+[data-art="strengths"] img{height:106.6%;width:208%;inset:-2.93% -.88% auto auto}
+[data-art="free-test"]{background:url(../../assets/report-accent.svg) center/100% 100%}
+[data-art="free-test"] img{width:93%;height:69.76%;inset:10.7% auto auto -2.5%}

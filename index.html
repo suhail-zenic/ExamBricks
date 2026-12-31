@@ -20,22 +20,108 @@
  document.head.append(link)
 })()
 </script>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="sections.css">
-<link rel="stylesheet" href="motion.css">
-<link rel="stylesheet" href="solutions.css">
-<link rel="stylesheet" href="pages.css">
-<link rel="stylesheet" href="freetests.css">
-<link rel="stylesheet" href="product.css">
-<link rel="stylesheet" href="partner.css">
-<script defer src="sections.js"></script>
-<script defer src="solutions.js"></script>
-<script defer src="pages.js"></script>
-<script defer src="freetests.js"></script>
-<script defer src="product.js"></script>
-<script defer src="partner.js"></script>
-<script defer src="app.js"></script>
-<script defer src="motion.js"></script>
+<!-- Later stylesheets override earlier ones, so keep this order. -->
+<link rel="stylesheet" href="css/base/fonts.css">
+<link rel="stylesheet" href="css/base/layout.css">
+<link rel="stylesheet" href="css/components/hero.css">
+<link rel="stylesheet" href="css/base/page-grid.css">
+<link rel="stylesheet" href="css/components/illustration.css">
+<link rel="stylesheet" href="css/components/section-layouts.css">
+<link rel="stylesheet" href="css/components/dialog.css">
+<link rel="stylesheet" href="css/components/cards.css">
+<link rel="stylesheet" href="css/components/buttons.css">
+<link rel="stylesheet" href="css/components/audio-player.css">
+<link rel="stylesheet" href="css/components/image-rendering.css">
+<link rel="stylesheet" href="css/components/site-search.css">
+<link rel="stylesheet" href="css/pages/listening-practice.css">
+<link rel="stylesheet" href="css/components/brand-details.css">
+<link rel="stylesheet" href="css/motion/reading-order.css">
+<link rel="stylesheet" href="css/base/screens.css">
+<link rel="stylesheet" href="css/base/type-scale.css">
+<link rel="stylesheet" href="css/pages/home.css">
+<link rel="stylesheet" href="css/pages/ielts.css">
+<link rel="stylesheet" href="css/components/mobile-drawer.css">
+<link rel="stylesheet" href="css/components/ink-and-paper.css">
+<link rel="stylesheet" href="css/components/free-test-card.css">
+<link rel="stylesheet" href="css/motion/transitions.css">
+<link rel="stylesheet" href="css/components/brand-mark.css">
+<link rel="stylesheet" href="css/motion/entrances.css">
+<link rel="stylesheet" href="css/motion/follow-through.css">
+<link rel="stylesheet" href="css/components/popup.css">
+<link rel="stylesheet" href="css/pages/features.css">
+<link rel="stylesheet" href="css/motion/interactive.css">
+<link rel="stylesheet" href="css/pages/solutions.css">
+<link rel="stylesheet" href="css/pages/how-it-works.css">
+<link rel="stylesheet" href="css/components/forms.css">
+<link rel="stylesheet" href="css/pages/faqs.css">
+<link rel="stylesheet" href="css/pages/how-it-works-contact-faqs-responsive.css">
+<link rel="stylesheet" href="css/free-tests/hub.css">
+<link rel="stylesheet" href="css/free-tests/test-page.css">
+<link rel="stylesheet" href="css/free-tests/speaking.css">
+<link rel="stylesheet" href="css/free-tests/results.css">
+<link rel="stylesheet" href="css/free-tests/motion-and-responsive.css">
+<link rel="stylesheet" href="css/pages/our-product.css">
+<link rel="stylesheet" href="css/pages/partner-and-demo.css">
+<!-- Plain scripts that share one scope and run in this order. -->
+<!-- Settings and shared helpers -->
+<script defer src="js/config.js"></script>
+<script defer src="js/core/utils.js"></script>
+<script defer src="js/core/registry.js"></script>
+<!-- Components -->
+<script defer src="js/components/icons.js"></script>
+<script defer src="js/components/links.js"></script>
+<script defer src="js/components/page-parts.js"></script>
+<script defer src="js/components/drawing-kit.js"></script>
+<script defer src="js/components/flight.js"></script>
+<script defer src="js/components/popup.js"></script>
+<script defer src="js/components/route-popups.js"></script>
+<script defer src="js/components/navigation.js"></script>
+<script defer src="js/components/footer-curve.js"></script>
+<script defer src="js/components/forms.js"></script>
+<!-- Page copy -->
+<script defer src="js/content/home.js"></script>
+<script defer src="js/content/about.js"></script>
+<script defer src="js/content/tests.js"></script>
+<script defer src="js/content/ielts.js"></script>
+<script defer src="js/content/features.js"></script>
+<script defer src="js/content/solutions.js"></script>
+<!-- Free tests -->
+<script defer src="js/free-tests/exams.js"></script>
+<script defer src="js/free-tests/questions/ielts.js"></script>
+<script defer src="js/free-tests/questions/pte.js"></script>
+<script defer src="js/free-tests/questions/dte.js"></script>
+<script defer src="js/free-tests/pictures.js"></script>
+<script defer src="js/free-tests/helpers.js"></script>
+<script defer src="js/free-tests/audio.js"></script>
+<script defer src="js/free-tests/test-page.js"></script>
+<script defer src="js/free-tests/marking.js"></script>
+<script defer src="js/free-tests/feedback.js"></script>
+<script defer src="js/free-tests/results.js"></script>
+<script defer src="js/free-tests/speaking.js"></script>
+<!-- Pages -->
+<script defer src="js/pages/home.js"></script>
+<script defer src="js/pages/about.js"></script>
+<script defer src="js/pages/tests.js"></script>
+<script defer src="js/pages/ielts.js"></script>
+<script defer src="js/pages/features.js"></script>
+<script defer src="js/pages/listening-practice.js"></script>
+<script defer src="js/pages/solutions-art.js"></script>
+<script defer src="js/pages/solutions.js"></script>
+<script defer src="js/pages/how-it-works.js"></script>
+<script defer src="js/pages/contact-us.js"></script>
+<script defer src="js/pages/faqs.js"></script>
+<script defer src="js/free-tests/hub.js"></script>
+<script defer src="js/pages/our-product.js"></script>
+<script defer src="js/pages/partner-with-us.js"></script>
+<script defer src="js/pages/request-a-demo.js"></script>
+<!-- Search, page rendering and motion; main.js starts the site -->
+<script defer src="js/components/site-search.js"></script>
+<script defer src="js/core/render.js"></script>
+<script defer src="js/effects/entrances.js"></script>
+<script defer src="js/core/router.js"></script>
+<script defer src="js/core/page-width.js"></script>
+<script defer src="js/main.js"></script>
+<script defer src="js/effects/motion.js"></script>
 </head>
 <body>
 

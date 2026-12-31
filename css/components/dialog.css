@@ -1,0 +1,18 @@
+/* Skip link, accordions and the dialog shell. */
+.skip{position:fixed;left:10px;top:-100px;z-index:3;background:white;color:black;padding:12px}
+.skip:focus{top:10px}
+main:focus{outline:none}
+nav a[aria-current]{color:#ff914c}
+summary{display:flex;gap:12px;align-items:center;justify-content:space-between}
+summary:after{content:"+";color:#ce4200;font-size:1.35em;line-height:1}
+details[open] summary:after{content:"−"}
+details:not([open]){min-height:0}
+details:not([open]) summary{margin:0}
+details{padding:14rem 16rem;line-height:1.5}
+dialog{padding:32px 24px;box-shadow:0 14px 60px #0003}
+dialog::backdrop{background:#17100bc2;backdrop-filter:blur(4px)}
+dialog article{max-height:min(46vh,350px);overflow-y:auto}
+dialog input{border:1px solid #d5c9bc;border-radius:10px}
+dialog a{border-radius:8px;padding:9px 12px}
+dialog a:hover,dialog a:focus-visible{background:var(--cream);color:#a43700}
+#close{width:38px;height:38px;border-radius:50%;right:5px}

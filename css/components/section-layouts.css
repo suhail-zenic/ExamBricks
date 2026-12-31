@@ -1,0 +1,155 @@
+/* Pairs, banners, statistics and the other section layouts of the classic pages. */
+.pair,.banner,.impact,.instructions,.status{max-width:1248rem;margin-inline:auto;display:grid;align-items:center}
+.pair{grid-template-columns:1fr 1fr;gap:35rem;padding-block:24rem;font-size:22rem}
+.pair>div,.banner>div{min-width:0}
+.pair h2,.banner h2,.instructions h2{font-size:32rem;line-height:1.3}
+.pair p,.banner p{margin-top:20rem}
+.pair h2 span,#home2 h2{color:var(--orange)}
+.cta,.skills a{display:inline-flex;align-items:center;justify-content:center;gap:10rem;border-radius:99rem;font:500 18rem/1.3 Poppins,Arial,sans-serif;min-height:50rem;padding:10rem 32rem}
+.cta,.skills a:first-child{background:linear-gradient(110deg,#ff7217,#fc4900);color:white}
+.cta{margin-top:21rem}
+.cta span{font-size:1.25em}
+#home2 .pair{grid-template-columns:55% auto;gap:16rem;padding-block:60rem 25rem}
+#home2 h2{font-size:38rem}
+#home2 h3{font-size:26rem;font-weight:500;max-width:460rem}
+#home5{background:radial-gradient(circle 224rem at 39% 100%,#ffd3a9 99%,transparent 100%),#fcf0e4}
+#home5 .pair{grid-template-columns:39% 58%;justify-content:space-between;padding-block:42rem 71rem;font-size:21rem}
+#home5 .pair>.illustration{border-radius:42rem}
+#home5 ul{margin:74rem 0 0;padding:0}
+#home5 li{display:flex;align-items:center;gap:10rem;font-size:19rem;font-weight:500;margin-top:10rem}
+#home5 li:before{display:none}
+#home5 li .illustration{width:49rem;border-radius:50%}
+#home6{background:radial-gradient(circle 222rem at 100% 50%,#fff6ee 99%,transparent 100%),#d9d9d9}
+#home6 .pair{max-width:1440rem;grid-template-columns:49% 32%;padding:0;gap:50rem;font-size:25rem}
+#home6 h2{font-size:38rem;line-height:1.12}
+#home6 p{margin-block:36rem}
+.skills{display:grid;grid-template-columns:repeat(2,184rem);gap:26rem}
+.skills a{background:white;border:1px solid var(--orange);font-size:21rem;padding:10rem 12rem;gap:5rem}
+.skills .illustration{width:29rem;border-radius:50%}
+#home8 .pair{background:linear-gradient(#fde4d3,#f9bf8d,#fbdbc2);border-radius:25rem;overflow:hidden;padding:0 0 0 54rem;gap:0;grid-template-columns:53% 47%;min-height:444rem;font-size:18rem}
+#home8 h2{font-size:59rem}
+#home8 p{max-width:460rem}
+#home8 .illustration,#about7 .illustration{mask-image:linear-gradient(90deg,transparent,#000 14%)}
+#home8 .cta{margin:36rem 0 0 60rem}
+.banner{grid-template-columns:1.35fr 1fr 18%;background:linear-gradient(110deg,#ff8916,#ed6823 60%,#ffd18e);color:white;border-radius:20rem;overflow:hidden;margin-block:24rem;padding-left:32rem}
+.banner h2{font-size:24rem;white-space:pre-line}
+.banner p{margin:9rem 0;font-size:16rem}
+#home10 .cta,#about7 .cta{font-size:14rem;min-height:42rem;padding:9rem 16rem;margin-right:10rem}
+#home10 .cta{background:transparent;border:1px solid white;margin-top:0}
+#home10 .cta+.cta,#about7 .cta+.cta{background:white;color:#262626}
+#home10 .illustration{mask-image:linear-gradient(to right,transparent,#000 15%)}
+#about1 .pair{grid-template-columns:55% auto;gap:12rem;font-size:18rem}
+#about1 h2{font-size:30rem;margin-top:12rem}
+#about1 p{margin-top:12rem}
+.tag{background:#ffe6c9;color:#c23d00;font-size:16rem;padding:4rem 15rem;border:1rem solid #ffb264;border-radius:20rem}
+#about2 .pair{padding-block:20rem}
+#about2 article{display:flex;align-items:center;gap:24rem;height:100%;padding:29rem;background:linear-gradient(#fdf3e9,#fcebdc);border:1rem solid #ffcf9e;border-radius:32rem;box-shadow:0 4rem 8rem #c9782926;font:18rem/1.3 Inter,Arial,sans-serif}
+#about2 .illustration{width:96rem;flex:none;border-radius:50%}
+#about2 h2{font-size:24rem}
+#about2 p{margin-top:10rem}
+.impact{grid-template-columns:1.5fr repeat(3,1fr);text-align:center;background:black;color:white;border-radius:16rem;padding:20rem 40rem;font-size:21rem;font-weight:500}
+.impact>div:first-child{text-align:left}
+.impact h2{font-size:40rem}
+.impact p{font-size:17rem}
+.impact strong{
+ display:block;color:#ff9955;font:750 clamp(23px,2.6vw,36px)/1.2 Inter,Arial,sans-serif;
+ font-variant-numeric:tabular-nums;letter-spacing:-.035em
+}
+.impact strong::after{
+ content:"";display:block;margin:7px auto 9px;width:2em;height:3px;border-radius:4px;
+ background:linear-gradient(90deg,#ff5712,#ffbf70);transform:scaleX(var(--fill,1))
+}
+.impact-total{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.impact .illustration{width:60rem;margin:0 auto 6rem}
+#about4 .pair{grid-template-columns:54% auto;gap:18rem;padding-block:5rem;font-family:Inter,Arial,sans-serif}
+#about4 h2{font-size:43rem;letter-spacing:-1.8rem}
+#about6 .pair{padding-block:20rem 0;font-family:Inter,Arial,sans-serif}
+#about6 h2{font-size:30rem}
+#about7 .pair{background:#fce8da;padding:0 0 0 27rem;overflow:hidden;border-radius:14rem;gap:0;font:500 21rem/1.35 Inter,Arial,sans-serif}
+#about7 h2{font-size:29rem}
+#about7 .cta+.cta{border:1rem solid var(--orange);color:#bd3800}
+#tests2 .pair,.instructions{max-width:1210rem;font-family:Inter,Arial,sans-serif}
+#tests2 .pair{grid-template-columns:58% auto}
+#tests2 p{font-size:24rem}
+.chart{position:relative;background:linear-gradient(135deg,#ffad51,#ed7929);color:white;border-radius:30rem;overflow:hidden;isolation:isolate;padding:50rem 25rem;min-height:290rem}
+.chart .illustration{position:absolute;right:0;top:0;height:100%;z-index:-1;mask-image:linear-gradient(to right,transparent,#000 22%)}
+#tests2 .chart p{font-size:18rem;font-weight:600}
+.instructions{grid-template-columns:29% auto;gap:10rem 24rem;border-radius:32rem;overflow:hidden;box-shadow:0 4rem 7rem #0003;background:#fcfaf9;padding:0 25rem 25rem 0;margin-bottom:36rem}
+.instructions ol{padding:0;display:grid;grid-template-rows:repeat(3,1fr);grid-auto-flow:column;gap:12rem 24rem;list-style:none;counter-reset:step;margin-bottom:0}
+.instructions li{display:flex;align-items:center;font-weight:500}
+.instructions li:before{counter-increment:step;content:counter(step);display:grid;place-items:center;background:var(--orange);color:white;width:28rem;height:28rem;flex:none;border-radius:50%}
+.instructions .cta{grid-column:1/-1;justify-self:center;margin:0;font-size:24rem;min-width:300rem}
+.status{display:flex;justify-content:center;gap:16rem;background:var(--cream);width:fit-content;padding:12rem 36rem;margin-block:30rem;border-radius:16rem;box-shadow:0 3rem 6rem #0003}
+.status .illustration{width:56rem}
+.status b+b{border-left:1px solid #aaa;padding-left:22rem}
+.status b:last-child{color:#087928}
+#ielts4 .pair{border:1rem solid #ffcfb3;box-shadow:0 3rem 7rem #0002;border-radius:36rem;overflow:hidden;background:linear-gradient(#fdf7ef,#fcebdc);padding:0 0 0 32rem;grid-template-columns:62% 38%;gap:0;margin-block:15rem 28rem;font:18rem/1.45 Inter,Arial,sans-serif}
+#ielts4 li{margin:8rem 0;display:flex}
+.practice-quote{display:block;width:100%;height:auto;align-self:center}
+.practice-quote text{font:550 33px Inter,Arial,sans-serif;fill:#15100c}
+#ielts6 .banner{grid-template-columns:15% 50% auto;gap:24rem;color:black;background:linear-gradient(125deg,#fce2c5,#ffeacf 80%,#ff8321);padding:0 28rem 0 0;font-family:Inter,Arial,sans-serif}
+#ielts6 .cta{justify-self:start;margin:0}
+#ielts6 h2{font-size:30rem}
+#ielts6 p{font-size:21rem;max-width:520rem}
+@media(max-width:800px){
+ main{--gutter:5%}
+ main section .pair,main section .banner,.instructions,.impact{margin-inline:var(--gutter)}
+ main section[id] .pair,main section[id] .banner,.instructions{display:flex;flex-direction:column;align-items:stretch;gap:20px;font-size:15px;padding:24px 0;min-height:0}
+ main section[id] .pair h2,main section[id] .banner h2,.instructions h2{font-size:24px;letter-spacing:-.6px}
+ main section[id] .pair p,main section[id] .banner p{font-size:15px;margin:12px 0}
+ .pair .illustration,.banner .illustration,.instructions>.illustration{max-width:100%}
+ .cta,#home10 .cta,#about7 .cta,.instructions .cta{font-size:14px;min-height:44px;margin:10px 6px 0 0;padding:10px 18px}
+ #home2 h3{font-size:19px}
+ main #home5 .pair{padding:24px 0}
+ #home5 ul{margin:18px 0 0}
+ #home5 li{font-size:16px}
+ #home5 .pair>.illustration{border-radius:20px}
+ #home6 .pair{padding-top:0}
+ #home6 .pair>.illustration{max-height:320px;align-self:center;width:min(100%,445px)}
+ .skills{grid-template-columns:1fr 1fr;gap:10px}
+ .skills a{font-size:14px;min-height:44px;padding:6px}
+ .skills .illustration{width:23px}
+ main #home8 .pair,main #home10 .banner,main #about7 .pair,main #ielts4 .pair,main #ielts6 .banner,.instructions{gap:18px;padding:20px;margin-block:18px}
+ #home8 .cta,#ielts6 .cta{margin:0;width:fit-content}
+ main #home6 .pair{gap:24px}
+ main #home6 .pair p{margin:16px 0}
+ main #about7 .pair h2,main #ielts6 .banner h2,main #about1 .pair h2{font-size:24px}
+ #home8 .illustration,#about7 .illustration,.practice-quote{mask-image:none;border-radius:14px}
+ #home10 .illustration{display:none}
+ #about2 article{gap:12px;font-size:15px;padding:18px;border-radius:20px}
+ #about2 .illustration{width:55px}
+ main #about2 .pair h2{font-size:20px}
+ .impact{grid-template-columns:repeat(3,1fr);padding:20px 10px;font-size:12px;align-items:start}
+ .impact>div:first-child{grid-column:1/-1;text-align:center;margin-bottom:20px}
+ .impact h2{font-size:24px}
+ .impact p{font-size:14px}
+ .impact strong{font-size:clamp(21px,5.8vw,30px)}
+ .impact .illustration{width:44px}
+ #about7 .cta{font-size:13px;padding-inline:11px}
+ .chart{padding:25px 16px;min-height:175px}
+ #tests2 .chart h2{font-size:19px}
+ #tests2 .chart p{font-size:13px}
+ .chart .illustration{width:49%;top:auto;bottom:0;height:auto}
+ .instructions>.illustration{width:55%;align-self:center;border-radius:14px}
+ .instructions ol{grid-template-rows:none;grid-auto-flow:row}
+ .instructions .cta{min-width:0}
+ .status{font-size:clamp(11px,3.2vw,15px);gap:6px;padding:9px;margin:18px auto}
+ .status b+b{padding-left:7px}
+ .status .illustration{width:30px}
+ #ielts4 ul{padding:0}
+ #ielts6 .illustration{width:80px}
+ #home4 .grid a:last-child,#about5 article:last-child,#home9 .grid div:last-child{grid-column:1/-1}
+ #home4 a{font-size:12px}
+ footer a{padding-block:6px}
+}
+@media(min-width:801px) and (max-width:1100px){
+ #home3 article,#home4 a,#about5 article,.test,details,.more{font-size:12px}
+ .pair,#about1 .pair,#about2 article,.instructions,.status,#ielts4 .pair,footer,summary,#home7 .grid{font-size:13px}
+ #home3,#home4,#home7,#home9{font-size:14px}
+ #home9 .grid,.platform li,.impact>div>p{font-size:13px}
+ .hero .badge{font-size:13px}
+ header{padding-inline:3%}
+ nav{margin-inline:3%}
+ .test img{width:85rem}
+ #home10 .cta,#about7 .cta{font-size:11px;padding:7px}
+}
